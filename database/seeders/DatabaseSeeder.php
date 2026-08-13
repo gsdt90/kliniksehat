@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Role;
 use App\Models\User;
-use GuzzleHttp\Promise\Create;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -24,7 +23,8 @@ class DatabaseSeeder extends Seeder
 
         User::factory(10)->recycle(
             [
-                Role::all(),
+                // Role::all(),
+                Role::whereIn('id', [2, 3])->get(),
                 User::all()
             ]
         )->create();

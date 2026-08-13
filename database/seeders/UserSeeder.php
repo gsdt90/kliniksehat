@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
         // User::factory(5)->create();
 
         User::factory()->create([
-            'name' => 'admin',
+            'name' => 'Admin Sehat',
             'email' => 'admin@kliniksehat.dev',
             'role_id' => 1,
             // 'email_verified_at' => now(),
