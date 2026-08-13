@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Dokter;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -16,16 +17,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // User::factory(5)->create();
+
         $this->call([
             RoleSeeder::class,
-            UserSeeder::class
+            UserSeeder::class,
+            DokterSeeder::class
         ]);
 
-        User::factory(10)->recycle(
+        Dokter::factory(10)->recycle(
             [
                 // Role::all(),
                 Role::whereIn('id', [2, 3])->get(),
-                User::all()
+                User::all(),
             ]
         )->create();
     }

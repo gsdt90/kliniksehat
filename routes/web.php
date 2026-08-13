@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DokterController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,7 +9,10 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard', ['title' => 'Dashboard']);
+    return view('dashboard', [
+        'title' => 'Dashboard',
+        'user' => User::all()
+    ]);
 });
 
 Route::get('/dokter', [DokterController::class, 'index']);
