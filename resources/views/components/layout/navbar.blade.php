@@ -1,0 +1,67 @@
+<nav class="navbar bg-white border rounded-2 shadow-sm px-3 mb-4">
+    <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+        <i class="bi bi-list"></i>
+    </button>
+
+    {{-- Search --}}
+    <div class="input-group d-none d-md-flex ms-2" style="max-width: 320px">
+        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+        <input type="text" class="form-control border-start-0 ps-0" placeholder="Cari pasien, dokter, atau user..." />
+    </div>
+
+    {{-- Dropdown Menu --}}
+    <div class="ms-auto d-flex align-items-center gap-2">
+        <div class="dropdown">
+            <button class="btn btn-light d-flex align-items-center gap-2 dropdown-toggle" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <span
+                    class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
+                    style="width: 36px; height: 36px; font-size: 0.8rem">AS</span>
+                <span class="d-none d-sm-inline text-start">
+                    <span class="d-block fw-semibold small lh-1">Admin Sehat</span>
+                    <span class="d-block text-muted lh-1" style="font-size: 0.72rem">Administrator</span>
+                </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-2" style="min-width: 240px">
+                <li>
+                    <div class="d-flex align-items-center gap-2 px-2 py-2">
+                        <span
+                            class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
+                            style="width: 40px; height: 40px; font-size: 0.85rem">AS</span>
+                        <div>
+                            <div class="fw-semibold small">Admin Sehati</div>
+                            <div class="text-muted" style="font-size: 0.72rem">
+                                admin@kliniksehati.id
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <hr class="dropdown-divider" />
+                </li>
+                <li class="px-2 py-1 d-flex align-items-center gap-2 text-muted" style="font-size: 0.82rem">
+                    <i class="bi bi-person-badge"></i> Role:
+                    <span class="badge text-bg-warning rounded-pill">Admin</span>
+                </li>
+                <li>
+                    <hr class="dropdown-divider" />
+                </li>
+                <li>
+                    <a class="dropdown-item rounded-3 d-flex align-items-center gap-2" href="#"><i
+                            class="bi bi-person"></i> Profil Saya</a>
+                </li>
+                <li>
+                    <a class="dropdown-item rounded-3 d-flex align-items-center gap-2" href="#"><i
+                            class="bi bi-gear"></i> Pengaturan</a>
+                </li>
+                <li>
+                    <hr class="dropdown-divider" />
+                </li>
+                <li>
+                    <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 text-danger" href="login.html"><i
+                            class="bi bi-box-arrow-right"></i> Keluar</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
