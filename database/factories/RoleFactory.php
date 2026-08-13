@@ -2,13 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\Dokter;
+use App\Models\Role;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<Dokter>
+ * @extends Factory<Role>
  */
-class DokterFactory extends Factory
+class RoleFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -17,8 +17,6 @@ class DokterFactory extends Factory
      */
     public function definition(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 }
