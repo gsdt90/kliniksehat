@@ -4,24 +4,20 @@ namespace Database\Seeders;
 
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class UserSeeder extends Seeder
 {
+    use WithoutModelEvents;
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        $this->call([
-            RoleSeeder::class
-        ]);
-
         // User::factory(10)->create();
-        User::factory(10)->create();
-
         User::factory()->create([
             'name' => 'Admin Sehat',
             'email' => 'admin@kliniksehat.dev',
@@ -30,5 +26,7 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
             'remember_token' => Str::random(10),
         ]);
+
+        User::factory(5)->recycle(Role::all())->create();
     }
 }

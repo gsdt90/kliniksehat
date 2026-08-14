@@ -22,7 +22,7 @@ class DokterFactory extends Factory
         return [
             'user_id' => User::factory(),
             'no_str' => Str::random(10),
-            'status_praktik' => 'Aktif',
+            'status_praktik' => fake()->randomElement(['aktif', 'nonaktif']),
         ];
     }
 }
