@@ -27,6 +27,18 @@ class UserSeeder extends Seeder
             'remember_token' => Str::random(10),
         ]);
 
-        User::factory(5)->recycle(Role::all())->create();
+        // $roleDokter = Role::where('name', 'dokter')->first();
+        $roleOthers = Role::where('name', '!=', 'dokter')->get();
+        // // User Dengan Role Dokter
+        // User::factory(5)->recycle($roleDokter)->create();
+
+        User::factory(5)->recycle($roleOthers)->create();
+
+        User::factory()
+            ->count(4)
+            ->sequence(
+                ['role_id' => 2],
+            )
+            ->create();
     }
 }

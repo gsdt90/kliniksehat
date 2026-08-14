@@ -17,7 +17,11 @@ return new class extends Migration
                 table: 'users',
                 indexName: 'users_user_id'
             );
-            $table->string('no_str');
+            $table->foreignId('poli_id')->constrained(
+                table: 'polis',
+                indexName: 'polis_poli_id'
+            );
+            $table->string('str_number');
             $table->string('status_praktik');
             $table->timestamps();
         });

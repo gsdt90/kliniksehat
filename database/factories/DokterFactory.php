@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Dokter;
+use App\Models\Poli;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -21,8 +22,9 @@ class DokterFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'no_str' => Str::random(10),
-            'status_praktik' => fake()->randomElement(['aktif', 'nonaktif']),
+            'poli_id' => Poli::factory(),
+            'str_number' => Str::random(10),
+            'status_praktik' => fake()->randomElement(['Praktik', 'Cuti']),
         ];
     }
 }

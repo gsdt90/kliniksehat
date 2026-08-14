@@ -22,7 +22,7 @@
         </div>
         <div class="pulse-line d-none d-md-block"></div>
     </div>
-
+    {{-- Main Dashboard --}}
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
             <div class="card border-0 shadow-sm rounded-4 h-100">

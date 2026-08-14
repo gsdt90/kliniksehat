@@ -10,64 +10,103 @@
                 Daftar dokter, spesialisasi, dan jadwal praktik
             </div>
         </div>
-        <button class="btn btn-primary rounded-pill">
+        <button class="btn btn-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#doctorModal">
             <i class="bi bi-plus-lg"></i> Tambah Dokter
         </button>
     </div>
 
     <div class="row g-3">
         @foreach ($dokters as $dokter)
-            <div class="col-md-6 col-xl-4">
-                <div class="card border-0 shadow-sm rounded-4 h-100">
-                    <div class="card-body p-4">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body d-flex gap-3 align-items-center">
+                        <img src="https://ui-avatars.com/api/?name=dr.+Andini+Putri&background=8FC1BE&color=fff&rounded=true"
+                            width="56" height="56" class="rounded-circle">
+                        <div class="flex-grow-1">
+                            <div class="fw-bold">dr. {{ $dokter->user->name }}</div>
+                            <div class="small text-muted">Poli Anak</div>
                             <span
-                                class="rounded-3 bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
-                                style="width: 54px; height: 54px; font-size: 1.05rem">BS</span>
-                            <span class="badge text-bg-success rounded-pill fw-normal">Praktik</span>
+                                class="badge bg-success-subtle text-success-emphasis mt-1">{{ $dokter->status_praktik }}</span>
                         </div>
-                        <h6 class="mb-1">{{ $dokter }}</h6>
-                        <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill fw-normal"></span>
-                        <div class="mt-3 text-muted small">
-                            <div class="mb-1">
-                                <i class="bi bi-clock-history me-1"></i>Senin–Jumat,
-                                08.00–14.00
-                            </div>
-                            <div><i class="bi bi-people"></i> 8 pasien hari ini</div>
-                        </div>
+                        <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
                     </div>
                 </div>
             </div>
         @endforeach
-        {{-- <div class="col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <span
-                            class="rounded-3 bg-danger text-white d-inline-flex align-items-center justify-content-center fw-semibold"
-                            style="width: 54px; height: 54px; font-size: 1.05rem">MP</span>
-                        <span class="badge text-bg-success rounded-pill fw-normal">Praktik</span>
-                    </div>
-                    <h6 class="mb-1">{{ $dokter['nama_dokter'][1] }}</h6>
-                    <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill fw-normal">Dokter
-                        Gigi</span>
-                    <div class="mt-3 text-muted small">
-                        <div class="mb-1">
-                            <i class="bi bi-clock-history me-1"></i>Senin, Rabu,
-                            Jumat, 10.00–16.00
-                        </div>
-                        <div><i class="bi bi-people"></i> 5 pasien hari ini</div>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
+    </div>
 
-        <div class="col-md-6 col-xl-4">
-            <div class="card border-2 border-dashed rounded-4 h-100 d-flex align-items-center justify-content-center text-center"
-                style="border-style: dashed; min-height: 190px; cursor: pointer">
-                <div>
-                    <i class="bi bi-plus-circle text-primary fs-3"></i>
-                    <div class="mt-2 text-muted small">Tambah dokter baru</div>
+    {{-- Tabel Dokter --}}
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body">
+            <h6 class="fw-bold mb-3">Jadwal Praktik Minggu Ini</h6>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Dokter</th>
+                            <th>Poli</th>
+                            <th>Senin</th>
+                            <th>Selasa</th>
+                            <th>Rabu</th>
+                            <th>Kamis</th>
+                            <th>Jumat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($dokters as $dokter)
+                            <tr>
+                                <td>dr. {{ $dokter->user->name }}</td>
+                                <td>Umum</td>
+                                <td>08.00-12.00</td>
+                                <td>-</td>
+                                <td>08.00-12.00</td>
+                                <td>-</td>
+                                <td>08.00-12.00</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {{-- Modal Untuk Tambah Dokter --}}
+    <div class="modal fade" id="doctorModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title fw-bold">Tambah Dokter</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Nama Dokter</label>
+                            <input type="text" class="form-control" placeholder="dr. Nama Lengkap">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Spesialisasi / Poli</label>
+                            <select class="form-select">
+                                <option>Poli Umum</option>
+                                <option>Poli Anak</option>
+                                <option>Poli Gigi</option>
+                                <option>Poli Kandungan</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">No. STR</label>
+                            <input type="text" class="form-control" placeholder="Nomor Surat Tanda Registrasi">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Jadwal Praktik</label>
+                            <input type="text" class="form-control"
+                                placeholder="Contoh: Senin, Rabu, Jumat 08.00-12.00">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button class="btn btn-klinik-primary">Simpan</button>
                 </div>
             </div>
         </div>

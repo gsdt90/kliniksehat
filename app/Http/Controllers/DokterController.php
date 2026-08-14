@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Dokter;
 use Illuminate\Http\Request;
 
 class DokterController extends Controller
@@ -13,21 +14,7 @@ class DokterController extends Controller
     {
         return view('dokter', [
             'title' => 'Halaman Dokter',
-            'dokters' => [
-                ['nama_dokter' => [
-                    'dr. Budi Santoso',
-                    'drg. Maya Putri',
-                    'dr. Rudi Hartono',
-                    'dr. Siska Wardhani',
-                    'dr. Taufik Aditya'
-                ]],
-                ['spesialis' => [
-                    'Dokter Umum',
-                    'Dokter Gigi',
-                    'Dokter Anak',
-                    'Dokter Kulit & Kelamin'
-                ]]
-            ]
+            'dokters' => Dokter::all()
         ]);
     }
 

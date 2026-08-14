@@ -156,6 +156,25 @@ h6,
     );
 }
 
+/* Cards */
+.klinik-card {
+    background: #fff;
+    border: 1px solid var(--klinik-border);
+    border-radius: 12px;
+    box-shadow: var(--klinik-card-shadow);
+}
+
+.klinik-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #fff;
+}
+
 /* Perbaikan sidebar: Bootstrap otomatis menyembunyikan .offcanvas-header saat offcanvas-lg jadi statis
      di layar ≥992px (makanya logo sempat hilang) — logo sudah dipindah ke offcanvas-body.
      Aturan di bawah ini memastikan sidebar setinggi layar penuh & menempel (sticky) saat statis,
