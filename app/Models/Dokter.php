@@ -16,4 +16,8 @@ class Dokter extends Model
     {
         return $this->belongsTo(User::class);
     }
+    public function poli(): BelongsTo
+    {
+        return $this->belongsTo(Poli::class);
+    }
 }

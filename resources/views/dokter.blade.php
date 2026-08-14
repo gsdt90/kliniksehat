@@ -24,7 +24,7 @@
                             width="56" height="56" class="rounded-circle">
                         <div class="flex-grow-1">
                             <div class="fw-bold">dr. {{ $dokter->user->name }}</div>
-                            <div class="small text-muted">Poli Anak</div>
+                            <div class="small text-muted">Poli {{ $dokter->poli->poli_name }}</div>
                             <span
                                 class="badge bg-success-subtle text-success-emphasis mt-1">{{ $dokter->status_praktik }}</span>
                         </div>
@@ -56,7 +56,7 @@
                         @foreach ($dokters as $dokter)
                             <tr>
                                 <td>dr. {{ $dokter->user->name }}</td>
-                                <td>Umum</td>
+                                <td>{{ $dokter->poli->poli_name }}</td>
                                 <td>08.00-12.00</td>
                                 <td>-</td>
                                 <td>08.00-12.00</td>
