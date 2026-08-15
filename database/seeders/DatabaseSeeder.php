@@ -20,7 +20,8 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             UserSeeder::class,
             PoliSeeder::class,
-            DokterSeeder::class
+            DokterSeeder::class,
+            ScheduleSeeder::class
         ]);
     }
 }

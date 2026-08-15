@@ -12,8 +12,8 @@ class DokterController extends Controller
      */
     public function index()
     {
-        return view('dokter', [
-            'title' => 'Halaman Dokter',
+        return view('components.page.manajemen-dokter', [
+            'title' => 'Manajemen Dokter',
             'dokters' => Dokter::all()
         ]);
     }

@@ -18,7 +18,7 @@ class PoliFactory extends Factory
     public function definition(): array
     {
         return [
-            'poli_name' => fake()->randomElement(['Umum'])
+            // 'poli_name' => fake()->randomElement(['Umum'])
         ];
     }
 }

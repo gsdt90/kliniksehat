@@ -34,8 +34,7 @@ class UserSeeder extends Seeder
 
         User::factory(5)->recycle($roleOthers)->create();
 
-        User::factory()
-            ->count(4)
+        User::factory(6)
             ->sequence(
                 ['role_id' => 2],
             )

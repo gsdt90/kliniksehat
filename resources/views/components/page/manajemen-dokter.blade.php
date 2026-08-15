@@ -4,7 +4,7 @@
     <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
         <div>
             <div class="font-heading fw-600 fs-4 text-primary-emphasis">
-                Halaman Dokter
+                {{ $title }}
             </div>
             <div class="text-muted small">
                 Daftar dokter, spesialisasi, dan jadwal praktik
@@ -53,15 +53,25 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @php
+                            $columnDay = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+                        @endphp
                         @foreach ($dokters as $dokter)
                             <tr>
                                 <td>dr. {{ $dokter->user->name }}</td>
                                 <td>{{ $dokter->poli->poli_name }}</td>
-                                <td>08.00-12.00</td>
-                                <td>-</td>
-                                <td>08.00-12.00</td>
-                                <td>-</td>
-                                <td>08.00-12.00</td>
+                                @foreach ($columnDay as $day)
+                                    @php
+                                        $schedule = $dokter->schedule->firstWhere('day_of_week', $day);
+                                    @endphp
+                                    @if ($schedule)
+                                        <td>{{ $schedule->start_time->format('H:i') }} -
+                                            {{ $schedule->end_time->format('H:i') }}
+                                        </td>
+                                    @else
+                                        <td class="text-muted">-</td>
+                                    @endif
+                                @endforeach
                             </tr>
                         @endforeach
                     </tbody>
