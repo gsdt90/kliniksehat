@@ -9,6 +9,9 @@
             <div class="text-muted small">
                 Daftar dokter, spesialisasi, dan jadwal praktik
             </div>
+            <div class="text-muted small">
+                {{ now()->translatedFormat('l, d F Y') }}
+            </div>
         </div>
         <button class="btn btn-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#doctorModal">
             <i class="bi bi-plus-lg"></i> Tambah Dokter
@@ -16,6 +19,9 @@
     </div>
 
     <div class="row g-3">
+        @php
+            $columnDay = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+        @endphp
         @foreach ($dokters as $dokter)
             <div class="col-md-6 col-lg-4">
                 <div class="card border-0 shadow-sm">
@@ -23,10 +29,21 @@
                         <img src="https://ui-avatars.com/api/?name=dr.+Andini+Putri&background=8FC1BE&color=fff&rounded=true"
                             width="56" height="56" class="rounded-circle">
                         <div class="flex-grow-1">
-                            <div class="fw-bold">dr. {{ $dokter->user->name }}</div>
+                            <div class="fw-bold">{{ $dokter->user->name }}</div>
                             <div class="small text-muted">Poli {{ $dokter->poli->poli_name }}</div>
-                            <span
-                                class="badge bg-success-subtle text-success-emphasis mt-1">{{ $dokter->status_praktik }}</span>
+                            {{-- @dd($dokter->schedule->firstWhere('day_of_week')) --}}
+                            @php
+                                $isActive = $dokter->schedule->pluck('day_of_week')->contains($today);
+                            @endphp
+                            @if ($isActive)
+                                <span class="badge bg-success-subtle text-success-emphasis mt-1">
+                                    Aktif
+                                </span>
+                            @else
+                                <span class="badge bg-danger-subtle text-danger-emphasis mt-1">
+                                    Cuti
+                                </span>
+                            @endif
                         </div>
                         <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
                     </div>
@@ -50,15 +67,15 @@
                             <th>Rabu</th>
                             <th>Kamis</th>
                             <th>Jumat</th>
+                            <th>Sabtu</th>
+                            <th>Minggu</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @php
-                            $columnDay = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
-                        @endphp
+
                         @foreach ($dokters as $dokter)
                             <tr>
-                                <td>dr. {{ $dokter->user->name }}</td>
+                                <td>{{ $dokter->user->name }}</td>
                                 <td>{{ $dokter->poli->poli_name }}</td>
                                 @foreach ($columnDay as $day)
                                     @php
@@ -88,19 +105,21 @@
                     <h6 class="modal-title fw-bold">Tambah Dokter</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
+
                 <div class="modal-body">
-                    <form>
+                    <form action="{{ route('dokter.store') }}" method="POST">
+                        @csrf
                         <div class="mb-3">
                             <label class="form-label">Nama Dokter</label>
-                            <input type="text" class="form-control" placeholder="dr. Nama Lengkap">
+                            <input type="text" name="name" id="name" class="form-control"
+                                placeholder="dr. Nama Lengkap">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Spesialisasi / Poli</label>
-                            <select class="form-select">
-                                <option>Poli Umum</option>
-                                <option>Poli Anak</option>
-                                <option>Poli Gigi</option>
-                                <option>Poli Kandungan</option>
+                            <select id="poli" name="poli" class="form-select">
+                                @foreach ($polis as $poli)
+                                    <option>{{ $poli->poli_name }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="mb-3">

@@ -21,7 +21,7 @@ class ScheduleFactory extends Factory
         return [
             'dokter_id' => Dokter::factory(),
             // 'day_of_week' => fake()->dayOfWeek(),
-            'day_of_week' => fake()->randomElement(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat']),
+            'day_of_week' => fake()->randomElement(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']),
             'start_time' => fake()->dateTimeBetween('08:00:00', '21:30:00')->format('H:i'),
             'end_time' => fake()->dateTimeBetween('08:00:00', '21:30:00')->format('H:i')
         ];

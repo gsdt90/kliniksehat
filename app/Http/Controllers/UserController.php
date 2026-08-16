@@ -12,10 +12,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        return view('components.page.manajemen-user', [
-            'title' => 'Manajemen User',
-            'users' => User::all()
-        ]);
+        // 
     }
 
     /**
