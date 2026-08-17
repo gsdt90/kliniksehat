@@ -16,12 +16,7 @@
 
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                <div class="input-group" style="max-width: 220px">
-                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
-                    <input type="text" class="form-control border-start-0 ps-0" placeholder="Cari user..." />
-                </div>
-            </div>
+
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>
@@ -110,36 +105,37 @@
                     <h6 class="modal-title fw-bold">Tambah User</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body">
-                    <form>
+                <form action="/user" method="POST">
+                    <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Nama Dokter</label>
-                            <input type="text" class="form-control" placeholder="dr. Nama Lengkap">
+                            <label class="form-label">Nama</label>
+                            <input type="text" id="name" name="name" class="form-control"
+                                placeholder="Nama Lengkap" required autofocus>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Spesialisasi / Poli</label>
-                            <select class="form-select">
-                                <option>Poli Umum</option>
-                                <option>Poli Anak</option>
-                                <option>Poli Gigi</option>
-                                <option>Poli Kandungan</option>
+                            <label class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required
+                                placeholder="Masukan Email">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select id="role" name="role" class="form-select">
+                                @foreach ($roles as $role)
+                                    <option>{{ $role->name }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">No. STR</label>
-                            <input type="text" class="form-control" placeholder="Nomor Surat Tanda Registrasi">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="password" name="password" class="form-control"
+                                placeholder="Password" required0>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">Jadwal Praktik</label>
-                            <input type="text" class="form-control"
-                                placeholder="Contoh: Senin, Rabu, Jumat 08.00-12.00">
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button class="btn btn-klinik-primary">Simpan</button>
-                </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-klinik-primary">Simpan</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

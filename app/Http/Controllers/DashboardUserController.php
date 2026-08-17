@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -12,9 +13,11 @@ class DashboardUserController extends Controller
      */
     public function index()
     {
+        $role = Role::all();
         return view('components.page.manajemen-user', [
             'title' => 'Manajemen User',
-            'users' => User::get()
+            'users' => User::get(),
+            'roles' => $role
         ]);
     }
 
