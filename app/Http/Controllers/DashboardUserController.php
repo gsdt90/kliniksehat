@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class DashboardUserController extends Controller
 {
@@ -14,6 +15,7 @@ class DashboardUserController extends Controller
     public function index()
     {
         $role = Role::all();
+
         return view('components.page.manajemen-user', [
             'title' => 'Manajemen User',
             'users' => User::get(),
@@ -34,7 +36,21 @@ class DashboardUserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|max:255',
+            'email' => 'required|unique:users|email:dns|max:255',
+            'role_id' => 'required',
+            'password   ' => 'required|min:5|max:255'
+        ]);
+
+        $validated['password'] = Hash::make($validated);
+
+
+        User::create($validated);
+
+        // $request->session()->flash('success', 'Berhasil Menambahkan User Baru!');
+
+        return redirect('user')->with('success', 'Berhasil Menambahkan User Baru!');
     }
 
     /**

@@ -33,3 +33,13 @@ function UpdateClock() {
 }
 
 setInterval(UpdateClock, 1000);
+
+// Sweetalert
+const flashData = $(".flashData").data("flashdata");
+
+if (flashData) {
+    Swal.fire({
+        title: flashData,
+        icon: "success",
+    });
+}

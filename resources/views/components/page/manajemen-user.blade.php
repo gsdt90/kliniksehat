@@ -9,10 +9,13 @@
                 Kelola akun admin, dokter, dan staf klinik
             </div>
         </div>
-        <button class="btn btn-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#doctorModal">
+        <button class="btn btn-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#userModal">
             <i class="bi bi-plus-lg"></i> Tambah User
         </button>
     </div>
+
+    <!-- For Sweetalert -->
+    <div class="flashData" data-flashdata="{{ session('success') }}"></div>
 
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body p-4">
@@ -96,47 +99,94 @@
     </div>
 
 
-
     {{-- Modal Untuk Tambah User --}}
-    <div class="modal fade" id="doctorModal" tabindex="-1">
+    {{-- <div class="modal fade" id="userModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title fw-bold">Tambah User</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
+
                 <form action="/user" method="POST">
+                    @csrf
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label">Nama</label>
-                            <input type="text" id="name" name="name" class="form-control"
-                                placeholder="Nama Lengkap" required autofocus>
+                            <input type="text" id="name" name="name"
+                                class="form-control @error('name') is-invalid @enderror" placeholder="Nama" required
+                                autofocus />
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Email</label>
-                            <input type="email" id="email" name="email" class="form-control" required
+                            <input type="email" id="email" name="email"
+                                class="form-control @error('email') is-invalid @enderror" required
                                 placeholder="Masukan Email">
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Role</label>
-                            <select id="role" name="role" class="form-select">
+                            <select id="role" name="role_id" class="form-select">
                                 @foreach ($roles as $role)
-                                    <option>{{ $role->name }}</option>
+                                    <option value="{{ $role->id }}">{{ $role->name }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Password</label>
                             <input type="password" id="password" name="password" class="form-control"
-                                placeholder="Password" required0>
+                                placeholder="Password" required>
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-klinik-primary">Simpan</button>
+                        <button class="btn btn-klinik-primary" type="submit">Simpan</button>
                     </div>
                 </form>
             </div>
         </div>
+    </div> --}}
+
+    <div class="modal" id="userModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="/user" method="POST">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nama</label>
+                            <input type="text" id="name" name="name"
+                                class="form-control @error('name') is-invalid @enderror" placeholder="Nama" required
+                                autofocus />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="email" name="email"
+                                class="form-control @error('email') is-invalid @enderror" required
+                                placeholder="Masukan Email">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select id="role" name="role_id" class="form-select">
+                                @foreach ($roles as $role)
+                                    <option value="{{ $role->id }}">{{ $role->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" id="password" name="password" class="form-control"
+                                placeholder="Password" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
     </div>
 </x-layout.main>
