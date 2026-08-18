@@ -16,6 +16,7 @@ Route::get('/dashboard', function () {
     ]);
 });
 
-Route::resource('dokter', DashboardDokterController::class);
 
 Route::resource('user', DashboardUserController::class);
+
+Route::resource('dokter', DashboardDokterController::class);

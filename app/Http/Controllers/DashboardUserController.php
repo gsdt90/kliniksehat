@@ -16,7 +16,7 @@ class DashboardUserController extends Controller
     {
         $role = Role::all();
 
-        return view('components.page.manajemen-user', [
+        return view('components.manajemenuser.index', [
             'title' => 'Manajemen User',
             'users' => User::get(),
             'roles' => $role

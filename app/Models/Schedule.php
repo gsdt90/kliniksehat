@@ -19,10 +19,6 @@ class Schedule extends Model
             'end_time' => 'datetime',
         ];
     }
-    // protected $casts = [
-    //     'start_time' => 'datetime:H:i',
-    //     'end_time' => 'datetime:H:i',
-    // ];
 
     public function dokter(): BelongsTo
     {
