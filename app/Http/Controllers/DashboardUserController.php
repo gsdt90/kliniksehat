@@ -16,7 +16,7 @@ class DashboardUserController extends Controller
     {
         $role = Role::all();
 
-        return view('components.manajemenuser.index', [
+        return view('dashboard.user.index', [
             'title' => 'Manajemen User',
             'users' => User::get(),
             'roles' => $role
@@ -40,17 +40,17 @@ class DashboardUserController extends Controller
             'name' => 'required|max:255',
             'email' => 'required|unique:users|email:dns|max:255',
             'role_id' => 'required',
-            'password   ' => 'required|min:5|max:255'
+            'password' => 'required|min:5|max:255'
         ]);
 
-        $validated['password'] = Hash::make($validated);
+        $validated['password'] = Hash::make($validated['password']);
 
 
         User::create($validated);
 
-        // $request->session()->flash('success', 'Berhasil Menambahkan User Baru!');
+        $request->session()->flash('success', 'Berhasil Menambahkan User Baru!');
 
-        return redirect('user')->with('success', 'Berhasil Menambahkan User Baru!');
+        return redirect('user');
     }
 
     /**
@@ -82,6 +82,11 @@ class DashboardUserController extends Controller
      */
     public function destroy(User $user)
     {
-        //
+
+        // hapus dengan child karena user dokter memiliki foreign id
+
+        User::destroy($user->id);
+
+        return redirect('/user')->with('success', 'Akun Berhasil di Hapus!');
     }
 }

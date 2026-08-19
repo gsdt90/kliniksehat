@@ -17,6 +17,19 @@
     <!-- For Sweetalert -->
     <div class="flashData" data-flashdata="{{ session('success') }}"></div>
 
+    @if ($errors->any())
+        <div class="my-3">
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    @endif
+
+
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body p-4">
 
@@ -24,9 +37,9 @@
                 <table class="table align-middle mb-0">
                     <thead>
                         <tr class="text-muted small text-uppercase">
-                            <th>
+                            {{-- <th>
                                 <input type="checkbox" class="form-check-input" />
-                            </th>
+                            </th> --}}
                             <th>Nama</th>
                             <th>Email</th>
                             <th>Role</th>
@@ -38,9 +51,9 @@
                     <tbody>
                         @foreach ($users as $user)
                             <tr>
-                                <td>
+                                {{-- <td>
                                     <input type="checkbox" class="form-check-input" />
-                                </td>
+                                </td> --}}
                                 <td class="d-flex align-items-center gap-2">
                                     <span
                                         class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
@@ -61,12 +74,17 @@
                                 </td>
                                 <td>{{ $user->created_at->format('d M Y') }}</td>
                                 <td class="text-end">
-                                    <button class="btn btn-outline-secondary btn-sm rounded-circle">
+                                    <a class="btn btn-outline-secondary btn-sm rounded-circle">
                                         <i class="bi bi-pencil"></i>
-                                    </button>
-                                    <button class="btn btn-outline-danger btn-sm rounded-circle">
-                                        <i class="bi bi-trash3"></i>
-                                    </button>
+                                    </a>
+                                    <form action="/user/{{ $user->id }}" method="post">
+                                        @csrf
+                                        @method('delete')
+                                        <button class="btn btn-outline-danger btn-sm rounded-circle"
+                                            data-confirm-delete>
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+                                    </form>
                                 </td>
                             </tr>
                         @endforeach
@@ -100,47 +118,69 @@
 
 
     {{-- Modal Untuk Tambah User --}}
-    <div class="modal fade" id="userModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah User</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form action="{{ url('user') }}" method="POST">
+    <form action="/user" method="post">
+        @csrf
+        <div class="modal fade" id="userModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Tambah User</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label">Nama</label>
                             <input type="text" id="name" name="name"
                                 class="form-control @error('name') is-invalid @enderror" placeholder="Nama" required
-                                autofocus />
+                                autofocus value="{{ old('name') }}">
+                            @error('name')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Email</label>
                             <input type="email" id="email" name="email"
                                 class="form-control @error('email') is-invalid @enderror" required
-                                placeholder="Masukan Email">
+                                placeholder="Masukan Email" value="{{ old('email') }}">
+                            @error('email')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Role</label>
                             <select id="role" name="role_id" class="form-select">
                                 @foreach ($roles as $role)
-                                    <option value="{{ $role->id }}">{{ $role->name }}</option>
+                                    @if (old('role_id') == $role->id)
+                                        <option value="{{ $role->id }}" selected>{{ $role->name }}</option>
+                                    @else
+                                        <option value="{{ $role->id }}">{{ $role->name }}</option>
+                                    @endif
                                 @endforeach
                             </select>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Password</label>
-                            <input type="password" id="password" name="password" class="form-control"
-                                placeholder="Password" required>
+                            <input type="password" id="password" name="password"
+                                class="form-control @error('password') is-invalid @enderror" placeholder="Password"
+                                required>
+                            @error('password')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="submit" class="btn btn-primary">Save changes</button>
-                </form>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    </div>
+    </form>
+
 </x-layout.main>

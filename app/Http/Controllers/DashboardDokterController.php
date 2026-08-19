@@ -16,7 +16,8 @@ class DashboardDokterController extends Controller
     public function index()
     {
         $poli = Poli::all();
-        return view('components.manajemendokter.index', [
+
+        return view('dashboard.dokter.index', [
             'title' => 'Manajemen Dokter',
             'dokters' => Dokter::get(),
             'today' => Carbon::now()->translatedFormat('l'),

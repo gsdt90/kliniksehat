@@ -28,18 +28,60 @@ function UpdateClock() {
     minutes = minutes < 10 ? "0" + minutes : minutes;
     seconds = seconds < 10 ? "0" + seconds : seconds;
 
-    document.getElementById("digital-clock").innerHTML =
-        `${hours}:${minutes}:${seconds}`;
+    $("#digital-clock").html(`${hours}:${minutes}:${seconds}`);
 }
 
 setInterval(UpdateClock, 1000);
 
 // Sweetalert
+$(document).on("click", "[data-confirm-delete]", function (e) {
+    e.preventDefault();
+
+    const formDelete = $(this).closest("form");
+
+    Swal.fire({
+        title: "Delete!",
+        text: "Are you sure you want to delete?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#6fa8a3",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Delete!",
+    }).then((result) => {
+        if (result.isConfirmed) {
+            formDelete.submit();
+        }
+    });
+});
+
 const flashData = $(".flashData").data("flashdata");
 
 if (flashData) {
     Swal.fire({
         title: flashData,
         icon: "success",
+        confirmButtonColor: "#6fa8a3",
     });
 }
+
+$(document).on("click", "[data-confirm-logout]", function (e) {
+    e.preventDefault();
+
+    const formLogout = $(this).closest("form");
+
+    Swal.fire({
+        title: "Log Out!",
+        text: "Are you sure you want to logout?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Logout",
+    }).then((result) => {
+        if (result.isConfirmed) {
+            formLogout.submit();
+        } else {
+            e.preventDefault();
+        }
+    });
+});
