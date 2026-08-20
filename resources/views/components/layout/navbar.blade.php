@@ -4,7 +4,7 @@
     </button>
 
     {{-- Search --}}
-    <div class="input-group d-none d-md-flex ms-2" style="max-width: 320px">
+    <div class="input-group d-none d-md-flex ms-2" style="max-width: 480px">
         <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
         <input type="text" class="form-control border-start-0 ps-0" placeholder="Cari pasien, dokter, atau user..." />
     </div>

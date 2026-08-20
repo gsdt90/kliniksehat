@@ -4,12 +4,12 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah User</h5>
+                    <h5 class="modal-title">{{ $subtitle }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Nama</label>
+                        <label class="form-label">Nama Lengkap</label>
                         <input type="text" id="name" name="name"
                             class="form-control @error('name') is-invalid @enderror" placeholder="Nama" required
                             autofocus value="{{ old('name') }}">
@@ -33,6 +33,7 @@
                     <div class="mb-3">
                         <label class="form-label">Role</label>
                         <select id="role" name="role_id" class="form-select">
+                            <option value="" selected disabled>Pilih role</option>
                             @foreach ($roles as $role)
                                 @if (old('role_id') == $role->id)
                                     <option value="{{ $role->id }}" selected>{{ $role->name }}</option>
@@ -56,7 +57,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary">Save changes</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i>Simpan
+                        User</button>
                 </div>
             </div>
         </div>

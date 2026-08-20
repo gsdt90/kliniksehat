@@ -40,13 +40,13 @@ $(document).on("click", "[data-confirm-delete]", function (e) {
     const formDelete = $(this).closest("form");
 
     Swal.fire({
-        title: "Delete!",
-        text: "Are you sure you want to delete?",
+        title: "Hapus!",
+        text: "Kamu yakin ingin menghapus?",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#6fa8a3",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Delete!",
+        cancelButtonColor: "#4b678f",
+        confirmButtonText: "Hapus!",
     }).then((result) => {
         if (result.isConfirmed) {
             formDelete.submit();
@@ -58,7 +58,8 @@ const flashData = $(".flashData").data("flashdata");
 
 if (flashData) {
     Swal.fire({
-        title: flashData,
+        title: "Berhasil!",
+        text: flashData,
         icon: "success",
         confirmButtonColor: "#6fa8a3",
     });
@@ -85,3 +86,19 @@ $(document).on("click", "[data-confirm-logout]", function (e) {
         }
     });
 });
+
+function togglePass() {
+    const formPass = $(".form-password");
+    const eyeOn = $("#eye-on");
+    const eyeOff = $("#eye-off");
+
+    if (formPass.attr("type") === "password") {
+        formPass.attr("type", "text");
+        eyeOff.attr("hidden", true);
+        eyeOn.removeAttr("hidden");
+    } else {
+        formPass.attr("type", "password");
+        eyeOff.removeAttr("hidden");
+        eyeOn.attr("hidden", true);
+    }
+}

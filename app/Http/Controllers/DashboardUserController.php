@@ -14,11 +14,12 @@ class DashboardUserController extends Controller
      */
     public function index()
     {
-        $role = Role::all();
 
+        $role = Role::all();
         return view('dashboard.user.index', [
             'title' => 'Manajemen User',
-            'users' => User::get(),
+            'subtitle' => 'Tambah User Baru',
+            'users' => User::latest()->paginate(6),
             'roles' => $role
         ]);
     }
@@ -28,7 +29,13 @@ class DashboardUserController extends Controller
      */
     public function create()
     {
-        //
+        $role = Role::all();
+        return view('dashboard.user.create', [
+            'title' => 'Manajemen User',
+            'subtitle' => 'Tambah User Baru',
+            'users' => User::latest()->paginate(6),
+            'roles' => $role
+        ]);
     }
 
     /**
@@ -82,9 +89,6 @@ class DashboardUserController extends Controller
      */
     public function destroy(User $user)
     {
-
-        // hapus dengan child karena user dokter memiliki foreign id
-
         User::destroy($user->id);
 
         return redirect('/user')->with('success', 'Akun Berhasil di Hapus!');

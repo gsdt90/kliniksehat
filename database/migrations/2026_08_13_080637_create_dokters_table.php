@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('dokters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained(
-                table: 'users',
-                indexName: 'users_user_id'
-            );
+            $table->foreignId('user_id')
+                ->constrained(
+                    table: 'users',
+                    indexName: 'users_user_id'
+                )
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
             $table->foreignId('poli_id')->constrained(
                 table: 'polis',
                 indexName: 'polis_poli_id'

@@ -24,7 +24,7 @@
         <ul class="nav nav-pills flex-column gap-1 mb-4" id="mainNav">
             <x-layout.nav-link href="/dashboard" :active="request()->is('dashboard')"><i
                     class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
-            <x-layout.nav-link href="/user" :active="request()->is('user')"><i class="bi bi-people-fill"></i>Manajemen
+            <x-layout.nav-link href="/user" :active="request()->is('user*')"><i class="bi bi-people-fill"></i>Manajemen
                 User</x-layout.nav-link>
             <x-layout.nav-link href="/dokter" :active="request()->is('dokter')"><i class="bi bi-clipboard2-pulse-fill"></i>Manajemen
                 Dokter</x-layout.nav-link>

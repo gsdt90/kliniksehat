@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('schedules', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('dokter_id')->constrained(
-                table: 'dokters',
-                indexName: 'dokters_dokter_id'
-            );
+            $table->foreignId('dokter_id')
+                ->constrained(
+                    table: 'dokters',
+                    indexName: 'dokters_dokter_id'
+                )
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
             $table->string('day_of_week');
             $table->time('start_time');
             $table->time('end_time');
