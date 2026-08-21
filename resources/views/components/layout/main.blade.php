@@ -22,7 +22,7 @@
         <x-layout.sidebar></x-layout.sidebar>
 
         {{-- Main --}}
-        <div class="flex-grow-1 p-3 p-lg-4" style="min-width: 0">
+        <div class="flex-grow-1 p-3 p-lg-2" style="min-width: 0">
             <x-layout.navbar></x-layout.navbar>
             <div class="container">
                 {{ $slot }}

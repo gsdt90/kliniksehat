@@ -45,4 +45,9 @@ class User extends Authenticatable
     {
         return $this->hasOne(Dokter::class);
     }
+
+    public function getRouteKeyName(): string
+    {
+        return 'username';
+    }
 }

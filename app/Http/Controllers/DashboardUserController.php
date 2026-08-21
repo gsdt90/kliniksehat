@@ -19,7 +19,7 @@ class DashboardUserController extends Controller
         return view('dashboard.user.index', [
             'title' => 'Manajemen User',
             'subtitle' => 'Tambah User Baru',
-            'users' => User::latest()->paginate(6),
+            'users' => User::paginate(6),
             'roles' => $role
         ]);
     }
@@ -29,11 +29,10 @@ class DashboardUserController extends Controller
      */
     public function create()
     {
-        $role = Role::all();
+        $role = Role::get();
         return view('dashboard.user.create', [
             'title' => 'Manajemen User',
             'subtitle' => 'Tambah User Baru',
-            'users' => User::latest()->paginate(6),
             'roles' => $role
         ]);
     }
@@ -43,12 +42,15 @@ class DashboardUserController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|max:255',
-            'email' => 'required|unique:users|email:dns|max:255',
-            'role_id' => 'required',
-            'password' => 'required|min:5|max:255'
-        ]);
+        $validated = $request->validate(
+            [
+                'name' => 'required|max:255',
+                'username' => 'required|unique:users|max:255',
+                'email' => 'required|unique:users|email:dns|max:255',
+                'role_id' => 'required',
+                'password' => 'required|min:5|max:255'
+            ]
+        );
 
         $validated['password'] = Hash::make($validated['password']);
 
@@ -74,6 +76,13 @@ class DashboardUserController extends Controller
     public function edit(User $user)
     {
         //
+        $role = Role::get();
+        return view('dashboard.user.edit', [
+            'title' => 'Manajemen User',
+            'subtitle' => 'Edit User',
+            'roles' => $role,
+            'user' => $user
+        ]);
     }
 
     /**
@@ -82,6 +91,27 @@ class DashboardUserController extends Controller
     public function update(Request $request, user $user)
     {
         //
+        $rules = ([
+            'name' => 'required|max:255',
+            'role_id' => 'required',
+        ]);
+
+        // $rules['username'] = 'required|unique:users, username,' . $user->id;
+        // $rules['email'] = 'required|unique:users, email,' . $user->id;
+
+        if ($request->username != $user->username) {
+            $rules['username'] = 'required|unique:users';
+        }
+
+        if ($request->email != $user->email) {
+            $rules['email'] = 'required|unique:users';
+        }
+
+        $validated = $request->validate($rules);
+
+        User::where('id', $user->id)->update($validated);
+
+        return redirect('/user')->with('success', 'Berhasil mengupdate user!');
     }
 
     /**

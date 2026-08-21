@@ -45,9 +45,9 @@
                                 <input type="checkbox" class="form-check-input" />
                             </th> --}}
                             <th>Nama</th>
+                            <th>Username</th>
                             <th>Email</th>
                             <th>Role</th>
-                            <th>Status</th>
                             <th>Bergabung</th>
                             <th class="text-end">Aksi</th>
                         </tr>
@@ -68,20 +68,18 @@
                                         {{ $user->name }}
                                     @endif
                                 </td>
+                                <td>{{ $user->username }}</td>
                                 <td>{{ $user->email }}</td>
                                 <td>
                                     <span
                                         class="badge text-bg-{{ $user->role->colors }} rounded-pill fw-normal">{{ $user->role->name }}</span>
                                 </td>
-                                <td>
-                                    <span class="badge text-bg-success rounded-pill fw-normal">Aktif</span>
-                                </td>
                                 <td>{{ $user->created_at->format('d M Y') }}</td>
                                 <td class="text-end">
-                                    <button class="btn btn-outline-secondary btn-sm rounded-circle"
-                                        data-bs-toggle="modal" data-bs-target="#userModal">
+                                    <a href="/user/{{ $user->username }}/edit"
+                                        class="btn btn-outline-secondary btn-sm rounded-circle">
                                         <i class="bi bi-pencil"></i>
-                                    </button>
+                                    </a>
                                     <form action="/user/{{ $user->id }}" method="post" class="d-inline">
                                         @csrf
                                         @method('delete')
@@ -108,5 +106,5 @@
 
 
     {{-- Modal Untuk Tambah User --}}
-    @include('dashboard.user.create.modal')
+    {{-- @include('dashboard.user.create.modal') --}}
 </x-layout.main>

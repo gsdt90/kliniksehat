@@ -1,20 +1,17 @@
-document.querySelectorAll("#mainNav .nav-link[data-target]").forEach((link) => {
-    link.addEventListener("click", (e) => {
-        e.preventDefault();
-        document
-            .querySelectorAll("#mainNav .nav-link")
-            .forEach((l) => l.classList.remove("active"));
-        link.classList.add("active");
-        const target = link.getAttribute("data-target");
-        document
-            .querySelectorAll(".page-section")
-            .forEach((sec) =>
-                sec.classList.toggle("active", sec.id === target),
-            );
-        const offcanvasEl = document.getElementById("sidebarOffcanvas");
-        const oc = bootstrap.Offcanvas.getInstance(offcanvasEl);
-        if (oc) oc.hide();
+$("#mainNav .nav-link[data-target]").on("click", function (e) {
+    e.preventDefault();
+
+    $("#mainNav .nav-link").removeClass("active");
+    $(this).addClass("active");
+
+    const target = $(this).data("target");
+    $(".page-section").$.each(function () {
+        $(this).toggleClass("active", this.id === target);
     });
+
+    const offcanvasEl = $document.getElementById("sidebarOffcanvas");
+    const oc = bootstrap.Offcanvas.getInstance(offcanvasEl);
+    if (oc) oc.hide();
 });
 
 // Digital-Clock
