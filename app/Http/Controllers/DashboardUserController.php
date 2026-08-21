@@ -96,8 +96,8 @@ class DashboardUserController extends Controller
             'role_id' => 'required',
         ]);
 
-        // $rules['username'] = 'required|unique:users, username,' . $user->id;
-        // $rules['email'] = 'required|unique:users, email,' . $user->id;
+        // $rules['username'] = 'required|unique:users,username,' . $user->id;
+        // $rules['email'] = 'required|unique:users,email,' . $user->id;
 
         if ($request->username != $user->username) {
             $rules['username'] = 'required|unique:users';
