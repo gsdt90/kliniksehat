@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Dokter;
 use App\Models\Poli;
-use App\Models\Role;
 use App\Models\Schedule;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -18,13 +17,33 @@ class DokterSeeder extends Seeder
      */
     public function run(): void
     {
-        $roleDokter = Role::where('name', 'dokter')->first();
-        $usersDokter = User::where('role_id', $roleDokter->id)->get();
+
+        // User dengan role dokter yang belum punya baris di table dokter
+        $usersDokters = User::whereHas('role', fn($query)
+        => $query->where('name', 'Dokter'))
+            ->whereDoesntHave('Dokter')
+            ->get();
+
+        /* // Pengkondisian jika user belum dokter
+        if ($usersDokter->isEmpty()) {
+            // Tidak ada yang di-seed
+            return;
+        }
 
         Dokter::factory($usersDokter->count())->recycle([
             $usersDokter,
             Poli::all(),
             Schedule::all()
-        ])->create();
+        ])->create(); */
+
+        // Cara foreach supaya kemungkinan ada baris "sisa" di tabel dokters dari run sebelumnya yang bentrok
+        foreach ($usersDokters as $user) {
+            Dokter::factory()->recycle([
+                Poli::all(),
+                Schedule::all()
+            ])->create([
+                'user_id' => $user->id,
+            ]);
+        }
     }
 }

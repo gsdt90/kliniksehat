@@ -24,7 +24,7 @@ class DokterFactory extends Factory
             'user_id' => User::factory(),
             'poli_id' => Poli::factory(),
             'str_number' => Str::random(10),
-            'status_praktik' => fake()->randomElement(['Praktik', 'Cuti']),
+            // 'status_praktik' => fake()->randomElement(['Praktik', 'Cuti']),
         ];
     }
 }

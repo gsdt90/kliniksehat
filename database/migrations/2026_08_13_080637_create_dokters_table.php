@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('dokters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')
+            $table->foreignId('user_id')->unique()
                 ->constrained(
                     table: 'users',
                     indexName: 'users_user_id'
@@ -25,7 +25,7 @@ return new class extends Migration
                 indexName: 'polis_poli_id'
             );
             $table->string('str_number');
-            $table->string('status_praktik');
+            // $table->string('status_praktik');
             $table->timestamps();
         });
     }

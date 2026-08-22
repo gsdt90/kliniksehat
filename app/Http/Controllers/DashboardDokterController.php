@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Dokter;
 use App\Models\Poli;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -15,13 +16,15 @@ class DashboardDokterController extends Controller
 
     public function index()
     {
-        $poli = Poli::all();
+        $poli = Poli::get();
+        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
         return view('dashboard.dokter.index', [
             'title' => 'Manajemen Dokter',
             'dokters' => Dokter::get(),
             'today' => Carbon::now()->translatedFormat('l'),
-            'polis' => $poli
+            'polis' => $poli,
+            'days' => $days
         ]);
     }
 
@@ -30,7 +33,18 @@ class DashboardDokterController extends Controller
      */
     public function create()
     {
-        //
+        // User dengan role dokter yang belum ada di table dokter
+        $dokters = User::whereHas('role', fn($query)
+        => $query->where('name', 'Dokter'))
+            ->whereDoesntHave('dokter')
+            ->get();
+        $poli = Poli::get();
+        return view('dashboard.dokter.create', [
+            'title' => 'Manajemen Dokter',
+            'subtitle' => 'Tambah Dokter Baru',
+            'dokters' => $dokters,
+            'polis' => $poli
+        ]);
     }
 
     /**
@@ -38,7 +52,27 @@ class DashboardDokterController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'user_id' => ['required', 'unique:dokters', 'max:15'],
+            'poli_id' => ['required', 'max:15'],
+            'str_number' => ['required', 'max:255'],
+            'schedules' => ['required', 'array'],
+            'schedules.*.day_of_week' => ['required'],
+            'schedules.*.start_time' => ['required'],
+            'schedules.*.end_time' => ['required'],
+        ]);
+
+        // dd($validated);
+        $dokter = Dokter::create([
+            'user_id' => $validated['user_id'],
+            'poli_id' => $validated['poli_id'],
+            'str_number' => $validated['str_number'],
+        ]);
+
+        $dokter->schedule()->createMany($validated['schedules']);
+
+        // is valid...
+        return redirect('/dokter')->with('success', 'Berhasil menambahkan dokter!');
     }
 
     /**

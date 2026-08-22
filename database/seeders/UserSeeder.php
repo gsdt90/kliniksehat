@@ -23,22 +23,21 @@ class UserSeeder extends Seeder
             'username' => 'superadmin',
             'email' => 'admin@kliniksehat.dev',
             'role_id' => 1,
-            // 'email_verified_at' => now(),
             'password' => Hash::make('password'),
             'remember_token' => Str::random(10),
         ]);
 
-        // $roleDokter = Role::where('name', 'dokter')->first();
-        $roleOthers = Role::where('name', '!=', 'dokter')->get();
-        // // User Dengan Role Dokter
-        // User::factory(5)->recycle($roleDokter)->create();
-
+        $roleDokter = Role::where('name', 'Dokter')->first();
+        $roleOthers = Role::where('name', '!=', 'Dokter')->get();
+        // User dengan role lain
         User::factory(5)->recycle($roleOthers)->create();
+        // User dengan role Dokter
+        User::factory(5)->recycle($roleDokter)->create();
 
-        User::factory(6)
+        /* User::factory(6)
             ->sequence(
                 ['role_id' => 2],
             )
-            ->create();
+            ->create(); */
     }
 }

@@ -69,11 +69,11 @@ $(document).on("click", "[data-confirm-logout]", function (e) {
 
     Swal.fire({
         title: "Log Out!",
-        text: "Are you sure you want to logout?",
+        text: "Kamu yakin mau Logout?",
         icon: "warning",
         showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
+        confirmButtonColor: "#6fa8a3",
+        cancelButtonColor: "#4b678f",
         confirmButtonText: "Logout",
     }).then((result) => {
         if (result.isConfirmed) {
@@ -84,18 +84,53 @@ $(document).on("click", "[data-confirm-logout]", function (e) {
     });
 });
 
-function togglePass() {
-    const formPass = $(".form-password");
-    const eyeOn = $("#eye-on");
-    const eyeOff = $("#eye-off");
+$("#togglePassword").on("click", function () {
+    const $input = $("#InputPassword");
+    const isHidden = $input.attr("type") == "password";
 
-    if (formPass.attr("type") === "password") {
-        formPass.attr("type", "text");
-        eyeOff.attr("hidden", true);
-        eyeOn.removeAttr("hidden");
-    } else {
-        formPass.attr("type", "password");
-        eyeOff.removeAttr("hidden");
-        eyeOn.attr("hidden", true);
-    }
+    $input.attr("type", isHidden ? "text" : "password");
+    $(this).toggleClass("bi-eye bi-eye-slash");
+});
+
+$(document).ready(function () {
+    $("#fUser").on("change", function () {
+        const $opt = $(this).find("option:selected");
+        const name = $opt.data("name");
+        const email = $opt.data("email");
+
+        $("#userPreviewName").text(name);
+        $("#userPreviewEmail").text(email);
+        $("#userPreviewAvatar").text(
+            name
+                .replace("dr. ", "")
+                .split(" ")
+                .map((w) => w[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase(),
+        );
+
+        $("#userPreview").removeClass("d-none");
+    });
+});
+
+// Jadwal dokter
+const jadwalList = document.getElementById("jadwalList");
+const template = document.getElementById("jadwalRowTemplate");
+
+function addJadwalRow(day, start, end) {
+    const clone = template.content.cloneNode(true);
+    if (day) clone.querySelector(".field-day_of_week").value = day;
+    if (start) clone.querySelector(".field-start_time").value = start;
+    if (end) clone.querySelector(".field-end_time").value = end;
+    clone.querySelector(".remove-jadwal-btn").addEventListener("click", (e) => {
+        e.target.closest(".jadwal-row").remove();
+    });
+    jadwalList.appendChild(clone);
 }
+document
+    .getElementById("addJadwalBtn")
+    .addEventListener("click", () => addJadwalRow());
+
+// Mulai dengan 1 baris kosong
+addJadwalRow();

@@ -57,7 +57,7 @@ class DashboardUserController extends Controller
 
         User::create($validated);
 
-        $request->session()->flash('success', 'Berhasil Menambahkan User Baru!');
+        $request->session()->flash('success', 'Berhasil menabahkan user baru!');
 
         return redirect('user');
     }
@@ -94,24 +94,17 @@ class DashboardUserController extends Controller
         $rules = ([
             'name' => 'required|max:255',
             'role_id' => 'required',
+            // Jika username tidak diganti maka akan tetap lolos, 
+            // tapi jika username sama maka akan divalidasi
+            'username' => 'required|unique:users,username,' . $user->id,
+            'email' => 'required|unique:users,email,' . $user->id,
         ]);
-
-        // $rules['username'] = 'required|unique:users,username,' . $user->id;
-        // $rules['email'] = 'required|unique:users,email,' . $user->id;
-
-        if ($request->username != $user->username) {
-            $rules['username'] = 'required|unique:users';
-        }
-
-        if ($request->email != $user->email) {
-            $rules['email'] = 'required|unique:users';
-        }
 
         $validated = $request->validate($rules);
 
         User::where('id', $user->id)->update($validated);
 
-        return redirect('/user')->with('success', 'Berhasil mengupdate user!');
+        return redirect('/user')->with('success', 'Berhasil memperbarui data User!');
     }
 
     /**

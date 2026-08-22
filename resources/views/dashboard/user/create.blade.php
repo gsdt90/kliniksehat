@@ -84,18 +84,13 @@
                         <i class="bi bi-shield-lock me-2 text-primary-emphasis"></i>Password
                     </h6>
                     <div class="row g-3">
-                        <div class="col-12">
-                            <label class="form-label small fw-medium">Password</label>
-                            <input type="password" id="password" name="password"
-                                class="form-control @error('password') is-invalid @enderror" placeholder="Password"
-                                required />
-                            <i onclick="togglePass()" hidden id="eye-on" class="bi bi-eye text-muted"></i>
-                            <i onclick="togglePass()" hidden id="eye-off" class="bi bi-eye-slash text-muted"></i>
-                            @error('password')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
+                        <div class="mb-2">
+                            <label for="password" class="form-label small">Password</label>
+                            <div class="position-relative">
+                                <input type="password" id="InputPassword" name="password" class="form-control">
+                                <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-3"
+                                    style="cursor: pointer" id="togglePassword"></i>
+                            </div>
                         </div>
                     </div>
                     {{-- <div class="col-12">
