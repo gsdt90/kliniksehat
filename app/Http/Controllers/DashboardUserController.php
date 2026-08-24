@@ -20,7 +20,7 @@ class DashboardUserController extends Controller
             'title' => 'Manajemen User',
             'subtitle' => 'Tambah User Baru',
             'roles' => $role,
-            'users' => User::filter(['search'])->paginate(6)
+            'users' => User::filter(request ['search'])->paginate(6)
         ]);
     }
 
