@@ -13,6 +13,15 @@ use Illuminate\Notifications\Notifiable;
 #[Guarded([])]
 class Dokter extends Model
 {
+
+    /** @use HasFactory<\Database\Factories\DokterFactory> */
+    use HasFactory, Notifiable;
+
+    /* public function getRouteKeyName(): string
+    {
+        return 'username';
+    } */
+
     // Pisah nama depan dan belakang menggunakan Accessor
     protected function firstName(): Attribute
     {
@@ -30,8 +39,6 @@ class Dokter extends Model
             }
         );
     }
-    /** @use HasFactory<\Database\Factories\DokterFactory> */
-    use HasFactory, Notifiable;
 
     public function user(): BelongsTo
     {

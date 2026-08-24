@@ -80,5 +80,11 @@ class User extends Authenticatable
         $query->when($filters['search'] ?? false, function ($query, $search) {
             return $query->where('name', 'like', '%' . $search . '%');
         });
+
+        $query->when(
+            $filters['role'] ?? false,
+            fn($query, $role) =>
+            $query->whereHas('role', fn($query) => $query->where('name', $role))
+        );
     }
 }

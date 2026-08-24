@@ -16,11 +16,18 @@ class DashboardUserController extends Controller
     {
         // dump(request('search'));
         $role = Role::all();
+        $user = User::filter(request(['search', 'role']))->paginate(6)->withQueryString();
+        $total = fn($role) => User::whereHas('role', fn($query) => $query->where('name', $role))->count();
+
         return view('dashboard.user.index', [
             'title' => 'Manajemen User',
             'subtitle' => 'Tambah User Baru',
             'roles' => $role,
-            'users' => User::filter(request ['search'])->paginate(6)
+            'users' => $user,
+            'totalAll' => User::count(),
+            'totalAdmin' => $total('Admin'),
+            'totalStaff' => $total('Staff'),
+            'totalDokter' => $total('Dokter')
         ]);
     }
 

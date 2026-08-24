@@ -42,7 +42,8 @@
                                 </span>
                             @endif
                         </div>
-                        <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                        <a href="/dokter/{{ $dokter->id }}/edit" class="btn btn-sm btn-outline-secondary"><i
+                                class="bi bi-pencil"></i></a>
                     </div>
                 </div>
             </div>

@@ -84,12 +84,21 @@ $(document).on("click", "[data-confirm-logout]", function (e) {
     });
 });
 
-$("#togglePassword").on("click", function () {
-    const $input = $("#InputPassword");
-    const isHidden = $input.attr("type") == "password";
+$(document).ready(function () {
+    $("#togglePassword").on("click", function () {
+        const $input = $("#InputPassword");
+        const isHidden = $input.attr("type") == "password";
 
-    $input.attr("type", isHidden ? "text" : "password");
-    $(this).toggleClass("bi-eye bi-eye-slash");
+        $input.attr("type", isHidden ? "text" : "password");
+        $(this).toggleClass("bi-eye bi-eye-slash");
+    });
+    $("#togglePassword2").on("click", function () {
+        const $input = $("#InputPassword2");
+        const isHidden = $input.attr("type") == "password";
+
+        $input.attr("type", isHidden ? "text" : "password");
+        $(this).toggleClass("bi-eye bi-eye-slash");
+    });
 });
 
 $(document).ready(function () {
@@ -115,31 +124,31 @@ $(document).ready(function () {
 });
 
 // Jadwal dokter
-const jadwalList = document.getElementById("jadwalList");
-const template = document.getElementById("jadwalRowTemplate");
-let rowIndex = 0; // TAMBAHAN: counter index, terus naik, tidak boleh reset
+$(function () {
+    const $jadwalList = $("#jadwalList");
+    const templateHtml = $("#jadwalRowTemplate").html();
+    let rowIndex = 0; // counter index, terus naik, tidak boleh reset
 
-function addJadwalRow(day, start, end) {
-    const clone = template.content.cloneNode(true);
-    const index = rowIndex++;
+    function addJadwalRow(day, start, end) {
+        const $clone = $(templateHtml);
+        const index = rowIndex++;
 
-    // Ubah __INDEX__ jadi angka asli di semua elemen ber-name
-    clone.querySelectorAll("[name]").forEach((el) => {
-        el.name = el.name.replace("__INDEX__", index);
-    });
+        // Ubah __INDEX__ jadi angka asli di semua elemen ber-name
+        $clone.find("[name]").each(function () {
+            this.name = this.name.replace("__INDEX__", index);
+        });
 
-    if (day) clone.querySelector(".field-day_of_week").value = day;
-    if (start) clone.querySelector(".field-start_time").value = start;
-    if (end) clone.querySelector(".field-end_time").value = end;
+        if (day) $clone.find(".field-day_of_week").val(day);
+        if (start) $clone.find(".field-start_time").val(start);
+        if (end) $clone.find(".field-end_time").val(end);
 
-    clone.querySelector(".remove-jadwal-btn").addEventListener("click", (e) => {
-        e.target.closest(".jadwal-row").remove();
-    });
-    jadwalList.appendChild(clone);
-}
-document
-    .getElementById("addJadwalBtn")
-    .addEventListener("click", () => addJadwalRow());
+        $clone.find(".remove-jadwal-btn").on("click", function () {
+            $(this).closest(".jadwal-row").remove();
+        });
+        $jadwalList.append($clone);
+    }
+    $("#addJadwalBtn").on("click", () => addJadwalRow());
 
-// Mulai dengan 1 baris kosong
-addJadwalRow();
+    // Mulai dengan 1 baris kosong
+    addJadwalRow();
+});

@@ -100,10 +100,10 @@
                             <div class="mb-2">
                                 <label for="password_confirm" class="form-label small">Konfirmasi Password</label>
                                 <div class="position-relative">
-                                    <input type="password" id="InputConfirmPassword2" name="password_confirm"
+                                    <input type="password" id="InputPassword2" name="password_confirm"
                                         class="form-control" placeholder="Password Konfirmasi">
                                     <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
-                                        style="cursor: pointer" id="toggleConfirmPassword2"></i>
+                                        style="cursor: pointer" id="togglePassword2"></i>
                                 </div>
                             </div>
                         </div>
