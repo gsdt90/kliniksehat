@@ -14,13 +14,13 @@ class DashboardUserController extends Controller
      */
     public function index()
     {
-
+        // dump(request('search'));
         $role = Role::all();
         return view('dashboard.user.index', [
             'title' => 'Manajemen User',
             'subtitle' => 'Tambah User Baru',
-            'users' => User::paginate(6),
-            'roles' => $role
+            'roles' => $role,
+            'users' => User::filter(['search'])->paginate(6)
         ]);
     }
 

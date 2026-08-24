@@ -21,7 +21,7 @@ class DashboardDokterController extends Controller
 
         return view('dashboard.dokter.index', [
             'title' => 'Manajemen Dokter',
-            'dokters' => Dokter::get(),
+            'dokters' => Dokter::latest()->get(),
             'today' => Carbon::now()->translatedFormat('l'),
             'polis' => $poli,
             'days' => $days
@@ -60,9 +60,9 @@ class DashboardDokterController extends Controller
             'schedules.*.day_of_week' => ['required'],
             'schedules.*.start_time' => ['required'],
             'schedules.*.end_time' => ['required'],
+
         ]);
 
-        // dd($validated);
         $dokter = Dokter::create([
             'user_id' => $validated['user_id'],
             'poli_id' => $validated['poli_id'],

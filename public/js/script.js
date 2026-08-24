@@ -117,12 +117,21 @@ $(document).ready(function () {
 // Jadwal dokter
 const jadwalList = document.getElementById("jadwalList");
 const template = document.getElementById("jadwalRowTemplate");
+let rowIndex = 0; // TAMBAHAN: counter index, terus naik, tidak boleh reset
 
 function addJadwalRow(day, start, end) {
     const clone = template.content.cloneNode(true);
+    const index = rowIndex++;
+
+    // Ubah __INDEX__ jadi angka asli di semua elemen ber-name
+    clone.querySelectorAll("[name]").forEach((el) => {
+        el.name = el.name.replace("__INDEX__", index);
+    });
+
     if (day) clone.querySelector(".field-day_of_week").value = day;
     if (start) clone.querySelector(".field-start_time").value = start;
     if (end) clone.querySelector(".field-end_time").value = end;
+
     clone.querySelector(".remove-jadwal-btn").addEventListener("click", (e) => {
         e.target.closest(".jadwal-row").remove();
     });

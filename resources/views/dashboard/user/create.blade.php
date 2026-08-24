@@ -13,102 +13,112 @@
         </div>
     </div>
 
-    <div class="d-flex justify-content-center">
-        <form action="/user" method="post" class="col-md-6">
-            @csrf
-            <div class="card border shadow-sm rounded-4 mb-3">
-                <div class="card-body p-4">
-                    <h6 class="fw-semibold mb-3">
-                        <i class="bi bi-person-vcard me-2 text-primary-emphasis"></i>Informasi Akun
-                    </h6>
-                    <div class="row g-3">
-                        <div class="col-12">
-                            <label class="form-label small fw-medium">Nama Lengkap</label>
-                            <input type="text" id="name" name="name"
-                                class="form-control @error('name') is-invalid @enderror"
-                                placeholder="Contoh: Lina Wijaya" required autofocus value="{{ old('name') }}" />
-                            @error('name')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label small fw-medium">Username</label>
-                            <input type="text" id="username" name="username"
-                                class="form-control @error('username') is-invalid @enderror"
-                                placeholder="Contoh: linawijaya01" required autofocus value="{{ old('username') }}" />
-                            @error('username')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label small fw-medium">Email</label>
-                            <input type="email" id="email" name="email"
-                                class="form-control @error('email') is-invalid @enderror"
-                                placeholder="nama@kliniksehati.id" required value="{{ old('email') }}" />
-                            @error('email')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label small fw-medium">Role</label>
-                            <select id="role" name="role_id"
-                                class="form-select @error('role_id') is-invalid @enderror">
-                                <option value="" selected disabled>Pilih role</option>
-                                @foreach ($roles as $role)
-                                    @if (old('role_id') == $role->id)
-                                        <option value="{{ $role->id }}" selected>{{ $role->name }}</option>
-                                    @else
-                                        <option value="{{ $role->id }}">{{ $role->name }}</option>
-                                    @endif
-                                @endforeach
-                            </select>
-                            @error('role_id')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card border shadow-sm rounded-4 mb-4">
-                <div class="card-body p-4">
-                    <h6 class="fw-semibold mb-3">
-                        <i class="bi bi-shield-lock me-2 text-primary-emphasis"></i>Password
-                    </h6>
-                    <div class="row g-3">
-                        <div class="mb-2">
-                            <label for="password" class="form-label small">Password</label>
-                            <div class="position-relative">
-                                <input type="password" id="InputPassword" name="password" class="form-control">
-                                <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-3"
-                                    style="cursor: pointer" id="togglePassword"></i>
+    <form action="/user" method="post">
+        @csrf
+        <div class="d-flex gap-3 mb-1 mx-1">
+            <div class="col-md-6">
+                <div class="card border shadow-sm rounded-4 mb-3">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold mb-3">
+                            <i class="bi bi-person-vcard me-2 text-primary-emphasis"></i>Informasi Akun
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label small fw-medium">Nama Lengkap</label>
+                                <input type="text" id="name" name="name"
+                                    class="form-control @error('name') is-invalid @enderror"
+                                    placeholder="Contoh: Lina Wijaya" required autofocus value="{{ old('name') }}" />
+                                @error('name')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-medium">Username</label>
+                                <input type="text" id="username" name="username"
+                                    class="form-control @error('username') is-invalid @enderror"
+                                    placeholder="Contoh: linawijaya01" required autofocus
+                                    value="{{ old('username') }}" />
+                                @error('username')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-medium">Email</label>
+                                <input type="email" id="email" name="email"
+                                    class="form-control @error('email') is-invalid @enderror"
+                                    placeholder="nama@kliniksehati.id" required value="{{ old('email') }}" />
+                                @error('email')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-medium">Role</label>
+                                <select id="role" name="role_id"
+                                    class="form-select @error('role_id') is-invalid @enderror">
+                                    <option value="" selected disabled>Pilih role</option>
+                                    @foreach ($roles as $role)
+                                        @if (old('role_id') == $role->id)
+                                            <option value="{{ $role->id }}" selected>{{ $role->name }}</option>
+                                        @else
+                                            <option value="{{ $role->id }}">{{ $role->name }}</option>
+                                        @endif
+                                    @endforeach
+                                </select>
+                                @error('role_id')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                         </div>
                     </div>
-                    {{-- <div class="col-12">
-                        <label class="form-label small fw-medium">Konfirmasi Password</label>
-                        <input type="password" id="password" name="password" class="form-control"
-                            placeholder="Password" required />
-                    </div> --}}
                 </div>
             </div>
 
-            <div class="d-flex justify-content-end flex-wrap gap-2">
-                <a href="/user" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
-                <button type="submit" class="btn btn-primary rounded-pill px-4">
-                    <i class="bi bi-check2-circle me-1"></i>Simpan User
-                </button>
+            <div class="col-md-6">
+                <div class="card border shadow-sm rounded-4 mb-4">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold mb-3">
+                            <i class="bi bi-shield-lock me-2 text-primary-emphasis"></i>Password
+                        </h6>
+                        <div class="row g-3">
+                            <div class="mb-2">
+                                <label for="password" class="form-label small">Password</label>
+                                <div class="position-relative">
+                                    <input type="password" id="InputPassword" name="password" class="form-control"
+                                        placeholder="Password">
+                                    <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
+                                        style="cursor: pointer" id="togglePassword"></i>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <label for="password_confirm" class="form-label small">Konfirmasi Password</label>
+                                <div class="position-relative">
+                                    <input type="password" id="InputConfirmPassword2" name="password_confirm"
+                                        class="form-control" placeholder="Password Konfirmasi">
+                                    <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
+                                        style="cursor: pointer" id="toggleConfirmPassword2"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end flex-wrap gap-2">
+                    <a href="/user" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">
+                        <i class="bi bi-check2-circle me-1"></i>Simpan User
+                    </button>
+                </div>
             </div>
-        </form>
-    </div>
+        </div>
+    </form>
 
 
     {{-- <div class="col-md-6">

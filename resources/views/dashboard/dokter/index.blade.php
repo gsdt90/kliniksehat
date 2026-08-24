@@ -16,6 +16,9 @@
         <a href="/dokter/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah Dokter</a>
     </div>
 
+    <!-- For Sweetalert -->
+    <div class="flashData" data-flashdata="{{ session('success') }}"></div>
+
     <div class="row g-3">
         @foreach ($dokters as $dokter)
             <div class="col-md-6 col-lg-4">
@@ -47,22 +50,24 @@
     </div>
 
     {{-- Tabel Dokter --}}
-    <div class="card border-0 shadow-sm mt-4">
+    <div class="card border-1 shadow-sm mt-4">
         <div class="card-body">
-            <h6 class="fw-bold mb-3">Jadwal Praktik Minggu Ini</h6>
+            <h6 class="fw-bold mb-3">
+                <i class="bi bi-calendar2-week me-2 text-primary-emphasis"></i>Jadwal Praktik Minggu Ini
+            </h6>
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead class="table-light">
                         <tr>
                             <th>Dokter</th>
                             <th>Poli</th>
-                            <th>Senin</th>
-                            <th>Selasa</th>
-                            <th>Rabu</th>
-                            <th>Kamis</th>
-                            <th>Jumat</th>
-                            <th>Sabtu</th>
-                            <th>Minggu</th>
+                            <th class="text-center">Senin</th>
+                            <th class="text-center">Selasa</th>
+                            <th class="text-center">Rabu</th>
+                            <th class="text-center">Kamis</th>
+                            <th class="text-center">Jumat</th>
+                            <th class="text-center">Sabtu</th>
+                            <th class="text-center">Minggu</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -76,11 +81,11 @@
                                         $schedule = $dokter->schedule->firstWhere('day_of_week', $day);
                                     @endphp
                                     @if ($schedule)
-                                        <td>{{ $schedule->start_time->format('H:i') }} -
+                                        <td class="text-center">{{ $schedule->start_time->format('H:i') }} -
                                             {{ $schedule->end_time->format('H:i') }}
                                         </td>
                                     @else
-                                        <td class="text-muted">-</td>
+                                        <td class="text-muted text-center">-</td>
                                     @endif
                                 @endforeach
                             </tr>

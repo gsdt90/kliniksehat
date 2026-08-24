@@ -37,6 +37,27 @@
 
     <div class="card border shadow-sm rounded-4">
         <div class="card-body p-4">
+            {{-- Tombol tampilkan User berdasarkan role dan pencarian --}}
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="userFilter" id="allUser" checked />
+                    <label class="btn btn-outline-primary btn-sm rounded-pill me-1" for="fAll">Semua (24)</label>
+                    <input type="radio" class="btn-check" name="userFilter" id="fAdmin" />
+                    <label class="btn btn-outline-primary btn-sm rounded-pill me-1" for="fAdmin">Admin (3)</label>
+                    <input type="radio" class="btn-check" name="userFilter" id="fDokter" />
+                    <label class="btn btn-outline-primary btn-sm rounded-pill me-1" for="fDokter">Dokter (14)</label>
+                    <input type="radio" class="btn-check" name="userFilter" id="fStaf" />
+                    <label class="btn btn-outline-primary btn-sm rounded-pill" for="fStaf">Staf (7)</label>
+                </div>
+                <form>
+                    <div class="position-relative">
+                        <i class="bi bi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                        <input type="search" id="search" name="search" class="form-control ps-5"
+                            placeholder="Cari user..." autocomplete="off" />
+                    </div>
+                </form>
+            </div>
+
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>

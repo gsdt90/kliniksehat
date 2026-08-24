@@ -15,13 +15,14 @@
 
     <form action="/dokter" method="post">
         @csrf
-        <div class="d-flex">
-            <div class="col-md-6 mx-1">
-                <div class="card border-1 shadow-sm rounded-4 mb-3">
+        <div class="d-flex gap-2 mb-1">
+            <div class="col-md-6">
+                <div class="card border-1 shadow-sm rounded-4 mb-2">
                     <div class="card-body p-4">
                         <h6 class="fw-semibold mb-3"><i class="bi bi-person-vcard me-2 text-primary-emphasis"></i>Akun
                             User
                         </h6>
+                        {{-- List pilih users --}}
                         <label class="form-label small fw-medium">Pilih User</label>
                         <select id="user" name="user_id" class="form-select @error('user_id') is-invalid @enderror"
                             required>
@@ -40,12 +41,17 @@
                                 @endif
                             @endforeach
                         </select>
+                        @error('user_id')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                         <div class="form-text">
                             Belum ada akunnya? <a href="/user" class="link-primary">Buat user baru
                                 dengan role Dokter</a> terlebih dahulu.
                         </div>
 
-                        {{-- Muncul setelah user dipilih, preview (readonly) dari data users --}}
+                        {{-- Muncul setelah user dipilih, preview dari data users --}}
                         <div id="userPreview"
                             class="d-none mt-3 bg-primary-subtle rounded-3 p-3 d-flex align-items-center gap-3">
                             <span id="userPreviewAvatar"
@@ -60,7 +66,7 @@
                 </div>
 
                 {{-- Data Dokter --}}
-                <div class="card border-1 shadow-sm rounded-4 mb-3">
+                <div class="card border-1 shadow-sm rounded-4 mb-2">
                     <div class="card-body p-4">
                         <h6 class="fw-semibold mb-3"><i
                                 class="bi bi-clipboard2-pulse me-2 text-primary-emphasis"></i>Informasi
@@ -68,7 +74,8 @@
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label class="form-label small fw-medium">Spesialisasi</label>
-                                <select id="poli" name="poli_id" class="form-select" required>
+                                <select id="poli" name="poli_id"
+                                    class="form-select @error('poli_id') is-invalid @enderror " required>
                                     <option value="" selected disabled>Pilih spesialisasi</option>
                                     @foreach ($polis as $poli)
                                         @if (old('poli_id') == $poli->id)
@@ -79,6 +86,11 @@
                                         @endif
                                     @endforeach
                                 </select>
+                                @error('poli_id')
+                                    <div class="invalid-feedback">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-medium">No. STR</label>
@@ -87,13 +99,18 @@
                                     placeholder="Nomor Surat Tanda Registrasi" required
                                     value="{{ old('str_number') }}">
                             </div>
+                            @error('str_number')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                     </div>
                 </div>
             </div>
 
             {{-- Jadwal Praktik --}}
-            <div class="col-md-6 mx-1">
+            <div class="col-md-6">
                 <div class="card border-1 shadow-sm rounded-4 mb-3">
                     <div class="card-body p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -105,6 +122,7 @@
 
                         <div id="jadwalList" class="d-flex flex-column gap-2">
                             {{-- baris jadwal di-clone dari template lewat JS --}}
+
                         </div>
                     </div>
                 </div>
@@ -113,10 +131,8 @@
                 <template id="jadwalRowTemplate">
                     <div class="row g-2 align-items-center jadwal-row">
                         <div class="col-5 col-md-5">
-                            <select id="day_of_week" name="day_of_week"
-                                class="form-select form-select-sm field-day_of_week @error('day_of_week')
-                                    is-invalid
-                                @enderror"
+                            <select name="schedules[__INDEX__][day_of_week]"
+                                class="form-select form-select-sm field-day_of_week @error('day_of_week') is-invalid @enderror"
                                 required>
                                 <option value="" selected disabled>Hari</option>
                                 <option value="Senin">Senin</option>
@@ -129,16 +145,15 @@
                             </select>
                         </div>
                         <div class="col-3 col-md-3">
-                            <input type="time" id="start_time" name="start_time"
+                            <input type="time" name="schedules[__INDEX__][start_time]"
                                 class="form-control form-control-sm field-start_time
-                                @error('start_time')
-                                    is-invalid
-                                @enderror"
+                                @error('start_time') is-invalid @enderror"
                                 required>
                         </div>
                         <div class="col-3 col-md-3">
-                            <input type="time" id="end_time" name="end_time"
-                                class="form-control form-control-sm field-end_time" required>
+                            <input type="time" name="schedules[__INDEX__][end_time]"
+                                class="form-control form-control-sm field-end_time @error('end_time') is-invalid @enderror"
+                                required>
                         </div>
                         <div class="col-1 text-end">
                             <button type="button"
@@ -150,7 +165,7 @@
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card border-0 shadow-sm rounded-4 mb-3">
             <div class="card-body p-4">
                 <h6 class="fw-semibold mb-3"><i class="bi bi-info-circle me-2 text-primary-emphasis"></i>Status Akun
                 </h6>
