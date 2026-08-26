@@ -90,15 +90,16 @@ class DashboardDokterController extends Controller
      */
     public function edit(Dokter $dokter)
     {
-
-        // $user = User::get();
         $poli = Poli::get();
-        $schedules = Schedule::get();
+
+        $schedules = Schedule::whereHas('dokter', fn($query)
+        => $query->where('dokter_id', $dokter->id))
+            ->get();
+
         return view('dashboard.dokter.edit', [
             'title' => 'Manajemen Dokter',
             'subtitle' => 'Ubah Data Dokter',
             'dokter' => $dokter,
-            'user' => User::get(),
             'polis' => $poli,
             'schedules' => $schedules
         ]);

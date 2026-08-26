@@ -116,39 +116,35 @@
 
                 {{-- Template 1 baris jadwal (disembunyikan, dipakai JS untuk clone) --}}
                 <template id="jadwalRowTemplate">
-                    <div class="row g-2 align-items-center jadwal-row">
-                        <div class="col-5 col-md-5">
-                            <select name="schedules[__INDEX__][day_of_week]"
-                                class="form-select form-select-sm field-day_of_week @error('day_of_week') is-invalid @enderror"
-                                required>
-                                @foreach ($schedules as $schedule)
-                                    @if (old('day_of_week', $schedule->day_of_week) == $schedule->day_of_week)
-                                        <option value="{{ $schedule->day_of_week }}" selected>
-                                            {{ $schedule->day_of_week }}</option>
-                                    @else
-                                        <option value="{{ $schedule->day_of_week }}">{{ $schedule->day_of_week }}
-                                        </option>
-                                    @endif
-                                @endforeach
-                            </select>
+                    @foreach ($schedules as $schedule)
+                        <div class="row g-2 align-items-center jadwal-row">
+                            <div class="col-5 col-md-5">
+                                <select name="schedules[ {{ $loop->index }}][day_of_week]"
+                                    class="form-select form-select-sm field-day_of_week @error('day_of_week') is-invalid @enderror"
+                                    required>
+                                    @foreach (['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'] as $day)
+                                        <option value="{{ $day }}"
+                                            {{ old("schedules.$loop->index.day_of_week", $schedule->day_of_week) == $day ? 'selected' : '' }}>
+                                            {{ $day }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-3 col-md-3">
+                                <input type="time" name="schedules.$loop->index.[start_time]"
+                                    class="form-control form-control-sm field-start_time" required>
+                            </div>
+                            <div class="col-3 col-md-3">
+                                <input type="time" name="schedules.$loop->index.[end_time]"
+                                    class="form-control form-control-sm field-end_time" required>
+                            </div>
+                            <div class="col-1 text-end">
+                                <button type="button"
+                                    class="btn btn-outline-danger btn-sm rounded-circle remove-jadwal-btn"><i
+                                        class="bi bi-trash3"></i></button>
+                            </div>
                         </div>
-                        <div class="col-3 col-md-3">
-                            <input type="time" name="schedules[__INDEX__][start_time]"
-                                class="form-control form-control-sm field-start_time
-                                @error('start_time') is-invalid @enderror"
-                                required>
-                        </div>
-                        <div class="col-3 col-md-3">
-                            <input type="time" name="schedules[__INDEX__][end_time]"
-                                class="form-control form-control-sm field-end_time @error('end_time') is-invalid @enderror"
-                                required>
-                        </div>
-                        <div class="col-1 text-end">
-                            <button type="button"
-                                class="btn btn-outline-danger btn-sm rounded-circle remove-jadwal-btn"><i
-                                    class="bi bi-trash3"></i></button>
-                        </div>
-                    </div>
+                    @endforeach
+
                 </template>
             </div>
         </div>

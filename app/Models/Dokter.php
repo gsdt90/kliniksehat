@@ -17,6 +17,8 @@ class Dokter extends Model
     /** @use HasFactory<\Database\Factories\DokterFactory> */
     use HasFactory, Notifiable;
 
+    protected $with = ['poli', 'schedule'];
+
     /* public function getRouteKeyName(): string
     {
         return 'username';
@@ -44,10 +46,12 @@ class Dokter extends Model
     {
         return $this->belongsTo(User::class);
     }
+
     public function poli(): BelongsTo
     {
         return $this->belongsTo(Poli::class);
     }
+
     public function schedule(): HasMany
     {
         return $this->hasMany(Schedule::class);
