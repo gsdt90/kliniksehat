@@ -1,3 +1,7 @@
+import $ from "jquery";
+import Swal from "sweetalert2";
+import * as bootstrap from "bootstrap";
+
 $("#mainNav .nav-link[data-target]").on("click", function (e) {
     e.preventDefault();
 
@@ -5,11 +9,11 @@ $("#mainNav .nav-link[data-target]").on("click", function (e) {
     $(this).addClass("active");
 
     const target = $(this).data("target");
-    $(".page-section").$.each(function () {
+    $(".page-section").each(function () {
         $(this).toggleClass("active", this.id === target);
     });
 
-    const offcanvasEl = $document.getElementById("sidebarOffcanvas");
+    const offcanvasEl = document.getElementById("sidebarOffcanvas");
     const oc = bootstrap.Offcanvas.getInstance(offcanvasEl);
     if (oc) oc.hide();
 });
