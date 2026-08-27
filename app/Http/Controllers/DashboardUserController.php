@@ -14,9 +14,8 @@ class DashboardUserController extends Controller
      */
     public function index()
     {
-        // dump(request('search'));
         $role = Role::all();
-        $user = User::filter(request(['search', 'role']))->paginate(6)->withQueryString();
+        $user = User::filter(request(['search', 'role']))->latest()->paginate(6)->withQueryString();
         $total = fn($role) => User::whereHas('role', fn($query) => $query->where('name', $role))->count();
 
         return view('dashboard.user.index', [
@@ -97,8 +96,7 @@ class DashboardUserController extends Controller
      */
     public function update(Request $request, user $user)
     {
-        //
-        $rules = ([
+        $validated = $request->validate([
             'name' => 'required|max:255',
             'role_id' => 'required',
             // Jika username tidak diganti maka akan tetap lolos, 
@@ -107,9 +105,7 @@ class DashboardUserController extends Controller
             'email' => 'required|unique:users,email,' . $user->id,
         ]);
 
-        $validated = $request->validate($rules);
-
-        User::where('id', $user->id)->update($validated);
+        $user->where('id', $user->id)->update($validated);
 
         return redirect('/user')->with('success', 'Berhasil memperbarui data User!');
     }
@@ -119,7 +115,7 @@ class DashboardUserController extends Controller
      */
     public function destroy(User $user)
     {
-        User::destroy($user->id);
+        $user->destroy($user->id);
 
         return redirect('/user')->with('success', 'Akun Berhasil di Hapus!');
     }

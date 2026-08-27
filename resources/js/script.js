@@ -131,7 +131,12 @@ $(document).ready(function () {
 $(function () {
     const $jadwalList = $("#jadwalList");
     const templateHtml = $("#jadwalRowTemplate").html();
-    let rowIndex = 0; // counter index, terus naik, tidak boleh reset
+    // let rowIndex = 0; // counter index, terus naik, tidak boleh reset
+
+    // di halaman EDIT, jadwalStartIndex sudah di-set dari Blade (misal 3)
+    // di halaman CREATE, variabel ini tidak ada → mulai dari 0
+    let rowIndex =
+        typeof jadwalStartIndex !== "undefined" ? jadwalStartIndex : 0;
 
     function addJadwalRow(day, start, end) {
         const $clone = $(templateHtml);
@@ -146,13 +151,22 @@ $(function () {
         if (start) $clone.find(".field-start_time").val(start);
         if (end) $clone.find(".field-end_time").val(end);
 
-        $clone.find(".remove-jadwal-btn").on("click", function () {
+        /*  $clone.find(".remove-jadwal-btn").on("click", function () {
             $(this).closest(".jadwal-row").remove();
-        });
+        }); */
+
         $jadwalList.append($clone);
     }
+
     $("#addJadwalBtn").on("click", () => addJadwalRow());
 
-    // Mulai dengan 1 baris kosong
-    addJadwalRow();
+    $jadwalList.on("click", ".remove-jadwal-btn", function () {
+        $(this).closest(".jadwal-row").remove();
+    });
+
+    // HANYA panggil baris kosong otomatis kalau di halaman CREATE
+    // (yaitu saat jadwalStartIndex belum di-set / bernilai 0 dan belum ada baris sama sekali)
+    if (typeof jadwalStartIndex === "undefined") {
+        addJadwalRow();
+    }
 });

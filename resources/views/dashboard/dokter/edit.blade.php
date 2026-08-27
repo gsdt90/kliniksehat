@@ -13,7 +13,7 @@
         </div>
     </div>
     {{-- @dump($dokter->user->name) --}}
-    <form action="/dokter" method="post">
+    <form action="/dokter/{{ $dokter->id }}" method="post">
         @method('put')
         @csrf
         <div class="d-flex gap-2 mb-1">
@@ -24,21 +24,31 @@
                             User
                         </h6>
                         {{-- List pilih users --}}
-                        <label class="form-label small fw-medium">Pilih User</label>
-                        <select id="user" name="user_id" class="form-select @error('user_id') is-invalid @enderror"
+                        <div class="col-md-12 mb-2">
+                            <label class="form-label small fw-medium">Nama Dokter</label>
+                            <input type="text" id="user" name="name"
+                                class="form-control @error('name') is-invalid @enderror" required
+                                value="{{ $dokter->user->name }}">
+                        </div>
+                        <div class="col-md-12 mb-2">
+                            <label class="form-label small fw-medium">Email</label>
+                            <input type="email" id="email" name="email"
+                                class="form-control @error('email') is-invalid @enderror" required
+                                value="{{ $dokter->user->email }}">
+                        </div>
+                        {{-- <select id="user" name="user_id" class="form-select @error('user_id') is-invalid @enderror"
                             required>
                             <option value="{{ $dokter->user->id }}" data-name="{{ $dokter->user->name }}"
                                 data-email="{{ $dokter->user->email }}" selected>
-                                {{ $dokter->user->name }} —
+                                {{ $dokter->user->name }} |
                                 {{ $dokter->user->email }}
                             </option>
-                        </select>
+                        </select> --}}
                         @error('user_id')
                             <div class="invalid-feedback">
                                 {{ $message }}
                             </div>
                         @enderror
-
                         {{-- Muncul setelah user dipilih, preview dari data users --}}
                         <div id="userPreview"
                             class="mt-3 bg-primary-subtle rounded-3 p-3 d-flex align-items-center gap-3">
@@ -96,7 +106,7 @@
                 </div>
             </div>
 
-            {{-- Jadwal Praktik --}}
+            {{-- Update Jadwal Praktik --}}
             <div class="col-md-6">
                 <div class="card border-1 shadow-sm rounded-4 mb-3">
                     <div class="card-body p-4">
@@ -106,46 +116,53 @@
                             <button type="button" class="btn btn-outline-primary btn-sm rounded-pill"
                                 id="addJadwalBtn"><i class="bi bi-plus-lg"></i> Tambah Jadwal</button>
                         </div>
-
                         <div id="jadwalList" class="d-flex flex-column gap-2">
-                            {{-- baris jadwal di-clone dari template lewat JS --}}
-
+                            @foreach ($schedules as $schedule)
+                                <div class="row g-2 align-items-center jadwal-row">
+                                    <div class="col-5 col-md-5">
+                                        <select name="schedules[{{ $loop->index }}][day_of_week]"
+                                            class="form-select form-select-sm field-day_of_week @error('day_of_week') is-invalid @enderror"
+                                            required>
+                                            @foreach ($days as $day)
+                                                <option value="{{ $day }}"
+                                                    {{ old("schedules.{$loop->index}.day_of_week", $schedule->day_of_week) == $day ? 'selected' : '' }}>
+                                                    {{ $day }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-3 col-md-3">
+                                        <input type="time" name="schedules[{{ $loop->index }}][start_time]"
+                                            class="form-control form-control-sm field-start_time @error('start_time') is-invalid @enderror"
+                                            required
+                                            value="{{ old("schedules.{$loop->index}.start_time", $schedule->start_time->format('H:i')) }}">
+                                    </div>
+                                    <div class="col-3 col-md-3">
+                                        <input type="time" name="schedules[{{ $loop->index }}][end_time]"
+                                            class="form-control form-control-sm field-end_time @error('end_time') is-invalid @enderror"
+                                            required
+                                            value="{{ old("schedules.{$loop->index}.end_time", $schedule->end_time->format('H:i')) }}">
+                                    </div>
+                                    <div class="col-1 text-end">
+                                        <button type="button"
+                                            class="btn btn-outline-danger btn-sm rounded-circle remove-jadwal-btn"><i
+                                                class="bi bi-trash3"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
 
                 {{-- Template 1 baris jadwal (disembunyikan, dipakai JS untuk clone) --}}
-                <template id="jadwalRowTemplate">
-                    @foreach ($schedules as $schedule)
-                        <div class="row g-2 align-items-center jadwal-row">
-                            <div class="col-5 col-md-5">
-                                <select name="schedules[ {{ $loop->index }}][day_of_week]"
-                                    class="form-select form-select-sm field-day_of_week @error('day_of_week') is-invalid @enderror"
-                                    required>
-                                    @foreach (['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'] as $day)
-                                        <option value="{{ $day }}"
-                                            {{ old("schedules.$loop->index.day_of_week", $schedule->day_of_week) == $day ? 'selected' : '' }}>
-                                            {{ $day }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-3 col-md-3">
-                                <input type="time" name="schedules.$loop->index.[start_time]"
-                                    class="form-control form-control-sm field-start_time" required>
-                            </div>
-                            <div class="col-3 col-md-3">
-                                <input type="time" name="schedules.$loop->index.[end_time]"
-                                    class="form-control form-control-sm field-end_time" required>
-                            </div>
-                            <div class="col-1 text-end">
-                                <button type="button"
-                                    class="btn btn-outline-danger btn-sm rounded-circle remove-jadwal-btn"><i
-                                        class="bi bi-trash3"></i></button>
-                            </div>
-                        </div>
-                    @endforeach
+                <x-common.jadwal-dokter :$days />
 
-                </template>
+
+                {{-- JS mulai index dari mana, SETELAH jadwal lama --}}
+                <script>
+                    var jadwalStartIndex = {{ count($schedules) }};
+                </script>
             </div>
         </div>
 
@@ -158,16 +175,19 @@
                     class="alert bg-info-subtle text-info-emphasis border-0 rounded-3 d-flex gap-2 mb-0">
                     <i class="bi bi-link-45deg fs-5"></i>
                     <div class="small">
-                        Data di halaman ini hanya <strong>melengkapi profil profesi</strong> untuk user yang dipilih di
+                        Data di halaman ini hanya <strong>melengkapi profil profesi</strong> untuk user yang dipilih
+                        di
                         atas.
-                        Akun login (email, password) sudah ditangani lewat proses aktivasi saat user itu pertama dibuat.
+                        Akun login (email, password) sudah ditangani lewat proses aktivasi saat user itu pertama
+                        dibuat.
                     </div>
                 </div>
 
                 {{-- Informasi --}}
                 <div class="d-none text-muted small">
                     Akun terhubung ke user <span class="fw-medium text-body" id="statusEditNama">-</span> —
-                    untuk urusan reset password, buka user ini di <a href="form-user.html" class="link-primary">halaman
+                    untuk urusan reset password, buka user ini di <a href="form-user.html"
+                        class="link-primary">halaman
                         Edit User</a>.
                 </div>
             </div>

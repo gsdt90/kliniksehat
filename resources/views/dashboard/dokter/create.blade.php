@@ -31,12 +31,12 @@
                                 @if (old('user_id') == $dokter->id)
                                     <option value="{{ $dokter->id }}" data-name="{{ $dokter->name }}"
                                         data-email="{{ $dokter->email }}" selected>
-                                        {{ $dokter->name }} —
+                                        {{ $dokter->name }} |
                                         {{ $dokter->email }}</option>
                                 @else
                                     <option value="{{ $dokter->id }}" data-name="{{ $dokter->name }}"
                                         data-email="{{ $dokter->email }}">
-                                        {{ $dokter->name }} —
+                                        {{ $dokter->name }} |
                                         {{ $dokter->email }}</option>
                                 @endif
                             @endforeach
@@ -128,40 +128,8 @@
                 </div>
 
                 {{-- Template 1 baris jadwal (disembunyikan, dipakai JS untuk clone) --}}
-                <template id="jadwalRowTemplate">
-                    <div class="row g-2 align-items-center jadwal-row">
-                        <div class="col-5 col-md-5">
-                            <select name="schedules[__INDEX__][day_of_week]"
-                                class="form-select form-select-sm field-day_of_week @error('day_of_week') is-invalid @enderror"
-                                required>
-                                <option value="" selected disabled>Hari</option>
-                                <option value="Senin">Senin</option>
-                                <option value="Selasa">Selasa</option>
-                                <option value="Rabu">Rabu</option>
-                                <option value="Kamis">Kamis</option>
-                                <option value="Jumat">Jumat</option>
-                                <option value="Sabtu">Sabtu</option>
-                                <option value="Minggu">Minggu</option>
-                            </select>
-                        </div>
-                        <div class="col-3 col-md-3">
-                            <input type="time" name="schedules[__INDEX__][start_time]"
-                                class="form-control form-control-sm field-start_time
-                                @error('start_time') is-invalid @enderror"
-                                required>
-                        </div>
-                        <div class="col-3 col-md-3">
-                            <input type="time" name="schedules[__INDEX__][end_time]"
-                                class="form-control form-control-sm field-end_time @error('end_time') is-invalid @enderror"
-                                required>
-                        </div>
-                        <div class="col-1 text-end">
-                            <button type="button"
-                                class="btn btn-outline-danger btn-sm rounded-circle remove-jadwal-btn"><i
-                                    class="bi bi-trash3"></i></button>
-                        </div>
-                    </div>
-                </template>
+                <x-common.jadwal-dokter :$days />
+
             </div>
         </div>
 
@@ -183,8 +151,7 @@
                 {{-- Informasi --}}
                 <div class="d-none text-muted small">
                     Akun terhubung ke user <span class="fw-medium text-body" id="statusEditNama">-</span> —
-                    untuk urusan reset password, buka user ini di <a href="form-user.html"
-                        class="link-primary">halaman
+                    untuk urusan reset password, buka user ini di <a href="form-user.html" class="link-primary">halaman
                         Edit User</a>.
                 </div>
             </div>

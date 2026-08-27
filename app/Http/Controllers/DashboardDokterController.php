@@ -34,6 +34,7 @@ class DashboardDokterController extends Controller
      */
     public function create()
     {
+        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
         // User dengan role dokter yang belum ada di table dokter
         $dokters = User::whereHas('role', fn($query)
         => $query->where('name', 'Dokter'))
@@ -44,6 +45,7 @@ class DashboardDokterController extends Controller
             'title' => 'Manajemen Dokter',
             'subtitle' => 'Tambah Dokter Baru',
             'dokters' => $dokters,
+            'days' => $days,
             'polis' => $poli
         ]);
     }
@@ -90,8 +92,10 @@ class DashboardDokterController extends Controller
      */
     public function edit(Dokter $dokter)
     {
+        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
         $poli = Poli::get();
 
+        // Queri schedule berdasarkan id dokter yang dipilih
         $schedules = Schedule::whereHas('dokter', fn($query)
         => $query->where('dokter_id', $dokter->id))
             ->get();
@@ -101,6 +105,7 @@ class DashboardDokterController extends Controller
             'subtitle' => 'Ubah Data Dokter',
             'dokter' => $dokter,
             'polis' => $poli,
+            'days' => $days,
             'schedules' => $schedules
         ]);
     }
@@ -110,7 +115,34 @@ class DashboardDokterController extends Controller
      */
     public function update(Request $request, Dokter $dokter)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|max:255,' . $dokter->user_id,
+            'email' => 'required|unique:users,email,' . $dokter->user_id,
+            'poli_id' => ['required', 'max:15'],
+            'str_number' => ['required', 'max:15'],
+            'schedules' => ['required', 'array'],
+            'schedules.*.day_of_week' => ['required'],
+            'schedules.*.start_time' => ['required'],
+            'schedules.*.end_time' => ['required']
+        ]);
+
+        $dokter->user()->where('id', $dokter->user_id)->update([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+        ]);
+
+        $dokter->where('id', $dokter->id)->update(
+            [
+
+                'poli_id' => $validated['poli_id'],
+                'str_number' => $validated['str_number']
+            ]
+        );
+
+        $dokter->schedule()->delete($validated['schedules']);
+        $dokter->schedule()->createMany($validated['schedules']);
+
+        return redirect('/dokter')->with('success', 'Berhasil memperbarui data Dokter!');
     }
 
     /**

@@ -21,6 +21,9 @@
 
     <div class="row g-3">
         @foreach ($dokters as $dokter)
+            @php
+                $isActive = $dokter->schedule->pluck('day_of_week')->contains($today);
+            @endphp
             <div class="col-md-6 col-lg-4">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body d-flex gap-3 align-items-center">
@@ -29,6 +32,13 @@
                         <div class="flex-grow-1">
                             <div class="fw-bold">{{ $dokter->user->name }}</div>
                             <div class="small text-muted">Poli {{ $dokter->poli->poli_name }}</div>
+                            <div class="mt-3 text-muted small">
+                                <div class="mb-1">
+                                    <i class="bi bi-clock-history me-1"></i>{{ $today }},
+                                    08.00–14.00
+                                </div>
+                                {{-- <div><i class="bi bi-people"></i> 8 pasien hari ini</div> --}}
+                            </div>
                             @php
                                 $isActive = $dokter->schedule->pluck('day_of_week')->contains($today);
                             @endphp
