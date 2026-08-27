@@ -116,7 +116,7 @@ class DashboardDokterController extends Controller
     public function update(Request $request, Dokter $dokter)
     {
         $validated = $request->validate([
-            'name' => 'required|max:255,' . $dokter->user_id,
+            'name' => 'required|max:255',
             'email' => 'required|unique:users,email,' . $dokter->user_id,
             'poli_id' => ['required', 'max:15'],
             'str_number' => ['required', 'max:15'],
