@@ -8,6 +8,7 @@ use App\Models\Schedule;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class DashboardDokterController extends Controller
 {
@@ -18,12 +19,18 @@ class DashboardDokterController extends Controller
     public function index()
     {
         $poli = Poli::get();
-        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+        $dokters = Dokter::get();
+        $days = [0 => 'Minggu', 1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'];
+        $today = $days[now()->dayOfWeek];
+        $dokters->each(function ($dokter) use ($today) {
+            $dokter->todaySchedule = $dokter->schedule
+                ->where('day_of_week', $today)->first();
+        });
 
         return view('dashboard.dokter.index', [
             'title' => 'Manajemen Dokter',
-            'dokters' => Dokter::latest()->get(),
-            'today' => Carbon::now()->translatedFormat('l'),
+            'dokters' => $dokters,
+            'today' => $today,
             'polis' => $poli,
             'days' => $days
         ]);
@@ -34,7 +41,7 @@ class DashboardDokterController extends Controller
      */
     public function create()
     {
-        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+        $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
         // User dengan role dokter yang belum ada di table dokter
         $dokters = User::whereHas('role', fn($query)
         => $query->where('name', 'Dokter'))
@@ -59,7 +66,7 @@ class DashboardDokterController extends Controller
         $validated = $request->validate([
             'user_id' => ['required', 'unique:dokters', 'max:15'],
             'poli_id' => ['required', 'max:15'],
-            'str_number' => ['required', 'max:255'],
+            'str_number' => ['required', 'unique:dokters', 'max:255'],
             'schedules' => ['required', 'array'],
             'schedules.*.day_of_week' => ['required'],
             'schedules.*.start_time' => ['required'],
@@ -75,7 +82,6 @@ class DashboardDokterController extends Controller
 
         $dokter->schedule()->createMany($validated['schedules']);
 
-        // is valid...
         return redirect('/dokter')->with('success', 'Berhasil menambahkan dokter!');
     }
 
@@ -119,7 +125,11 @@ class DashboardDokterController extends Controller
             'name' => 'required|max:255',
             'email' => 'required|unique:users,email,' . $dokter->user_id,
             'poli_id' => ['required', 'max:15'],
-            'str_number' => ['required', 'max:15'],
+            'str_number' => [
+                'required',
+                'max:15',
+                // Rule::unique('users', 'str_number')->ignore($dokter->user_id)
+            ],
             'schedules' => ['required', 'array'],
             'schedules.*.day_of_week' => ['required'],
             'schedules.*.start_time' => ['required'],

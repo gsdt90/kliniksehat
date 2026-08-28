@@ -24,7 +24,7 @@ return new class extends Migration
                 table: 'polis',
                 indexName: 'polis_poli_id'
             );
-            $table->string('str_number');
+            $table->string('str_number')->unique();
             // $table->string('status_praktik');
             $table->timestamps();
         });

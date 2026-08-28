@@ -8,7 +8,7 @@
                 </div>
                 <div>
                     <div class="fw-bold font-heading text-primary-emphasis lh-1">
-                        Klinik Sehati
+                        Klinik Sehat
                     </div>
                     <div class="text-muted lh-1" style="font-size: 0.7rem">
                         Sistem Administrasi
@@ -28,8 +28,6 @@
                 User</x-layout.nav-link>
             <x-layout.nav-link href="/dokter" :active="request()->is('dokter*')"><i class="bi bi-clipboard2-pulse-fill"></i>Manajemen
                 Dokter</x-layout.nav-link>
-
-
         </ul>
         <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
             Lainnya

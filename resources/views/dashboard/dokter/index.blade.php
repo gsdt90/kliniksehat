@@ -21,9 +21,6 @@
 
     <div class="row g-3">
         @foreach ($dokters as $dokter)
-            @php
-                $isActive = $dokter->schedule->pluck('day_of_week')->contains($today);
-            @endphp
             <div class="col-md-6 col-lg-4">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body d-flex gap-3 align-items-center">
@@ -34,23 +31,19 @@
                             <div class="small text-muted">Poli {{ $dokter->poli->poli_name }}</div>
                             <div class="mt-3 text-muted small">
                                 <div class="mb-1">
-                                    <i class="bi bi-clock-history me-1"></i>{{ $today }},
-                                    08.00–14.00
+                                    <i class="bi bi-clock-history me-1"></i>
+                                    @if ($dokter->todaySchedule)
+                                        {{ $today }},
+                                        {{ $dokter->todaySchedule->start_time->format('H:i') }}-{{ $dokter->todaySchedule->end_time->format('H:i') }}
+                                    @else
+                                        -
+                                    @endif
                                 </div>
                                 {{-- <div><i class="bi bi-people"></i> 8 pasien hari ini</div> --}}
                             </div>
-                            @php
-                                $isActive = $dokter->schedule->pluck('day_of_week')->contains($today);
-                            @endphp
-                            @if ($isActive)
-                                <span class="badge bg-success-subtle text-success-emphasis mt-1">
-                                    Aktif
-                                </span>
-                            @else
-                                <span class="badge bg-danger-subtle text-danger-emphasis mt-1">
-                                    Cuti
-                                </span>
-                            @endif
+
+                            <span
+                                class="badge {{ $dokter->todaySchedule ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis' }} mt-1">{{ $dokter->todaySchedule ? 'Praktik' : 'Cuti' }}</span>
                         </div>
                         <a href="/dokter/{{ $dokter->id }}/edit" class="btn btn-sm btn-outline-secondary"><i
                                 class="bi bi-pencil"></i></a>
@@ -72,13 +65,13 @@
                         <tr>
                             <th>Dokter</th>
                             <th>Poli</th>
+                            <th class="text-center">Minggu</th>
                             <th class="text-center">Senin</th>
                             <th class="text-center">Selasa</th>
                             <th class="text-center">Rabu</th>
                             <th class="text-center">Kamis</th>
                             <th class="text-center">Jumat</th>
                             <th class="text-center">Sabtu</th>
-                            <th class="text-center">Minggu</th>
                         </tr>
                     </thead>
                     <tbody>
