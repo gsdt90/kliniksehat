@@ -128,8 +128,9 @@ class DashboardDokterController extends Controller
             'str_number' => [
                 'required',
                 'max:15',
-                // Rule::unique('users', 'str_number')->ignore($dokter->user_id)
+                Rule::unique('dokters', 'str_number')->ignore($dokter->id)
             ],
+            // 'str_number' => 'required|max:15|unique:dokters,str_number,' . $dokter->id,
             'schedules' => ['required', 'array'],
             'schedules.*.day_of_week' => ['required'],
             'schedules.*.start_time' => ['required'],

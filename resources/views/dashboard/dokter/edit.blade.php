@@ -36,14 +36,6 @@
                                 class="form-control @error('email') is-invalid @enderror" required
                                 value="{{ $dokter->user->email }}">
                         </div>
-                        {{-- <select id="user" name="user_id" class="form-select @error('user_id') is-invalid @enderror"
-                            required>
-                            <option value="{{ $dokter->user->id }}" data-name="{{ $dokter->user->name }}"
-                                data-email="{{ $dokter->user->email }}" selected>
-                                {{ $dokter->user->name }} |
-                                {{ $dokter->user->email }}
-                            </option>
-                        </select> --}}
                         @error('user_id')
                             <div class="invalid-feedback">
                                 {{ $message }}

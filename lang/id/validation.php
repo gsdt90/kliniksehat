@@ -31,6 +31,9 @@ return [
             'required' => ':attribute harus diisi!',
             'min' => ':Attribute tidak boleh kurang dari :min karakter!',
         ],
+        'str_number' => [
+            'unique' => ':Attribute ini sudah digunakan!',
+        ],
     ],
 
     /*
