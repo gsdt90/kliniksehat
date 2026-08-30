@@ -2,11 +2,12 @@
 
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DashboardDokterController;
+use App\Http\Controllers\LoginController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect('/dashboard');
+    return redirect('/auth/login');
 });
 
 Route::get('/dashboard', function () {
@@ -16,11 +17,7 @@ Route::get('/dashboard', function () {
     ]);
 });
 
-Route::get('auth/login', function () {
-    return view('auth.login.index', [
-        'title' => 'Login'
-    ]);
-});
+Route::get('auth/login', [LoginController::class, 'create']);
 
 Route::resource('user', DashboardUserController::class);
 

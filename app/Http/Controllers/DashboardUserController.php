@@ -16,7 +16,10 @@ class DashboardUserController extends Controller
     {
         $role = Role::all();
         $user = User::filter(request(['search', 'role']))->latest()->paginate(6)->withQueryString();
-        $total = fn($role) => User::whereHas('role', fn($query) => $query->where('name', $role))->count();
+        $total = fn($role) => User::whereHas(
+            'role',
+            fn($query) => $query->where('name', $role)
+        )->count();
 
         return view('dashboard.user.index', [
             'title' => 'Manajemen User',
@@ -54,12 +57,11 @@ class DashboardUserController extends Controller
                 'username' => 'required|unique:users|max:255',
                 'email' => 'required|unique:users|email:dns|max:255',
                 'role_id' => 'required',
-                'password' => 'required|min:5|max:255'
+                'password' => 'required|confirmed|min:5|max:50'
             ]
         );
 
         $validated['password'] = Hash::make($validated['password']);
-
 
         User::create($validated);
 
