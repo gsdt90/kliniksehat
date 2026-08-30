@@ -13,7 +13,8 @@
                 {{ now()->translatedFormat('l, d F Y') }}
             </div> --}}
         </div>
-        <a href="/dokter/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah Dokter</a>
+        <a href="/dashboard/dokter/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah
+            Dokter</a>
     </div>
 
     <!-- For Sweetalert -->
@@ -45,8 +46,8 @@
                             <span
                                 class="badge {{ $dokter->todaySchedule ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis' }} mt-1">{{ $dokter->todaySchedule ? 'Praktik' : 'Cuti' }}</span>
                         </div>
-                        <a href="/dokter/{{ $dokter->id }}/edit" class="btn btn-sm btn-outline-secondary"><i
-                                class="bi bi-pencil"></i></a>
+                        <a href="/dashboard/dokter/{{ $dokter->id }}/edit"
+                            class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
                     </div>
                 </div>
             </div>

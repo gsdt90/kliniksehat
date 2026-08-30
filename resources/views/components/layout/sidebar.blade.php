@@ -24,9 +24,10 @@
         <ul class="nav nav-pills flex-column gap-1 mb-4" id="mainNav">
             <x-layout.nav-link href="/dashboard" :active="request()->is('dashboard')"><i
                     class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
-            <x-layout.nav-link href="/user" :active="request()->is('user*')"><i class="bi bi-people-fill"></i>Manajemen
+            <x-layout.nav-link href="/dashboard/user" :active="request()->is('dashboard/user*')"><i class="bi bi-people-fill"></i>Manajemen
                 User</x-layout.nav-link>
-            <x-layout.nav-link href="/dokter" :active="request()->is('dokter*')"><i class="bi bi-clipboard2-pulse-fill"></i>Manajemen
+            <x-layout.nav-link href="/dashboard/dokter" :active="request()->is('dashboard/dokter*')"><i
+                    class="bi bi-clipboard2-pulse-fill"></i>Manajemen
                 Dokter</x-layout.nav-link>
         </ul>
         <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
@@ -46,9 +47,9 @@
                     AS
                 </div>
                 <div>
-                    <div class="fw-semibold small lh-1">Admin Sehat</div>
+                    <div class="fw-semibold small lh-1">{{ auth()->user()->name }}</div>
                     <div class="text-muted lh-1" style="font-size: 0.72rem">
-                        admin@kliniksehati.id
+                        {{ auth()->user()->email }}
                     </div>
                 </div>
             </div>

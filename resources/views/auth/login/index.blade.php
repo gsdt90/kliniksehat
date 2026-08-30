@@ -1,10 +1,13 @@
 <x-auth.layout>
     <x-slot:title>{{ $title }}</x-slot:title>
+
+    <div class="flashData" data-flashdata="{{ session('success') }}"></div>
+    <div class="flashDataError" data-flashdataerror="{{ session('error') }}"></div>
+
     <div class="row g-0 flex-grow-1">
         {{-- KIRI: Ilustrasi --}}
         @include('auth.login.sidepanel')
         {{-- Kanan --}}
-
         <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-lg-5">
             <div class="d-flex align-items-center justify-content-center p-4 p-md-0" style="flex:1; max-width:520px;">
                 <div class="w-100" style="max-width:360px;">
@@ -22,30 +25,41 @@
                     <div class="text-muted small mt-1 mb-4">Masukkan akun Anda untuk mengakses dashboard.
                     </div>
 
-                    <form>
+                    <form action="" method="POST">
+                        @csrf
                         <div class="mb-2">
                             <label for="email" class="form-label small fw-medium">Email</label>
                             <div class="position-relative">
-                                <input type="email" id="email" name="email" class="form-control"
+                                <input type="email" id="email" name="email"
+                                    class="form-control @error('email') is-invalid @enderror"
                                     placeholder="Masukan Email">
+                                @error('email')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
-                        <div class="mb-2">
+                        <div class="mb-3">
                             <label for="password" class="form-label small fw-medium">Password</label>
                             <div class="position-relative">
-                                <input type="password" id="InputPassword" name="password" class="form-control"
+                                <input type="password" id="InputPassword" name="password"
+                                    class="form-control @error('password') is-invalid @enderror"
                                     placeholder="Masukan Password">
                                 <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
                                     style="cursor: pointer" id="togglePassword"></i>
                             </div>
+                            @error('password')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="rememberMe">
-                                <label class="form-check-label small text-muted" for="rememberMe">Ingat
+                                <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                                <label class="form-check-label small text-muted" for="remember">Ingat
                                     saya</label>
                             </div>
-                            <a href="#" class="link-primary small text-decoration-none">Lupa kata sandi?</a>
+                            {{-- <a href="#" class="link-primary small text-decoration-none">Lupa kata sandi?</a> --}}
                         </div>
 
                         <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Masuk</button>

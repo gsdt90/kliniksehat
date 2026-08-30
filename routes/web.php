@@ -10,15 +10,19 @@ Route::get('/', function () {
     return redirect('/auth/login');
 });
 
+Route::get('auth/login', [LoginController::class, 'index'])->middleware('guest');
+
+Route::post('auth/login', [LoginController::class, 'authenticate'])->name('login');
+Route::post('auth/logout', [LoginController::class, 'logout']);
+
+
 Route::get('/dashboard', function () {
     return view('dashboard.index', [
         'title' => 'Dashboard',
         'user' => User::get()
     ]);
-});
+})->middleware('auth');
 
-Route::get('auth/login', [LoginController::class, 'create']);
+Route::resource('dashboard/user', DashboardUserController::class)->except('show')->middleware('auth');
 
-Route::resource('user', DashboardUserController::class);
-
-Route::resource('dokter', DashboardDokterController::class)->except('show', 'destroy');
+Route::resource('dashboard/dokter', DashboardDokterController::class)->except('show', 'destroy')->middleware('auth');

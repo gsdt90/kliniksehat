@@ -66,6 +66,17 @@ if (flashData) {
     });
 }
 
+const flashDataError = $(".flashDataError").data("flashdataerror");
+
+if (flashDataError) {
+    Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: flashDataError,
+        confirmButtonColor: "#6fa8a3",
+    });
+}
+
 $(document).on("click", "[data-confirm-logout]", function (e) {
     e.preventDefault();
 

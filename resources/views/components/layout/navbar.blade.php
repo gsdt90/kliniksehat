@@ -18,7 +18,7 @@
                     class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
                     style="width: 36px; height: 36px; font-size: 0.8rem">AS</span>
                 <span class="d-none d-sm-inline text-start">
-                    <span class="d-block fw-semibold small lh-1">Admin Sehat</span>
+                    <span class="d-block fw-semibold small lh-1">{{ auth()->user()->name }}</span>
                     <span class="d-block text-muted lh-1" style="font-size: 0.72rem">Administrator</span>
                 </span>
             </button>
@@ -29,9 +29,9 @@
                             class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
                             style="width: 40px; height: 40px; font-size: 0.85rem">AS</span>
                         <div>
-                            <div class="fw-semibold small">Admin Sehati</div>
+                            <div class="fw-semibold small">{{ auth()->user()->name }}</div>
                             <div class="text-muted" style="font-size: 0.72rem">
-                                admin@kliniksehati.id
+                                {{ auth()->user()->email }}
                             </div>
                         </div>
                     </div>
@@ -41,7 +41,8 @@
                 </li>
                 <li class="px-2 py-1 d-flex align-items-center gap-2 text-muted" style="font-size: 0.82rem">
                     <i class="bi bi-person-badge"></i> Role:
-                    <span class="badge text-bg-warning rounded-pill">Admin</span>
+                    <span
+                        class="badge text-bg-{{ auth()->user()->role->colors }} rounded-pill">{{ auth()->user()->role->name }}</span>
                 </li>
                 <li>
                     <hr class="dropdown-divider" />
@@ -58,8 +59,12 @@
                     <hr class="dropdown-divider" />
                 </li>
                 <li>
-                    <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 text-danger" href="login.html"><i
-                            class="bi bi-box-arrow-right"></i> Keluar</a>
+                    <form action="/auth/logout" method="post">
+                        @csrf
+                        <button class="dropdown-item rounded-3 d-flex align-items-center gap-2 text-danger">
+                            <i class="bi bi-box-arrow-right"></i> Keluar
+                        </button>
+                    </form>
                 </li>
             </ul>
         </div>

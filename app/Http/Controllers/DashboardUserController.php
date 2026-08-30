@@ -109,7 +109,7 @@ class DashboardUserController extends Controller
 
         $user->where('id', $user->id)->update($validated);
 
-        return redirect('/user')->with('success', 'Berhasil memperbarui data User!');
+        return redirect('/dashboard/user')->with('success', 'Berhasil memperbarui data User!');
     }
 
     /**
@@ -119,6 +119,6 @@ class DashboardUserController extends Controller
     {
         $user->destroy($user->id);
 
-        return redirect('/user')->with('success', 'Akun Berhasil di Hapus!');
+        return redirect('/dashboard/user')->with('success', 'Akun Berhasil di Hapus!');
     }
 }

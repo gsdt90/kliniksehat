@@ -3,7 +3,8 @@
 
     <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
-            <a href="/user" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-arrow-left"></i></a>
+            <a href="/dashboard/user" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+                    class="bi bi-arrow-left"></i></a>
             <div>
                 <div class="text-muted small">{{ $title }}</div>
                 <div class="font-heading fw-bold fs-4 text-primary-emphasis" id="pageTitle">
@@ -13,7 +14,7 @@
         </div>
     </div>
 
-    <form action="/user" method="post">
+    <form action="/dashboard/user" method="post">
         @csrf
         <div class="d-flex gap-3 mb-1 mx-1">
             <div class="col-md-6">
@@ -96,12 +97,12 @@
                                         placeholder="Masukan Password">
                                     <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
                                         style="cursor: pointer" id="togglePassword"></i>
+                                    @error('password')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
                                 </div>
-                                @error('password')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
                             </div>
                             <div class="mb-2">
                                 <label for="password_confirmation" class="form-label small">Konfirmasi Password</label>
@@ -111,19 +112,19 @@
                                         placeholder="Masukan Password Konfirmasi">
                                     <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
                                         style="cursor: pointer" id="togglePassword2"></i>
+                                    @error('password_confirmation')
+                                        <div class="invalid-feedback">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
                                 </div>
-                                @error('password_confirmation')
-                                    <div class="invalid-feedback">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="d-flex justify-content-end flex-wrap gap-2">
-                    <a href="/user" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+                    <a href="/dashboard/user" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
                     <button type="submit" class="btn btn-primary rounded-pill px-4">
                         <i class="bi bi-check2-circle me-1"></i>Simpan User
                     </button>
