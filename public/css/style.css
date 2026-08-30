@@ -175,6 +175,15 @@ h6,
     color: #fff;
 }
 
+/* Elemen dekoratif panel kiri — tidak tersedia sebagai utility Bootstrap */
+.bg-brand-gradient {
+    background: linear-gradient(160deg, var(--bs-primary) 0%, #4e8a85 100%);
+}
+.decor-circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
 /* Perbaikan sidebar: Bootstrap otomatis menyembunyikan .offcanvas-header saat offcanvas-lg jadi statis
      di layar ≥992px (makanya logo sempat hilang) — logo sudah dipindah ke offcanvas-body.
      Aturan di bawah ini memastikan sidebar setinggi layar penuh & menempel (sticky) saat statis,

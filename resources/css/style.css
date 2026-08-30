@@ -175,6 +175,24 @@ h6,
     color: #fff;
 }
 
+.illustration-side {
+    background: var(--bs-primary-bg-subtle);
+    position: relative;
+    overflow: hidden;
+}
+
+footer.app-footer {
+    background: var(--bs-primary);
+    color: #fff;
+}
+footer.app-footer a {
+    color: #fff;
+    opacity: 0.9;
+}
+footer.app-footer a:hover {
+    opacity: 1;
+}
+
 /* Perbaikan sidebar: Bootstrap otomatis menyembunyikan .offcanvas-header saat offcanvas-lg jadi statis
      di layar ≥992px (makanya logo sempat hilang) — logo sudah dipindah ke offcanvas-body.
      Aturan di bawah ini memastikan sidebar setinggi layar penuh & menempel (sticky) saat statis,

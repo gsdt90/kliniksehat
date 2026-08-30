@@ -99,7 +99,7 @@
             </div>
 
             {{-- Update Jadwal Praktik --}}
-            <div class="col-md-6">
+            <div class="col-md-6 col-12">
                 <div class="card border-1 shadow-sm rounded-4 mb-3">
                     <div class="card-body p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">

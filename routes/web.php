@@ -16,7 +16,12 @@ Route::get('/dashboard', function () {
     ]);
 });
 
+Route::get('auth/login', function () {
+    return view('auth.login.index', [
+        'title' => 'Login'
+    ]);
+});
 
 Route::resource('user', DashboardUserController::class);
 
-Route::resource('dokter', DashboardDokterController::class);
+Route::resource('dokter', DashboardDokterController::class)->except('show', 'destroy');
