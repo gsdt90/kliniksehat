@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PatiensController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -26,3 +27,11 @@ Route::get('/dashboard', function () {
 Route::resource('dashboard/user', DashboardUserController::class)->except('show')->middleware('auth');
 
 Route::resource('dashboard/dokter', DashboardDokterController::class)->except('show', 'destroy')->middleware('auth');
+
+Route::get('/pendaftaran/dashboard', function () {
+    return view('pendaftaran.index', [
+        'title' => 'Halaman Pendaftaran',
+    ]);
+})->middleware('auth');
+
+Route::resource('pendaftaran', PatiensController::class)->middleware('auth');

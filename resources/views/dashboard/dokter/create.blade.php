@@ -3,7 +3,8 @@
 
     <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
-            <a href="/dokter" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-arrow-left"></i></a>
+            <a href="/dashboard/dokter" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+                    class="bi bi-arrow-left"></i></a>
             <div>
                 <div class="text-muted small">{{ $title }}</div>
                 <div class="font-heading fw-bold fs-4 text-primary-emphasis" id="pageTitle">
@@ -13,7 +14,7 @@
         </div>
     </div>
 
-    <form action="/dokter" method="post">
+    <form action="/dashboard/dokter" method="post">
         @csrf
         <div class="d-flex gap-2 mb-1">
             <div class="col-md-6">
@@ -47,8 +48,8 @@
                             </div>
                         @enderror
                         <div class="form-text">
-                            Belum ada akunnya? <a href="/user" class="link-primary">Buat user baru
-                                dengan role Dokter</a> terlebih dahulu.
+                            Belum ada akunnya? <a href="/dashboard/user/create" class="link-primary">Buat user
+                                Dokter</a> terlebih dahulu.
                         </div>
 
                         {{-- Muncul setelah user dipilih, preview dari data users --}}
@@ -158,7 +159,7 @@
         </div>
 
         <div class="d-flex justify-content-end align-items-center flex-wrap gap-2">
-            <a href="/dokter" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+            <a href="/dashboard/dokter" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
             <button type="submit" class="btn btn-primary rounded-pill px-4"">
                 <i class="bi bi-check2-circle me-1"></i>Simpan
                 Dokter</button>

@@ -31,12 +31,16 @@
                 Dokter</x-layout.nav-link>
         </ul>
         <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
-            Lainnya
+            Pendaftaran
         </div>
         <ul class="nav nav-pills flex-column gap-1">
             <li class="nav-item">
-                <x-layout.nav-link href="#" :active="request()->is('pengaturan')"><i
-                        class="bi bi-gear-fill"></i>Pengaturan</x-layout.nav-link>
+                <x-layout.nav-link href="/pendaftaran/dashboard" :active="request()->is('pendaftaran/dashboard')"><i
+                        class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
+            </li>
+            <li class="nav-item">
+                <x-layout.nav-link href="/pendaftaran" :active="request()->is('pendaftaran')"><i
+                        class="bi bi-pencil-square"></i>Pendaftaran</x-layout.nav-link>
             </li>
         </ul>
 

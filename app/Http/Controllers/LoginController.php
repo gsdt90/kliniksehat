@@ -33,7 +33,8 @@ class LoginController extends Controller
                 ->with('success', 'Selamat Datang Kembali ' . Auth::user()->name);
         }
 
-        return back()->withErrors($credentials)->withInput();
+        return back()
+            ->with('error', 'Login Gagal! Email atau Password tidak ditemukan!');
     }
 
     public function logout(Request $request)
@@ -44,6 +45,7 @@ class LoginController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('auth/login')->with('success', 'Terima kasih, Anda telah keluar!');
+        return redirect('auth/login')
+            ->with('success', 'Terima Kasih, Anda logout!');
     }
 }

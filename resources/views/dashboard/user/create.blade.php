@@ -92,11 +92,11 @@
                             <div class="mb-2">
                                 <label for="password" class="form-label small">Password</label>
                                 <div class="position-relative">
+                                    <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4"
+                                        style="cursor: pointer" id="togglePassword"></i>
                                     <input type="password" id="InputPassword" name="password"
                                         class="form-control @error('password') is-invalid @enderror"
                                         placeholder="Masukan Password">
-                                    <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
-                                        style="cursor: pointer" id="togglePassword"></i>
                                     @error('password')
                                         <div class="invalid-feedback">
                                             {{ $message }}
@@ -110,7 +110,7 @@
                                     <input type="password" id="InputPassword2" name="password_confirmation"
                                         class="form-control @error('password_confirmation') is-invalid @enderror"
                                         placeholder="Masukan Password Konfirmasi">
-                                    <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
+                                    <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4"
                                         style="cursor: pointer" id="togglePassword2"></i>
                                     @error('password_confirmation')
                                         <div class="invalid-feedback">
@@ -132,9 +132,4 @@
             </div>
         </div>
     </form>
-
-
-    {{-- <div class="col-md-6">
-            {{ $title }}
-        </div> --}}
 </x-layout.main>

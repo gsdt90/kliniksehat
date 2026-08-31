@@ -145,7 +145,7 @@ $(function () {
     // let rowIndex = 0; // counter index, terus naik, tidak boleh reset
 
     // di halaman EDIT, jadwalStartIndex sudah di-set dari Blade (misal 3)
-    // di halaman CREATE, variabel ini tidak ada → mulai dari 0
+    // di halaman CREATE, variabel tidak ada → mulai dari 0
     let rowIndex =
         typeof jadwalStartIndex !== "undefined" ? jadwalStartIndex : 0;
 
@@ -175,8 +175,8 @@ $(function () {
         $(this).closest(".jadwal-row").remove();
     });
 
-    // HANYA panggil baris kosong otomatis kalau di halaman CREATE
-    // (yaitu saat jadwalStartIndex belum di-set / bernilai 0 dan belum ada baris sama sekali)
+    // hanya panggil baris kosong otomatis kalau di halaman crete
+    // saat jadwalStartIndex belum di-set / bernilai 0 dan belum ada baris sama sekali
     if (typeof jadwalStartIndex === "undefined") {
         addJadwalRow();
     }

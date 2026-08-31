@@ -82,7 +82,7 @@ class DashboardDokterController extends Controller
 
         $dokter->schedule()->createMany($validated['schedules']);
 
-        return redirect('/dokter')->with('success', 'Berhasil menambahkan dokter!');
+        return redirect('/dashboard/dokter')->with('success', 'Berhasil menambahkan dokter!');
     }
 
     /**
@@ -153,7 +153,7 @@ class DashboardDokterController extends Controller
         $dokter->schedule()->delete($validated['schedules']);
         $dokter->schedule()->createMany($validated['schedules']);
 
-        return redirect('/dokter')->with('success', 'Berhasil memperbarui data Dokter!');
+        return redirect('/dashboard/dokter')->with('success', 'Berhasil memperbarui data Dokter!');
     }
 
     /**

@@ -67,7 +67,7 @@ class DashboardUserController extends Controller
 
         $request->session()->flash('success', 'Berhasil menabahkan user baru!');
 
-        return redirect('user');
+        return redirect('dashboard/user');
     }
 
     /**
