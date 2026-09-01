@@ -2,16 +2,16 @@
 
 namespace Database\Seeders;
 
-use App\Models\Patiens;
+use App\Models\Patien;
 use Illuminate\Database\Seeder;
 
-class PatiensSeeder extends Seeder
+class PatienSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        Patiens::factory(50)->create();
+        Patien::factory(50)->create();
     }
 }
