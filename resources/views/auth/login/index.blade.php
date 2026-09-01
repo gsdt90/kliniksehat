@@ -45,13 +45,8 @@
                                     class="form-control @error('password') is-invalid @enderror"
                                     placeholder="Masukan Password">
                                 <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
-                                    style="cursor: pointer" id="togglePassword"></i>
+                                    role="button" id="togglePassword"></i>
                             </div>
-                            @error('password')
-                                <div class="invalid-feedback">
-                                    {{ $message }}
-                                </div>
-                            @enderror
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
                             <div class="form-check">

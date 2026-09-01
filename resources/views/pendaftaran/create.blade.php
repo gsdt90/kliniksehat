@@ -3,8 +3,8 @@
     <div class="d-flex align-items-center gap-2 mb-4">
         <a href="/pendaftaran" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-arrow-left"></i></a>
         <div>
-            <div class="text-muted small">{{ $subtitle }} - {{ now()->translatedFormat('l, d F Y') }}</div>
-            <div class="font-heading fw-600 fs-4 text-primary-emphasis">{{ $title }}</div>
+            <div class="text-muted small">{{ $title }} - {{ now()->translatedFormat('l, d F Y') }}</div>
+            <div class="font-heading fw-600 fs-4 text-primary-emphasis">{{ $subtitle }}</div>
         </div>
     </div>
 
@@ -49,11 +49,14 @@
                             <label class="form-label small fw-medium">Golongan Darah</label>
                             <select id="blood_type" name="blood_type"
                                 class="form-select @error('blood_type') is-invalid @enderror">
-                                <option value="Tidak tahu" selected>Tidak tahu</option>
-                                <option value="A">A</option>
-                                <option value="B">B</option>
-                                <option value="AB">AB</option>
-                                <option value="O">O</option>
+                                <option value="Tidak Tahu" selected>Tidak Tahu</option>
+                                @foreach ($bloods as $blood)
+                                    @if (old('blood_type') == $blood)
+                                        <option value="{{ $blood }}" selected>{{ $blood }}</option>
+                                    @else
+                                        <option value="{{ $blood }}">{{ $blood }}</option>
+                                    @endif
+                                @endforeach
                             </select>
                         </div>
                     </div>

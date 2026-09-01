@@ -3,7 +3,7 @@
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\LoginController;
-use App\Http\Controllers\PatienController;
+use App\Http\Controllers\PatientController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -26,4 +26,4 @@ Route::resource('dashboard/user', DashboardUserController::class)->except('show'
 
 Route::resource('dashboard/dokter', DashboardDokterController::class)->except('show', 'destroy')->middleware('auth');
 
-Route::resource('pendaftaran', PatienController::class)->middleware('auth');
+Route::resource('pendaftaran', PatientController::class)->middleware('auth');
