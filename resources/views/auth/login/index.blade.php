@@ -28,12 +28,12 @@
                     <form action="" method="POST">
                         @csrf
                         <div class="mb-2">
-                            <label for="email" class="form-label small fw-medium">Email</label>
+                            <label for="username" class="form-label small fw-medium">Username</label>
                             <div class="position-relative">
-                                <input type="email" id="email" name="email"
-                                    class="form-control @error('email') is-invalid @enderror"
-                                    placeholder="Masukan Email">
-                                @error('email')
+                                <input type="username" id="username" name="username"
+                                    class="form-control @error('username') is-invalid @enderror"
+                                    placeholder="Masukan Username">
+                                @error('emusernameail')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>

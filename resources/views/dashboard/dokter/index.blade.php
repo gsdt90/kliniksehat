@@ -9,9 +9,6 @@
             <div class="text-muted small">
                 Daftar dokter, spesialisasi, dan jadwal praktik
             </div>
-            {{-- <div class="text-muted small">
-                {{ now()->translatedFormat('l, d F Y') }}
-            </div> --}}
         </div>
         <a href="/dashboard/dokter/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah
             Dokter</a>
@@ -23,7 +20,7 @@
     <div class="row g-3">
         @foreach ($dokters as $dokter)
             <div class="col-md-6 col-lg-4">
-                <div class="card border-0 shadow-sm">
+                <div class="card border-1 shadow-sm">
                     <div class="card-body d-flex gap-3 align-items-center">
                         <img src="https://ui-avatars.com/api/?name={{ $dokter->firstName }}+{{ $dokter->lastName }}&background=8FC1BE&color=fff&rounded=true&bold=true"
                             width="56" height="56" class="rounded-circle">

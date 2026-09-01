@@ -16,13 +16,9 @@
         </button> --}}
 
         <a href="/dashboard/user/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah User</a>
-
     </div>
 
-    <!-- For Sweetalert -->
-    <div class="flashData" data-flashdata="{{ session('success') }}"></div>
-
-    @if ($errors->any())
+    {{-- @if ($errors->any())
         <div class="my-3">
             <div class="alert alert-danger">
                 <ul>
@@ -32,8 +28,7 @@
                 </ul>
             </div>
         </div>
-    @endif
-
+    @endif --}}
 
     <div class="card border shadow-sm rounded-4">
         {{-- Pencarian --}}

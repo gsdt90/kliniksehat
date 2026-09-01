@@ -97,12 +97,12 @@
                                     <input type="password" id="InputPassword" name="password"
                                         class="form-control @error('password') is-invalid @enderror"
                                         placeholder="Masukan Password">
-                                    @error('password')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
                                 </div>
+                                @error('password')
+                                    <div class="invalid-feedback d-block">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                             <div class="mb-2">
                                 <label for="password_confirmation" class="form-label small">Konfirmasi Password</label>
@@ -112,12 +112,12 @@
                                         placeholder="Masukan Password Konfirmasi">
                                     <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4"
                                         style="cursor: pointer" id="togglePassword2"></i>
-                                    @error('password_confirmation')
-                                        <div class="invalid-feedback">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
                                 </div>
+                                @error('password_confirmation')
+                                    <div class="invalid-feedback d-block">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                         </div>
                     </div>

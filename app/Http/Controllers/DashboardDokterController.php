@@ -80,17 +80,11 @@ class DashboardDokterController extends Controller
             'str_number' => $validated['str_number'],
         ]);
 
-        $dokter->schedule()->createMany($validated['schedules']);
+        $dokter->schedule()
+            ->createMany($validated['schedules']);
 
-        return redirect('/dashboard/dokter')->with('success', 'Berhasil menambahkan dokter!');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Dokter $dokter)
-    {
-        //
+        return redirect('/dashboard/dokter')
+            ->with('success', 'Berhasil menambahkan dokter!');
     }
 
     /**
@@ -137,10 +131,11 @@ class DashboardDokterController extends Controller
             'schedules.*.end_time' => ['required']
         ]);
 
-        $dokter->user()->where('id', $dokter->user_id)->update([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-        ]);
+        $dokter->user()
+            ->where('id', $dokter->user_id)->update([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+            ]);
 
         $dokter->where('id', $dokter->id)->update(
             [
@@ -150,17 +145,12 @@ class DashboardDokterController extends Controller
             ]
         );
 
-        $dokter->schedule()->delete($validated['schedules']);
-        $dokter->schedule()->createMany($validated['schedules']);
+        $dokter->schedule()
+            ->delete($validated['schedules']);
+        $dokter->schedule()
+            ->createMany($validated['schedules']);
 
-        return redirect('/dashboard/dokter')->with('success', 'Berhasil memperbarui data Dokter!');
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Dokter $dokter)
-    {
-        //
+        return redirect('/dashboard/dokter')
+            ->with('success', 'Berhasil memperbarui data Dokter!');
     }
 }

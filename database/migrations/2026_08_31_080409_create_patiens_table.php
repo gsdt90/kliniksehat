@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('patiens', function (Blueprint $table) {
             $table->id();
+            $table->string('nik')->unique();
+            $table->string('name');
+            $table->string('email')->unique()->nullable();
+            $table->date('birth_date');
+            $table->string('gender');
+            $table->string('address');
+            $table->string('phone');
+            $table->string('blood_type');
             $table->timestamps();
         });
     }

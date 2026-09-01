@@ -3,7 +3,7 @@
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\LoginController;
-use App\Http\Controllers\PatiensController;
+use App\Http\Controllers\PatienController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -12,10 +12,8 @@ Route::get('/', function () {
 });
 
 Route::get('auth/login', [LoginController::class, 'index'])->middleware('guest');
-
 Route::post('auth/login', [LoginController::class, 'authenticate'])->name('login');
 Route::post('auth/logout', [LoginController::class, 'logout']);
-
 
 Route::get('/dashboard', function () {
     return view('dashboard.index', [
@@ -28,10 +26,4 @@ Route::resource('dashboard/user', DashboardUserController::class)->except('show'
 
 Route::resource('dashboard/dokter', DashboardDokterController::class)->except('show', 'destroy')->middleware('auth');
 
-Route::get('/pendaftaran/dashboard', function () {
-    return view('pendaftaran.index', [
-        'title' => 'Halaman Pendaftaran',
-    ]);
-})->middleware('auth');
-
-Route::resource('pendaftaran', PatiensController::class)->middleware('auth');
+Route::resource('pendaftaran', PatienController::class)->middleware('auth');

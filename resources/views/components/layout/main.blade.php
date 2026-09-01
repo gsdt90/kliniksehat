@@ -24,6 +24,9 @@
         <div class="flex-grow-1 p-3 p-lg-2" style="min-width: 0">
             <x-layout.navbar></x-layout.navbar>
             <div class="container">
+
+                <!-- For Sweetalert -->
+                <div class="flashData" data-flashdata="{{ session('success') }}"></div>
                 {{ $slot }}
             </div>
         </div>

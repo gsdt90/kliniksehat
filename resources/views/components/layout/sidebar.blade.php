@@ -18,6 +18,8 @@
             <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas"
                 data-bs-target="#sidebarOffcanvas"></button>
         </div>
+
+        {{-- Menu --}}
         <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
             Menu Utama
         </div>
@@ -31,18 +33,31 @@
                 Dokter</x-layout.nav-link>
         </ul>
         <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
-            Pendaftaran
+            Halaman Pendaftaran
         </div>
         <ul class="nav nav-pills flex-column gap-1">
             <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/dashboard" :active="request()->is('pendaftaran/dashboard')"><i
+                <x-layout.nav-link href="/pendaftaran" :active="request()->is('pendaftaran')"><i
                         class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
             </li>
             <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran" :active="request()->is('pendaftaran')"><i
-                        class="bi bi-pencil-square"></i>Pendaftaran</x-layout.nav-link>
+                <x-layout.nav-link href="/pendaftaran/create" :active="request()->is('pendaftaran/create')"><i
+                        class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
+            </li>
+            <li class="nav-item">
+                <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-calendar2-plus-fill"></i>Buat
+                    Kunjungan</x-layout.nav-link>
+            </li>
+            <li class="nav-item">
+                <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-list-ol"></i>Antrian Hari
+                    Ini</x-layout.nav-link>
+            </li>
+            <li class="nav-item">
+                <x-layout.nav-link href="/pendaftaran/show" :active="request()->is('pendaftaran/show')"><i class="bi bi-clock-history"></i>Riwayat
+                    Pendaftaran</x-layout.nav-link>
             </li>
         </ul>
+        {{-- End Menu --}}
 
         <div class="mt-auto pt-3 border-top">
             <div class="d-flex align-items-center gap-2 bg-light rounded-3 p-2 mt-3 border">
