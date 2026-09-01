@@ -38,18 +38,20 @@ class PatientController extends Controller
     {
         $validate = $request->validate([
             'name' => 'required|max:255',
-            'nik' => 'required|digits:16|unique:patiens',
+            'nik' => 'required|digits:16|unique:patients',
             'birth_date' => 'required|date',
             'gender' => 'required|max:5',
-            'blood_type' => 'required|max:5',
-            'phone' => 'required|digits:16',
+            'blood_type' => 'required|max:10',
+            'phone' => 'required|max:16',
             'email' => 'nullable|unique:users|email:dns',
             'address' => 'required|string'
         ]);
 
         $validate['created_by'] = auth()->id();
 
-        dd($validate);
+        Patient::create($validate);
+
+        return redirect('/pendaftaran')->with('success', 'Berhasil mendaftarkan pasien baru!');
     }
 
     /**
