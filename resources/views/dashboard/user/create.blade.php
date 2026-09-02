@@ -28,7 +28,7 @@
                                 <label class="form-label small fw-medium">Nama Lengkap</label>
                                 <input type="text" id="name" name="name"
                                     class="form-control @error('name') is-invalid @enderror"
-                                    placeholder="Contoh: Lina Wijaya" required autofocus value="{{ old('name') }}" />
+                                    placeholder="Nama Lengkap" required autofocus value="{{ old('name') }}" />
                                 @error('name')
                                     <div class="invalid-feedback">
                                         {{ $message }}
@@ -39,7 +39,7 @@
                                 <label class="form-label small fw-medium">Username</label>
                                 <input type="text" id="username" name="username"
                                     class="form-control @error('username') is-invalid @enderror"
-                                    placeholder="Contoh: linawijaya01" required autofocus
+                                    placeholder="username" required autofocus
                                     value="{{ old('username') }}" />
                                 @error('username')
                                     <div class="invalid-feedback">
@@ -51,7 +51,7 @@
                                 <label class="form-label small fw-medium">Email</label>
                                 <input type="email" id="email" name="email"
                                     class="form-control @error('email') is-invalid @enderror"
-                                    placeholder="nama@kliniksehati.id" required value="{{ old('email') }}" />
+                                    placeholder="nama@email.com" required value="{{ old('email') }}" />
                                 @error('email')
                                     <div class="invalid-feedback">
                                         {{ $message }}
