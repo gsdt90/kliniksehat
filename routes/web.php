@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return redirect('/auth/login');
 });
-Route::get('auth/login', [LoginController::class, 'index'])->middleware('guest');
-Route::post('auth/login', [LoginController::class, 'authenticate'])->name('login');
-Route::post('auth/logout', [LoginController::class, 'logout']);
+Route::get('/auth/login', [LoginController::class, 'index'])->middleware('guest');
+Route::post('/auth/login', [LoginController::class, 'authenticate'])->name('login');
+Route::post('/auth/logout', [LoginController::class, 'logout']);
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
