@@ -118,7 +118,7 @@
                     </tbody>
                 </table>
                 <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
-                    <span class="text-muted small">Menampilkan {{ $patients->currentPage() }} dari
+                    <span class="text-muted small">Menampilkan {{ $patients->perPage() }} dari
                         {{ $patients->total() }} Pasien
                     </span>
                 </div>
