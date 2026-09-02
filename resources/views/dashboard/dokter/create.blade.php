@@ -16,7 +16,7 @@
 
     <form action="/dashboard/dokter" method="post">
         @csrf
-        <div class="d-flex gap-2 mb-1">
+        <div class="d-flex flex-column flex-md-row gap-2 mb-1">
             <div class="col-md-6">
                 <div class="card border-1 shadow-sm rounded-4 mb-2">
                     <div class="card-body p-4">

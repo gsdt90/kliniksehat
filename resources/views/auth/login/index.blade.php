@@ -67,8 +67,6 @@
                 </div>
             </div>
         </div>
-
-        <x-auth.footer />
     </div>
 
 </x-auth.layout>

@@ -19,22 +19,18 @@
 <body>
     <div class="d-flex">
         <x-layout.sidebar></x-layout.sidebar>
-
         {{-- Main --}}
-        <div class="flex-grow-1 p-3 p-lg-2" style="min-width: 0">
-            <x-layout.navbar></x-layout.navbar>
-            <div class="container">
-
+        <div class="flex-grow-1 p-3 p-lg-2" style="min-width: 0 min-height:100vh;">
+            <div class="container mt-0 mb-5">
+                <x-layout.navbar></x-layout.navbar>
                 <!-- For Sweetalert -->
                 <div class="flashData" data-flashdata="{{ session('success') }}"></div>
                 {{ $slot }}
             </div>
         </div>
-
         {{-- End of Main --}}
-
     </div>
-
+    <x-layout.footer />
 </body>
 
 </html>

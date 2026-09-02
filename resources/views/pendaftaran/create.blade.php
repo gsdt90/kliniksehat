@@ -1,7 +1,8 @@
 <x-layout.main>
     <x-slot:title>{{ $title }}</x-slot:title>
     <div class="d-flex align-items-center gap-2 mb-4">
-        <a href="/pendaftaran" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="bi bi-arrow-left"></i></a>
+        <a href="/pendaftaran/dashboard" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+                class="bi bi-arrow-left"></i></a>
         <div>
             <div class="text-muted small">{{ $title }} - {{ now()->translatedFormat('l, d F Y') }}</div>
             <div class="font-heading fw-600 fs-4 text-primary-emphasis">{{ $subtitle }}</div>
@@ -9,7 +10,7 @@
     </div>
 
     <div class="d-flex justify-content-center ">
-        <form action="/pendaftaran" method="POST" class="col-md-10">
+        <form action="/pendaftaran/pasien" method="POST" class="col-md-10">
             @csrf
             <div class="card border-1 shadow-sm rounded-4 mb-3">
                 <div class="card-body p-4">
@@ -23,11 +24,21 @@
                                 class="form-control @error('name') is-invalid @enderror" placeholder="Nama Lengkap"
                                 required>
                         </div>
+                        @error('name')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                         <div class="col-md-6">
                             <label class="form-label small fw-medium">NIK</label>
                             <input type="text" id="nik" name="nik"
                                 class="form-control @error('nik') is-invalid @enderror" placeholder="16 digit NIK"
-                                axlength="16" required>
+                                maxlength="16" required>
+                            @error('nik')
+                                <div class="invalid-feedback d-block">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                     </div>
                     <div class="row">
@@ -36,6 +47,11 @@
                             <input type="date" id="birth_date" name="birth_date"
                                 class="form-control @error('birth_date') is-invalid @enderror" required>
                         </div>
+                        @error('birth_date')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                         <div class="col-md-4">
                             <label class="form-label small fw-medium">Jenis Kelamin</label>
                             <select id="gender" name="gender"
@@ -44,6 +60,11 @@
                                 <option value="L">Laki-laki</option>
                                 <option value="P">Perempuan</option>
                             </select>
+                            @error('gender')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-medium">Golongan Darah</label>
@@ -58,6 +79,11 @@
                                     @endif
                                 @endforeach
                             </select>
+                            @error('blood_type')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                     </div>
                 </div>
@@ -77,6 +103,11 @@
                                     class="form-control @error('phone') is-invalid @enderror"
                                     placeholder="08xx-xxxx-xxxx" required>
                             </div>
+                            @error('phone')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-medium">Email <span

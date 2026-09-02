@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
             PoliSeeder::class,
             DokterSeeder::class,
             ScheduleSeeder::class,
-            // PatientSeeder::class
+            PatientSeeder::class
         ]);
     }
 }

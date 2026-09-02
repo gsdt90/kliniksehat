@@ -12,8 +12,10 @@ class PatientController extends Controller
      */
     public function index()
     {
-        return view('pendaftaran.index', [
-            'title' => 'Halaman Pendaftaran'
+        $patients = Patient::latest()->paginate(8);
+        return view('pendaftaran.riwayat', [
+            'title' => "Riwayat Pendaftaran",
+            'patients' => $patients
         ]);
     }
 
@@ -48,19 +50,16 @@ class PatientController extends Controller
         ]);
 
         $validate['created_by'] = auth()->id();
-
         Patient::create($validate);
 
-        return redirect('/pendaftaran')->with('success', 'Berhasil mendaftarkan pasien baru!');
+        return redirect('/pendaftaran/dashboard')
+            ->with('success', 'Berhasil mendaftarkan pasien baru!');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Patient $patient)
-    {
-        //
-    }
+    public function show(Patient $patient) {}
 
     /**
      * Show the form for editing the specified resource.

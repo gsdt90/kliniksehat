@@ -16,7 +16,7 @@
 
     <form action="/dashboard/user" method="post">
         @csrf
-        <div class="d-flex gap-3 mb-1 mx-1">
+        <div class="d-flex flex-column flex-md-row gap-2 mx-1">
             <div class="col-md-6">
                 <div class="card border shadow-sm rounded-4 mb-3">
                     <div class="card-body p-4">
@@ -92,11 +92,11 @@
                             <div class="mb-2">
                                 <label for="password" class="form-label small">Password</label>
                                 <div class="position-relative">
-                                    <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4"
-                                        style="cursor: pointer" id="togglePassword"></i>
                                     <input type="password" id="InputPassword" name="password"
                                         class="form-control @error('password') is-invalid @enderror"
                                         placeholder="Masukan Password">
+                                    <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4"
+                                        style="cursor: pointer" id="togglePassword"></i>
                                 </div>
                                 @error('password')
                                     <div class="invalid-feedback d-block">

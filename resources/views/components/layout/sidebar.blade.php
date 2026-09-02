@@ -37,11 +37,16 @@
         </div>
         <ul class="nav nav-pills flex-column gap-1">
             <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran" :active="request()->is('pendaftaran')"><i
+                <x-layout.nav-link href="/pendaftaran/dashboard" :active="request()->is('pendaftaran/dashboard')"><i
                         class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
             </li>
             <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/create" :active="request()->is('pendaftaran/create')"><i
+                <x-layout.nav-link href="/pendaftaran/pasien" :active="request()->is('pendaftaran/pasien')"><i
+                        class="bi bi-clock-history"></i>Riwayat
+                    Pendaftaran</x-layout.nav-link>
+            </li>
+            <li class="nav-item">
+                <x-layout.nav-link href="/pendaftaran/pasien/create" :active="request()->is('pendaftaran/pasien/create')"><i
                         class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
             </li>
             <li class="nav-item">
@@ -51,10 +56,6 @@
             <li class="nav-item">
                 <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-list-ol"></i>Antrian Hari
                     Ini</x-layout.nav-link>
-            </li>
-            <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/show" :active="request()->is('pendaftaran/show')"><i class="bi bi-clock-history"></i>Riwayat
-                    Pendaftaran</x-layout.nav-link>
             </li>
         </ul>
         {{-- End Menu --}}

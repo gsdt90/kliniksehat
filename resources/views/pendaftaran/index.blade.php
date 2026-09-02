@@ -46,7 +46,7 @@
                 <div class="card-body">
                     <div class="bg-success bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
                         style="width:44px;height:44px;font-size:1.2rem;"><i class="bi bi-database-fill"></i></div>
-                    <div class="font-heading fw-bold fs-4">356</div>
+                    <div class="font-heading fw-bold fs-4">{{ $patients->total() }}</div>
                     <div class="text-muted small">Total Pasien Terdaftar</div>
                 </div>
             </div>
@@ -55,8 +55,8 @@
 
     <div class="row g-3 mb-4">
         <div class="col-md-6">
-            <a href="/pendaftaran/create" class="text-decoration-none">
-                <div class="card border-0 shadow-sm rounded-4 cta-card h-100">
+            <a href="/pendaftaran/pasien/create" class="text-decoration-none">
+                <div class="card border-1 shadow-sm rounded-4 cta-card h-100">
                     <div class="card-body p-4 d-flex align-items-center gap-3">
                         <div class="bg-primary-subtle text-primary-emphasis rounded-3 d-inline-flex align-items-center justify-content-center"
                             style="width:52px;height:52px;font-size:1.4rem;"><i class="bi bi-person-plus"></i></div>
@@ -71,7 +71,7 @@
         </div>
         <div class="col-md-6">
             <a href="" class="text-decoration-none">
-                <div class="card border-0 shadow-sm rounded-4 cta-card h-100">
+                <div class="card border-1 shadow-sm rounded-4 cta-card h-100">
                     <div class="card-body p-4 d-flex align-items-center gap-3">
                         <div class="bg-info-subtle text-info-emphasis rounded-3 d-inline-flex align-items-center justify-content-center"
                             style="width:52px;height:52px;font-size:1.4rem;"><i class="bi bi-calendar2-plus"></i></div>
@@ -87,49 +87,41 @@
     </div>
 
     {{-- Pendaftaran Terbaru --}}
-    <div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card border-1 shadow-sm rounded-4 mb-4">
         <div class="card-body p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="mb-0">Pendaftaran Terbaru</h5>
-                <a href="#" class="link-primary small text-decoration-none" data-nav="riwayat">Lihat semua</a>
+
+                <a href="/pendaftaran/pasien" class="link-primary small text-decoration-none" data-nav="riwayat">Lihat
+                    semua</a>
             </div>
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>
                         <tr class="text-muted small text-uppercase">
-                            <th>Pasien</th>
+                            <th>Nama Pasien</th>
                             <th>NIK</th>
                             <th>Waktu Daftar</th>
                             <th>Didaftarkan Oleh</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="d-flex align-items-center gap-2"><span
-                                    class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                    style="width:30px;height:30px;font-size:.75rem;">DP</span>Dewi Puspita</td>
-                            <td>3204xxxxxxxx0155</td>
-                            <td>09.12</td>
-                            <td>Lina Wijaya</td>
-                        </tr>
-                        <tr>
-                            <td class="d-flex align-items-center gap-2"><span
-                                    class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                    style="width:30px;height:30px;font-size:.75rem;">HS</span>Hendra Saputra</td>
-                            <td>3204xxxxxxxx0201</td>
-                            <td>08.47</td>
-                            <td>Lina Wijaya</td>
-                        </tr>
-                        <tr>
-                            <td class="d-flex align-items-center gap-2"><span
-                                    class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                    style="width:30px;height:30px;font-size:.75rem;">YA</span>Yuni Astuti</td>
-                            <td>3204xxxxxxxx0233</td>
-                            <td>08.20</td>
-                            <td>Lina Wijaya</td>
-                        </tr>
+                        @foreach ($patients as $patient)
+                            <tr>
+                                <td class="d-flex align-items-center gap-2">{{ $patient->name }}
+                                </td>
+                                <td>{{ $patient->nik }}</td>
+                                <td>{{ $patient->created_at->format('d-m-Y H:i') }}</td>
+                                <td>{{ $patient->create_by->name }}</td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                    <span class="text-muted small">Menampilkan {{ $patients->currentPage() }} dari
+                        {{ $patients->total() }} Pasien
+                    </span>
+                </div>
             </div>
         </div>
     </div>
@@ -142,7 +134,7 @@
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="card border-1 shadow-sm rounded-4">
         <div class="card-body p-4">
             <div class="btn-group mb-3" role="group">
                 <input type="radio" class="btn-check" name="poliFilter" id="pAll" checked>

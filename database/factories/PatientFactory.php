@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Patient;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,13 +19,14 @@ class PatientFactory extends Factory
     public function definition(): array
     {
         return [
-            'nik' => fake()->unique()->numerify('3#################'),
+            'nik' => fake()->unique()->numerify('31##########00##'),
             'name' => fake()->name(),
             'birth_date' => fake()->dateTimeBetween('-80 years', '2 years')->format('Y-m-d'),
             'gender' => fake()->randomElement(['L', 'P']),
             'address' => fake()->address(),
             'phone' => fake()->phoneNumber(),
             'blood_type' => fake()->randomElement(['A', 'B', 'O', 'AB', 'Tidak Tahu']),
+            'created_by' => User::class
         ];
     }
 }

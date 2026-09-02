@@ -58,7 +58,7 @@
                 <i class="bi bi-calendar2-week me-2 text-primary-emphasis"></i>Jadwal Praktik Minggu Ini
             </h6>
             <div class="table-responsive">
-                <table class="table align-middle mb-0">
+                <table class="table table-striped-columns align-middle mb-0">
                     <thead class="table-light">
                         <tr>
                             <th>Dokter</th>
@@ -73,7 +73,6 @@
                         </tr>
                     </thead>
                     <tbody>
-
                         @foreach ($dokters as $dokter)
                             <tr>
                                 <td>{{ $dokter->user->name }}</td>

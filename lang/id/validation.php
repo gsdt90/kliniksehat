@@ -187,6 +187,7 @@ return [
         'password' => [
             'required' => ':attribute harus diisi!',
             'min' => ':Attribute tidak boleh kurang dari :min karakter!',
+            'confirmed' => 'Konfirmasi :Attribute tidak cocok.',
         ],
         'str_number' => [
             'unique' => ':Attribute ini sudah digunakan!',
