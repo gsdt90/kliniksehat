@@ -193,6 +193,11 @@ footer.app-footer a:hover {
     opacity: 1;
 }
 
+.password-input.is-invalid {
+    background-image: none;
+    padding-right: 0.75rem;
+}
+
 /* Perbaikan sidebar: Bootstrap otomatis menyembunyikan .offcanvas-header saat offcanvas-lg jadi statis
      di layar ≥992px (makanya logo sempat hilang) — logo sudah dipindah ke offcanvas-body.
      Aturan di bawah ini memastikan sidebar setinggi layar penuh & menempel (sticky) saat statis,
