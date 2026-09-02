@@ -93,10 +93,10 @@
                                 <label for="password" class="form-label small">Password</label>
                                 <div class="position-relative">
                                     <input type="password" id="InputPassword" name="password"
-                                        class="form-control @error('password') is-invalid @enderror"
+                                        class="form-control password-input @error('password') is-invalid @enderror"
                                         placeholder="Masukan Password">
                                     <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4"
-                                        style="cursor: pointer" id="togglePassword"></i>
+                                        role="button" id="togglePassword"></i>
                                 </div>
                                 @error('password')
                                     <div class="invalid-feedback d-block">
@@ -111,7 +111,7 @@
                                         class="form-control @error('password_confirmation') is-invalid @enderror"
                                         placeholder="Masukan Password Konfirmasi">
                                     <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4"
-                                        style="cursor: pointer" id="togglePassword2"></i>
+                                        role="button" id="togglePassword2"></i>
                                 </div>
                                 @error('password_confirmation')
                                     <div class="invalid-feedback d-block">
