@@ -15,7 +15,8 @@ class DashboardUserController extends Controller
     public function index()
     {
         $role = Role::all();
-        $user = User::filter(request(['search', 'role']))->latest()->paginate(6)->withQueryString();
+        $user = User::filter(request(['search', 'role']))->latest()
+            ->paginate(6)->withQueryString();
         $total = fn($role) => User::whereHas(
             'role',
             fn($query) => $query->where('name', $role)

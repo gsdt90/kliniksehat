@@ -14,9 +14,10 @@ class PatientController extends Controller
     {
         $patients = Patient::filter(request(['search']))->latest()
             ->paginate(8)->withQueryString();
-        return view('pendaftaran.riwayat', [
+        return view('pasien.riwayat', [
             'title' => "Riwayat Pendaftaran",
-            'patients' => $patients
+            'patients' => $patients,
+            'totalAll' => Patient::count()
         ]);
     }
 
@@ -27,7 +28,7 @@ class PatientController extends Controller
     {
 
         $blood = ['A', 'B', 'AB', 'O'];
-        return view('pendaftaran.create', [
+        return view('pasien.create', [
             'title' => "Halaman Pendafaran",
             'subtitle' => "Daftarkan Pasien Baru",
             'bloods' => $blood
@@ -84,5 +85,10 @@ class PatientController extends Controller
     public function destroy(Patient $patient)
     {
         //
+    }
+
+    public function search(Request $request)
+    {
+        return Patient::filter($request->query('q'))->limit(10)->get();
     }
 }

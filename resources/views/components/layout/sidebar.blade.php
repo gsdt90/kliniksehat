@@ -56,7 +56,8 @@
                         class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
             </li>
             <li class="nav-item">
-                <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-calendar2-plus-fill"></i>Buat
+                <x-layout.nav-link href="/pendaftaran/kunjungan" :active="request()->is('pendaftaran/kunjungan')"><i
+                        class="bi bi-calendar2-plus-fill"></i>Buat
                     Kunjungan</x-layout.nav-link>
             </li>
             <li class="nav-item">

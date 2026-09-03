@@ -28,7 +28,9 @@ class Patient extends Model
     protected function scopeFilter(Builder $query, array $filters): void
     {
         $query->when($filters['search'] ?? false, function ($query, $search) {
-            return $query->where('nik', 'like', '%' . $search . '%');
+            return $query->where('nik', 'like', '%' . $search . '%')
+                ->orWhere('name', 'like', '%' . $search . '%')
+                ->orWhere('phone', 'like', '%' . $search . '%');
         });
     }
 }

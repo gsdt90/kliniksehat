@@ -7,13 +7,19 @@
         </div>
     </div>
 
-    <div class="card border-1 shadow-sm rounded-4">
+    <div class="card border shadow-sm rounded-4">
         <div class="card-body p-4">
             <form>
                 @if (request('search'))
                     <input type="hidden" name="search" value="{{ request('search') }}" />
                 @endif
-                <div class="d-flex justify-content-end align-items-center mb-3 flex-wrap gap-2">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <div class="btn-group" role="group">
+                        <button type="submit"
+                            class="btn btn-sm rounded-pill me-1 {{ !request('role') ? 'btn-primary' : 'btn-outline-primary' }}">Semua
+                            ({{ $totalAll }})
+                        </button>
+                    </div>
                     <div class="position-relative">
                         <i class="bi bi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-3"></i>
                         <input type="search" id="search" name="search" class="form-control ps-5"
@@ -27,17 +33,19 @@
                     <tr class="text-muted small text-uppercase">
                         <th>Nama</th>
                         <th>NIK</th>
+                        <th>No. HP</th>
                         <th>Tanggal Daftar</th>
                         <th>Didaftarkan Oleh</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($patients as $patient)
+                    @forelse ($patients as $patient)
                         <tr>
-                            <td class="d-flex align-items-center gap-2"><a href=""
-                                    class="text-decoration-none">{{ $patient->name }}</a></td>
-                            <td>{{ Str::mask($patient->nik, 'x', 4, 8) }}</td>
+                            <td><a href=""
+                                    class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a></td>
+                            <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
+                            <td>{{ $patient->phone }}</td>
                             <td>{{ $patient->created_at->format('d M Y') }}</td>
                             <td>{{ $patient->create_by->name }}</td>
                             <td class="text-end"><button class="btn btn-outline-secondary btn-sm rounded-circle"><i
@@ -46,7 +54,13 @@
                                         class="bi bi-pencil"></i></button>
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                Data tidak ditemukan.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

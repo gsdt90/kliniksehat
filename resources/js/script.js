@@ -181,3 +181,90 @@ $(function () {
         addJadwalRow();
     }
 });
+
+// Cari Pasien Untuk Kunjungan
+$(document).ready(function () {
+    function renderPatientCards(pasiens) {
+        $("#searchResults").find(".patient-hit").remove(); // bersihkan hasil pencarian sebelumnya
+
+        const $template = $("#patientCardTemplate");
+
+        $.each(pasiens, function (i, p) {
+            // clone dari <template>, bukan bikin HTML string manual
+            const $clone = $($template.prop("content"))
+                .find(".patient-hit")
+                .clone();
+
+            $clone
+                .attr("data-id", p.id)
+                .attr("data-nama", p.nama)
+                .attr("data-nik", p.nik)
+                .attr("data-hp", p.no_telepon);
+
+            $clone.find(".avatar-text").text(
+                p.nama
+                    .split(" ")
+                    .map((w) => w[0])
+                    .slice(0, 2)
+                    .join("")
+                    .toUpperCase(),
+            );
+            $clone.find(".nama-text").text(p.nama);
+            $clone.find(".detail-text").text(`NIK ${p.nik} · ${p.no_telepon}`);
+
+            $("#searchResults").append($clone);
+        });
+    }
+
+    $("#searchBtn").on("click", function () {
+        const q = $("#searchInput").val().trim();
+        if (!q) return;
+
+        $.get(
+            "{{ route('pendaftaran.pasien.cari') }}",
+            { q: q },
+            function (pasiens) {
+                if (pasiens.length === 0) {
+                    $("#searchEmpty").removeClass("step-hidden");
+                    $("#searchResults").addClass("step-hidden");
+                    return;
+                }
+                $("#searchEmpty").addClass("step-hidden");
+                renderPatientCards(pasiens);
+                $("#searchResults").removeClass("step-hidden");
+            },
+        );
+    });
+
+    $("#searchInput").on("keydown", function (e) {
+        if (e.key === "Enter") $("#searchBtn").click();
+    });
+
+    // Event delegation tetap dipakai — card hasil clone tadi baru ada
+    // setelah pencarian, jadi harus didaftarkan lewat $(document), bukan $('.patient-hit')
+    $(document).on("click", ".patient-hit", function () {
+        const $card = $(this);
+
+        $("#pasien_id").val($card.data("id"));
+        $("#selNama").text($card.data("nama"));
+        $("#selDetail").text(`NIK ${$card.data("nik")} · ${$card.data("hp")}`);
+        $("#selNama-avatar").text(
+            $card
+                .data("nama")
+                .split(" ")
+                .map((w) => w[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase(),
+        );
+
+        $("#stepCari").addClass("step-hidden");
+        $("#stepKunjungan").removeClass("step-hidden");
+    });
+
+    $("#gantiPasienBtn").on("click", function () {
+        $("#stepKunjungan").addClass("step-hidden");
+        $("#stepCari").removeClass("step-hidden");
+        $("#pasien_id").val("");
+    });
+});

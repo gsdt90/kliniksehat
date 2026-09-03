@@ -15,7 +15,7 @@
                 <div class="card-body">
                     <div class="bg-primary bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
                         style="width:44px;height:44px;font-size:1.2rem;"><i class="bi bi-person-plus-fill"></i></div>
-                    <div class="font-heading fw-bold fs-4">12</div>
+                    <div class="font-heading fw-bold fs-4">{{ $newPatients }}</div>
                     <div class="text-muted small">Pasien Baru Terdaftar</div>
                 </div>
             </div>
@@ -110,7 +110,7 @@
                             <tr>
                                 <td class="d-flex align-items-center gap-2">{{ $patient->name }}
                                 </td>
-                                <td>{{ $patient->nik }}</td>
+                                <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
                                 <td>{{ $patient->created_at->format('d-m-Y H:i') }}</td>
                                 <td>{{ $patient->create_by->name }}</td>
                             </tr>

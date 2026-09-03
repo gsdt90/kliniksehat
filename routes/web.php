@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\RegistrationController;
 use App\Models\Patient;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -26,10 +27,11 @@ Route::middleware(['auth'])->group(function () {
     });
     Route::get('/pendaftaran/dashboard', function () {
         $patient = Patient::latest()->paginate(5);
-        return view('pendaftaran.index', [
+        $newPatient = Patient::whereDate('created_at', today())->count();
+        return view('pasien.index', [
             'title' => 'Halaman Pendaftaran',
-            'patients' => $patient
-
+            'patients' => $patient,
+            'newPatients' => $newPatient,
         ]);
     });
     Route::resource('dashboard/user', DashboardUserController::class)
@@ -40,4 +42,5 @@ Route::middleware(['auth'])->group(function () {
         ->name('pendaftaran.pasien.create');
     Route::resource('pendaftaran/pasien', PatientController::class)
         ->except(['create']);
+    Route::get('pendaftaran/kunjungan', [RegistrationController::class, 'index']);
 });
