@@ -36,7 +36,7 @@
                     @foreach ($patients as $patient)
                         <tr>
                             <td class="d-flex align-items-center gap-2"><a href=""
-                                    style="text-decoration: none">{{ $patient->name }}</a></td>
+                                    class="text-decoration-none">{{ $patient->name }}</a></td>
                             <td>{{ Str::mask($patient->nik, 'x', 4, 8) }}</td>
                             <td>{{ $patient->created_at->format('d M Y') }}</td>
                             <td>{{ $patient->create_by->name }}</td>
