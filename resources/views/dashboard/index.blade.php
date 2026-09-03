@@ -1,8 +1,6 @@
 <x-layout.main>
     <x-slot:title>{{ $title }}</x-slot:title>
 
-    {{-- <div class="flashData" data-flashdata="{{ session('success') }}"></div> --}}
-
     {{-- DASHBOARD --}}
     <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
         <div>

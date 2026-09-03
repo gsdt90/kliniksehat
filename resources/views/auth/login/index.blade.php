@@ -1,9 +1,6 @@
 <x-auth.layout>
     <x-slot:title>{{ $title }}</x-slot:title>
 
-    <div class="flashData" data-flashdata="{{ session('success') }}"></div>
-    <div class="flashDataError" data-flashdataerror="{{ session('error') }}"></div>
-
     <div class="row g-0 flex-grow-1">
         {{-- KIRI: Ilustrasi --}}
         @include('auth.login.sidepanel')
@@ -13,10 +10,16 @@
                 <div class="w-100" style="max-width:360px;">
                     <div class="d-flex align-items-center gap-2 mb-4">
                         <div class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center"
-                            style="width:36px;height:36px;font-size:1rem;"><i class="bi bi-heart-pulse-fill"></i></div>
+                            style="width:36px;height:36px;font-size:1rem;">
+                            <img src="/images/logo/logo-kivasya-medika-icon.svg" alt="kivasya-medika"
+                                style="width: 40px; height: 40px; font-size:1.1rem">
+                        </div>
                         <div>
                             <div class="fw-bold font-heading lh-1">Klinik Sehat</div>
-                            <div class="opacity-75 lh-1" style="font-size:.72rem;">Sistem Administrasi</div>
+                            <div class="fw-normal text-primary-emphasis lh-1">
+                                Medika
+                            </div>
+                            {{-- <div class="opacity-75 lh-1" style="font-size:.72rem;">Sistem Administrasi</div> --}}
                         </div>
                     </div>
                     <div class="text-primary-emphasis fw-semibold text-uppercase small" style="letter-spacing:.04em;">
@@ -33,9 +36,6 @@
                                 <input type="username" id="username" name="username"
                                     class="form-control @error('username') is-invalid @enderror"
                                     placeholder="Masukan Username">
-                                @error('emusernameail')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
                             </div>
                         </div>
                         <div class="mb-3">

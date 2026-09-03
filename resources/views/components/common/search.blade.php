@@ -24,7 +24,7 @@
                  </button>
              </div>
 
-             <div class="position-relative">
+             <div class="position-relative" style="max-width:500px;">
                  <i class="bi bi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-3"></i>
                  <input type="search" id="search" name="search" class="form-control ps-5"
                      placeholder="Cari user..." autocomplete="off" />

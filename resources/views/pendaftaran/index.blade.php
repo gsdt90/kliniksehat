@@ -55,7 +55,7 @@
 
     <div class="row g-3 mb-4">
         <div class="col-md-6">
-            <a href="/pendaftaran/pasien/create" class="text-decoration-none">
+            <a href="/pendaftaran/pasien/daftar" class="text-decoration-none">
                 <div class="card border-1 shadow-sm rounded-4 cta-card h-100">
                     <div class="card-body p-4 d-flex align-items-center gap-3">
                         <div class="bg-primary-subtle text-primary-emphasis rounded-3 d-inline-flex align-items-center justify-content-center"

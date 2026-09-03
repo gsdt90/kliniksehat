@@ -11,8 +11,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return redirect('/auth/login');
 });
-Route::get('/auth/login', [LoginController::class, 'index'])->middleware('guest');
-Route::post('/auth/login', [LoginController::class, 'authenticate'])->name('login');
+Route::get('/auth/login', [LoginController::class, 'index'])
+    ->middleware('guest');
+Route::post('/auth/login', [LoginController::class, 'authenticate'])
+    ->name('login');
 Route::post('/auth/logout', [LoginController::class, 'logout']);
 
 Route::middleware(['auth'])->group(function () {
@@ -22,11 +24,6 @@ Route::middleware(['auth'])->group(function () {
             'user' => User::get()
         ]);
     });
-
-    Route::resource('dashboard/user', DashboardUserController::class)->except('show');
-
-    Route::resource('dashboard/dokter', DashboardDokterController::class)->except('show', 'destroy');
-
     Route::get('/pendaftaran/dashboard', function () {
         $patient = Patient::latest()->paginate(5);
         return view('pendaftaran.index', [
@@ -35,6 +32,12 @@ Route::middleware(['auth'])->group(function () {
 
         ]);
     });
-
-    Route::resource('pendaftaran/pasien', PatientController::class);
+    Route::resource('dashboard/user', DashboardUserController::class)
+        ->except('show');
+    Route::resource('dashboard/dokter', DashboardDokterController::class)
+        ->except('show', 'destroy');
+    Route::get('pendaftaran/pasien/daftar', [PatientController::class, 'create'])
+        ->name('pendaftaran.pasien.create');
+    Route::resource('pendaftaran/pasien', PatientController::class)
+        ->except(['create']);
 });

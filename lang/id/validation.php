@@ -192,6 +192,9 @@ return [
         'str_number' => [
             'unique' => ':Attribute ini sudah digunakan!',
         ],
+        'nik' => [
+            'unique' => ':Attribute pasien sudah terdaftar.',
+        ]
     ],
 
     /*

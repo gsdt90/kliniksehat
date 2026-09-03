@@ -12,7 +12,8 @@ class PatientController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->paginate(8);
+        $patients = Patient::filter(request(['search']))->latest()
+            ->paginate(8)->withQueryString();
         return view('pendaftaran.riwayat', [
             'title' => "Riwayat Pendaftaran",
             'patients' => $patients
@@ -44,7 +45,7 @@ class PatientController extends Controller
             'birth_date' => 'required|date',
             'gender' => 'required|max:5',
             'blood_type' => 'required|max:10',
-            'phone' => 'required|max:16',
+            'phone' => 'required|max:16|unique:patients',
             'email' => 'nullable|unique:users|email:dns',
             'address' => 'required|string'
         ]);

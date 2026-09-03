@@ -2,19 +2,25 @@
     <div class="offcanvas-body d-flex flex-column p-3" style="width: 260px">
         <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
             <div class="d-flex align-items-center gap-2">
-                <div class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center"
-                    style="width: 38px; height: 38px; font-size: 1.1rem">
-                    <i class="bi bi-heart-pulse-fill"></i>
+                {{-- Logo --}}
+                <div class="bg-primary text-white rounded-3 d-inline-flex align-items-center justify-content-center">
+                    <img src="/images/logo/logo-kivasya-medika-icon.svg" alt="kivasya-medika"
+                        style="width: 40px; height: 40px; font-size:1.1rem">
                 </div>
                 <div>
                     <div class="fw-bold font-heading text-primary-emphasis lh-1">
                         Klinik Sehat
                     </div>
-                    <div class="text-muted lh-1" style="font-size: 0.7rem">
-                        Sistem Administrasi
+                    <div class="fw-normal text-primary-emphasis lh-1">
+                        Medika
                     </div>
+                    {{-- <div class="text-muted lh-1" style="font-size: 0.7rem">
+                        Sistem Administrasi
+                    </div> --}}
                 </div>
             </div>
+            {{-- End Logo --}}
+
             <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas"
                 data-bs-target="#sidebarOffcanvas"></button>
         </div>
@@ -46,7 +52,7 @@
                     Pendaftaran</x-layout.nav-link>
             </li>
             <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/pasien/create" :active="request()->is('pendaftaran/pasien/create')"><i
+                <x-layout.nav-link href="/pendaftaran/pasien/daftar" :active="request()->is('pendaftaran/pasien/daftar')"><i
                         class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
             </li>
             <li class="nav-item">

@@ -56,9 +56,6 @@
                                     <input type="checkbox" class="form-check-input" />
                                 </td> --}}
                             <td class="d-flex align-items-center gap-2">
-                                {{-- <span
-                                        class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                        style="width: 32px; height: 32px; font-size: 0.78rem">BS</span> --}}
                                 <img src="https://ui-avatars.com/api/?name={{ $user->firstName }}+{{ $user->lastName }}&background=e9eef7&color=4b678f&rounded=true&bold=true"
                                     width="32" height="32" class="rounded-circle">
                                 {{-- @if ($user->role->name == 'Dokter')
