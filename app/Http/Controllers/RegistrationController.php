@@ -32,9 +32,22 @@ class RegistrationController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create($name)
     {
-        // 
+        $patient = Patient::where('name', $name)->firstOrFail();
+        $poli = Poli::get();
+        /* $dokter = Dokter::whereHas('poli', fn($query)
+        => $query->where('poli_name', $request->input('poli')))
+            ->get(); */
+        $dokter = Dokter::get();
+
+        return view('regist.create', [
+            'title' => 'Daftar Kunjungan',
+            'subtitle' => 'Buat Kunjungan Baru',
+            'patient' => $patient,
+            'polis' => $poli,
+            'dokters' => $dokter,
+        ]);
     }
 
     /**
@@ -56,21 +69,9 @@ class RegistrationController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Registration $registration, Request $request)
+    public function edit(Registration $registration)
     {
-        // $patient = Patient::get();
-        $poli = Poli::get();
-        $dokter = Dokter::whereHas('poli', fn($query)
-        => $query->where('poli_name', $request->input('poli')))
-            ->get();
-
-        return view('regist.create', [
-            'title' => 'Daftar Kunjungan',
-            'subtitle' => 'Buat Kunjungan Baru',
-            'patient' => $registration,
-            'polis' => $poli,
-            'dokters' => $dokter,
-        ]);
+        // 
     }
 
     /**

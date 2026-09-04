@@ -10,9 +10,6 @@
     <div class="card border shadow-sm rounded-4">
         <div class="card-body p-4">
             <form>
-                @if (request('search'))
-                    <input type="hidden" name="search" value="{{ request('search') }}" />
-                @endif
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                     <div class="btn-group" role="group">
                         <button type="submit"
@@ -23,7 +20,9 @@
                     <div class="position-relative">
                         <i class="bi bi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-3"></i>
                         <input type="search" id="search" name="search" class="form-control ps-5"
-                            placeholder="Cari nama / NIK..." autocomplete="off" />
+                            placeholder="Cari nama / NIK..."
+                            @if (request('search')) value="{{ request('search') }}" @endif
+                            autocomplete="off" />
                     </div>
             </form>
         </div>
