@@ -42,7 +42,7 @@
                 <tbody>
                     @forelse ($patients as $patient)
                         <tr>
-                            <td><a href=""
+                            <td><a href="/pendaftaran/kunjungan/{{ $patient->name }}"
                                     class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a></td>
                             <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
                             <td>{{ $patient->phone }}</td>

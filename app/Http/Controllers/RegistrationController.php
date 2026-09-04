@@ -2,27 +2,90 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Dokter;
 use App\Models\Patient;
-// use Illuminate\Http\Request;
+use App\Models\Poli;
+use App\Models\Registration;
+use Illuminate\Http\Request;
 
 class RegistrationController extends Controller
 {
-    public function index()
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
     {
-        $patients = Patient::filter(request(['search']))->limit(10)->get(['id', 'name', 'nik']);
+        $patient = null;
+
+        if ($request->filled('search')) {
+            $patient = Patient::filter(request(['search']))
+                ->limit(10)->get();
+        }
+
         return view('regist.index', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
-            'patients' => $patients
+            'patients' => $patient
         ]);
     }
+
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
-        $patients = Patient::filter(request(['search']))->limit(10)->first(['id', 'name', 'nik']);
+        // 
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Registration $registration)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Registration $registration, Request $request)
+    {
+        // $patient = Patient::get();
+        $poli = Poli::get();
+        $dokter = Dokter::whereHas('poli', fn($query)
+        => $query->where('poli_name', $request->input('poli')))
+            ->get();
+
         return view('regist.create', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
-            'patients' => $patients
+            'patient' => $registration,
+            'polis' => $poli,
+            'dokters' => $dokter,
         ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Registration $registration)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Registration $registration)
+    {
+        //
     }
 }

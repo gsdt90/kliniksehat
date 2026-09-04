@@ -37,4 +37,12 @@ class Registration extends Model
                 ->orWhere('phone', 'like', '%' . $search . '%');
         });
     }
+
+    /**
+     * Get the route key for the model.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'name';
+    }
 }

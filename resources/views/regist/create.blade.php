@@ -1,16 +1,97 @@
-    {{-- <template id="patientCardTemplate"> --}}
-    <div class="card border rounded-4 mb-2 patient-hit" data-id="" data-nama="" data-nik="" data-hp="">
-        <div class="card-body p-3 d-flex align-items-center gap-3">
-            <span
-                class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold avatar-text"
-                style="width: 42px; height: 42px">--</span>
-            <div class="flex-grow-1">
-                <div class="fw-semibold nama-text">-</div>
-                <div class="text-muted small detail-text">-</div>
-            </div>
-            <span
-                class="badge bg-primary-subtle text-primary-emphasis rounded-pill fw-normal status-badge d-none"></span>
-            <i class="bi bi-chevron-right text-muted"></i>
+<x-layout.main>
+    <x-slot:title>{{ $title }}</x-slot:title>
+    <div class="d-flex align-items-center gap-2 mb-1">
+        <a href="/pendaftaran/dashboard" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+                class="bi bi-arrow-left"></i></a>
+        <div>
+            <div class="text-muted small">{{ $title }}</div>
+            <div class="font-heading fw-600 fs-4 text-primary-emphasis">{{ $subtitle }}</div>
         </div>
     </div>
-    {{-- </template> --}}
+    <div class="row g-3">
+        <div class="col-md-8 justify-content-center">
+            <div class="card border-0 bg-primary-subtle rounded-4 mb-3">
+                <div class="card-body p-3 d-flex align-items-center gap-3">
+                    <span id="selNama-avatar"
+                        class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
+                        style="width:44px;height:44px;">--</span>
+                    <div class="flex-grow-1">
+                        <div class="fw-semibold text-primary-emphasis" id="selNama">-</div>
+                        <div class="text-primary-emphasis small" id="selDetail">-</div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary bg-white rounded-pill" id="gantiPasienBtn">Ganti
+                        Pasien</button>
+                </div>
+            </div>
+
+            <form onsubmit="return false;">
+                <div class="card border-0 shadow-sm rounded-4 mb-3">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold mb-3"><i
+                                class="bi bi-calendar2-plus me-2 text-primary-emphasis"></i>Detail
+                            Kunjungan</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-medium">Poli</label>
+                                <select class="form-select" id="poli" name="poli" required>
+                                    <option value="" selected disabled>Pilih poli</option>
+                                    @foreach ($polis as $poli)
+                                        @if (old('poli') == $poli->poli_name)
+                                            <option value="{{ old('poli') }}" selected>{{ $poli->poli_name }}</option>
+                                        @else
+                                            <option value="{{ old('poli') }}">{{ $poli->poli_name }}</option>
+                                        @endif
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-medium">Dokter</label>
+                                <select class="form-select" required>
+                                    <option value="" selected disabled>Pilih dokter</option>
+                                    @foreach ($dokters as $dokter)
+                                        <option>{{ $dokter->id }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-medium">Tanggal</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-medium">Jam</label>
+                                <input type="time" class="form-control" value="{{ now()->format('H:i') }}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-medium">Keluhan</label>
+                                <textarea class="form-control" rows="2" placeholder="Contoh: demam sejak 2 hari, batuk kering"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <a href="klinik-admin.html" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4"><i
+                            class="bi bi-check2-circle me-1"></i>Simpan Kunjungan</button>
+                </div>
+            </form>
+        </div>
+
+        {{-- Detail Pernah Kunjungan Pasien --}}
+        <div class="col-md-4">
+            <div class="card border-0 bg-primary-subtle rounded-4 mb-3">
+                <div class="card-body p-3 d-flex align-items-center gap-3">
+                    <span id="selNama-avatar"
+                        class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
+                        style="width:44px;height:44px;">--</span>
+                    <div class="flex-grow-1">
+                        <div class="fw-semibold text-primary-emphasis" id="selNama">-</div>
+                        <div class="text-primary-emphasis small" id="selDetail">-</div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary bg-white rounded-pill" id="gantiPasienBtn">Ganti
+                        Pasien</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</x-layout.main>
