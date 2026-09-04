@@ -35,24 +35,31 @@
         <div id="searchResults" class="step-hidden">
             <div class="text-muted small fw-semibold text-uppercase mb-2 px-1" style="letter-spacing:.05em;"
                 id="searchResultsLabel">Hasil Pencarian</div>
-            <!-- card di-append di sini -->
             <div class="text-center mt-2">
                 <span class="text-muted small">Tidak ketemu pasien yang dimaksud?</span>
-                <a href="pendaftaran-pasien.html" class="small fw-semibold text-decoration-none ms-1">Daftarkan sebagai
+                <a href="pendaftaran-pasien.html" class="small fw-semibold text-decoration-none ms-1">Daftarkan
+                    sebagai
                     pasien baru →</a>
             </div>
+            @forelse ($patients as $patient)
+                @include('regist.create')
+            @empty
+                {{-- Jika tidak ada sama sekali --}}
+                <div id="searchEmpty" class="step-hidden card border shadow-sm rounded-4">
+                    <div class="card-body p-4 text-center py-5">
+                        <i class="bi bi-person-x fs-1 text-muted"></i>
+                        <div class="fw-semibold mt-2">Pasien tidak ditemukan</div>
+                        <div class="text-muted small mb-3">Belum ada data pasien yang cocok dengan pencarian
+                            tersebut.</div>
+                        <a href="pendaftaran-pasien.html" class="btn btn-primary rounded-pill px-4"><i
+                                class="bi bi-person-plus me-1"></i>Daftarkan Pasien Baru</a>
+                    </div>
+                </div>
+            @endforelse
+
         </div>
 
-        {{-- Jika tidak ada sama sekali --}}
-        <div id="searchEmpty" class="step-hidden card border shadow-sm rounded-4">
-            <div class="card-body p-4 text-center py-5">
-                <i class="bi bi-person-x fs-1 text-muted"></i>
-                <div class="fw-semibold mt-2">Pasien tidak ditemukan</div>
-                <div class="text-muted small mb-3">Belum ada data pasien yang cocok dengan pencarian tersebut.</div>
-                <a href="pendaftaran-pasien.html" class="btn btn-primary rounded-pill px-4"><i
-                        class="bi bi-person-plus me-1"></i>Daftarkan Pasien Baru</a>
-            </div>
-        </div>
+
     </div>
 
 </x-layout.main>

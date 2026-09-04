@@ -18,7 +18,7 @@ class RegistrationController extends Controller
     }
     public function create()
     {
-        $patients = Patient::filter(request(['search']))->limit(10)->get(['id', 'name', 'nik']);
+        $patients = Patient::filter(request(['search']))->limit(10)->first(['id', 'name', 'nik']);
         return view('regist.create', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',

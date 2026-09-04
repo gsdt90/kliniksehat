@@ -1,6 +1,3 @@
-<x-layout.main>
-    <x-slot:title>{{ $title }}</x-slot:title>
-
     {{-- <template id="patientCardTemplate"> --}}
     <div class="card border rounded-4 mb-2 patient-hit" data-id="" data-nama="" data-nik="" data-hp="">
         <div class="card-body p-3 d-flex align-items-center gap-3">
@@ -17,4 +14,3 @@
         </div>
     </div>
     {{-- </template> --}}
-</x-layout.main>

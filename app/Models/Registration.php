@@ -32,7 +32,9 @@ class Registration extends Model
     protected function scopeFilter(Builder $query): void
     {
         $query->when($filters['search'] ?? false, function ($query, $search) {
-            $query->where('nik', 'like', '%' . $search . '%');
+            $query->where('nik', 'like', '%' . $search . '%')
+                ->orWhere('name', 'like', '%' . $search . '%')
+                ->orWhere('phone', 'like', '%' . $search . '%');
         });
     }
 }
