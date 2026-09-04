@@ -31,21 +31,21 @@
                     <form action="" method="POST">
                         @csrf
                         <div class="mb-2">
-                            <label for="username" class="form-label small fw-medium">Username</label>
+                            <label for="login" class="form-label small fw-medium">Username, Email atau NIP</label>
                             <div class="position-relative">
-                                <input type="username" id="username" name="username"
-                                    class="form-control @error('username') is-invalid @enderror"
-                                    placeholder="Masukan Username">
+                                <input type="text" id="login" name="login"
+                                    class="form-control border-2 @error('login') is-invalid @enderror"
+                                    placeholder="Masukan Username, Email atau NIP">
                             </div>
                         </div>
                         <div class="mb-3">
                             <label for="password" class="form-label small fw-medium">Password</label>
                             <div class="position-relative">
                                 <input type="password" id="InputPassword" name="password"
-                                    class="form-control @error('password') is-invalid @enderror"
+                                    class="form-control border-2 @error('password') is-invalid @enderror"
                                     placeholder="Masukan Password">
-                                <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-4 "
-                                    role="button" id="togglePassword"></i>
+                                <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-3"
+                                    id="togglePassword"></i>
                             </div>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-4 mt-2">

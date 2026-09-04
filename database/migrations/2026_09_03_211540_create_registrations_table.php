@@ -19,16 +19,16 @@ return new class extends Migration
             );
             $table->foreignId('dokter_id')->constrained(
                 table: 'dokters',
-                indexName: 'dokters.dokter_id'
+                indexName: 'dokters_dokter1_id'
             );
             $table->foreignId('poli_id')->constrained(
                 table: 'polis',
-                indexName: 'polis.poli_id'
+                indexName: 'polis_poli1_id'
             );
             $table->foreignId('created_by')
                 ->constrained(
                     table: 'users',
-                    indexName: 'users_created_by'
+                    indexName: 'users_create_by'
                 );
             $table->string('queue_number')->unique();
             $table->date('registration_date');

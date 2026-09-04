@@ -42,6 +42,7 @@
                                 <input type="checkbox" class="form-check-input" />
                             </th> --}}
                         <th>Nama</th>
+                        <th>NIP</th>
                         <th>Username</th>
                         <th>Email</th>
                         <th>Role</th>
@@ -65,6 +66,7 @@
                                         @endif --}}
                                 {{ $user->name }}
                             </td>
+                            <td>{{ $user->nip }}</td>
                             <td>{{ $user->username }}</td>
                             <td>{{ $user->email }}</td>
                             <td>

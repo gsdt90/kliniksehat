@@ -43,4 +43,5 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('pendaftaran/pasien', PatientController::class)
         ->except(['create']);
     Route::get('pendaftaran/kunjungan', [RegistrationController::class, 'index']);
+    Route::get('pendaftaran/kunjungan/create', [RegistrationController::class, 'create']);
 });

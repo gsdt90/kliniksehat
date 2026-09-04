@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-between">
         <form action="/dashboard/user/{{ $user->username }}" method="post" class="col-md-6">
             @csrf
             @method('put')
@@ -37,9 +37,14 @@
                             @enderror
                         </div>
                         <div class="col-12">
+                            <label class="form-label small fw-medium">NIP</label>
+                            <input type="text" id="nip" name="nip" class="form-control" disabled
+                                value="{{ old('nip', $user->nip) }}" />
+                        </div>
+                        <div class="col-12">
                             <label class="form-label small fw-medium">Username</label>
                             <input type="text" id="username" name="username"
-                                class="form-control @error('username') is-invalid @enderror" required autofocus
+                                class="form-control @error('username') is-invalid @enderror" required
                                 value="{{ old('username', $user->username) }}" />
                             @error('username')
                                 <div class="invalid-feedback">

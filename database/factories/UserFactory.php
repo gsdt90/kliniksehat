@@ -27,10 +27,11 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'nip' => fake()->numerify('########'),
             'username' => fake()->username(),
             'email' => fake()->unique()->safeEmail(),
             'role_id' => Role::factory(),
-            // 'email_verified_at' => now(),
+            'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];

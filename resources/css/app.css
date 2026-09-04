@@ -57,7 +57,7 @@
     --bs-link-color-rgb: 78, 138, 133;
     --bs-link-hover-color-rgb: 62, 107, 103;
 
-    --bs-body-font-family: "Inter", sans-serif;
+    /* --bs-body-font-family: "Inter", sans-serif; */
     --bs-border-radius: 0.65rem;
     --bs-border-radius-sm: 0.5rem;
     --bs-border-radius-lg: 0.9rem;

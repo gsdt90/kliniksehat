@@ -21,10 +21,21 @@ class LoginController extends Controller
 
     public function authenticate(Request $request)
     {
-        $credentials = $request->validate([
-            'username' => 'required',
+        $request->validate([
+            'login' => 'required',
             'password' => 'required'
         ]);
+
+        $login = $request->input('login');
+        $password = $request->input('password');
+        $loginField = filter_var($login, FILTER_VALIDATE_EMAIL)
+            ? 'email' : (is_numeric($login)
+                ? 'nip' : 'username');
+
+        $credentials = [
+            $loginField => $login,
+            'password' => $password
+        ];
 
         if (Auth::attempt($credentials, $request->remember)) {
 
@@ -34,7 +45,7 @@ class LoginController extends Controller
         }
 
         return back()
-            ->with('error', 'Login Gagal! Email atau Password tidak ditemukan!');
+            ->with('error', 'Login Gagal! Akun tidak ditemukan!');
     }
 
     public function logout(Request $request)

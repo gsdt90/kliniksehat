@@ -9,7 +9,7 @@
         </div>
     </div>
 
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-between">
         <div class="col-md-8">
             <form action="/pendaftaran/pasien" method="POST">
                 @csrf
