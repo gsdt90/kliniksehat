@@ -184,12 +184,12 @@ $(function () {
 
 // Cari dokter berdasarkan poli untuk registration
 document.addEventListener("DOMContentLoaded", function () {
-    const poliSelect = document.getElementById("poli");
+    const poliSelect = document.getElementById("poli_id");
     if (!poliSelect) return;
 
     poliSelect.addEventListener("change", function () {
         const poliId = this.value;
-        const dokterSelect = document.getElementById("dokter");
+        const dokterSelect = document.getElementById("dokter_id");
         const options = dokterSelect.querySelectorAll("option[data-poli-id]");
 
         dokterSelect.value = "";

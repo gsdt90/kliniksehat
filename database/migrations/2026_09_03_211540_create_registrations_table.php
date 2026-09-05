@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('registrations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('patient_id')->constrained(
-                table: 'patients',
-                indexName: 'patients_patient_id'
-            );
+            $table->foreignId('patient_id')->unique()
+                ->constrained(
+                    table: 'patients',
+                    indexName: 'patients_patient_id'
+                );
             $table->foreignId('dokter_id')->constrained(
                 table: 'dokters',
                 indexName: 'dokters_dokter1_id'
@@ -32,9 +33,10 @@ return new class extends Migration
                 );
             $table->string('queue_number')->unique();
             $table->date('registration_date');
+            $table->time('registration_time');
             $table->string('complaint');
-            $table->string('status');
-            $table->date('checkin_time');
+            $table->string('status')->default('belum_checkin');
+            $table->timestamp('checkin_time')->nullable();
             $table->timestamps();
         });
     }

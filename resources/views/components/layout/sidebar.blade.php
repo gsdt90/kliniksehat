@@ -61,7 +61,8 @@
                     Kunjungan</x-layout.nav-link>
             </li>
             <li class="nav-item">
-                <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-list-ol"></i>Antrian Hari
+                <x-layout.nav-link href="/pendaftaran/kunjungan/antrian" :active="request()->is('pendaftaran/kunjungan/antrian')"><i
+                        class="bi bi-list-ol"></i>Antrian Hari
                     Ini</x-layout.nav-link>
             </li>
         </ul>

@@ -6,6 +6,7 @@ use App\Models\Dokter;
 use App\Models\Patient;
 use App\Models\Poli;
 use App\Models\Registration;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class RegistrationController extends Controller
@@ -53,11 +54,30 @@ class RegistrationController extends Controller
     public function store(Request $request)
     {
         $validate = $request->validate([
-            'patient_id' => 'required',
+            'patient_id' => 'required|max:5|unique:registrations',
+            'poli_id' => 'required|max:5',
+            'dokter_id' => 'required|max:5',
             'registration_date' => 'required|date',
+            'registration_time' => 'required',
+            'complaint' => 'required|string',
+            'checkin_time' => 'nullable'
         ]);
 
-        dd($validate);
+        $today = Carbon::today();
+        $lastQueue = Registration::whereDate('registration_date', $today)->max('queue_number');
+        // kalau belum ada antrian hari ini
+        $nextQueue = $lastQueue ? (int)$lastQueue + 1 : 1;
+        // format queue number
+        $queueNumber = 'A-' . str_pad($nextQueue, 3, '0', STR_PAD_LEFT);
+        $validate['queue_number'] = $queueNumber;
+        $validate['status'] = 'belum_checkin';
+        $validate['created_by'] = auth()->id();
+
+        dd($queueNumber);
+        Registration::create($validate);
+
+        return redirect('pendaftaran/dashboard')
+            ->with('success', 'Kunjungan pasien telah terdaftar.');
     }
 
     /**
@@ -65,7 +85,11 @@ class RegistrationController extends Controller
      */
     public function show(Registration $registration)
     {
-        //
+        $registrations = $registration->latest()->get();
+        return view('regist.antrian', [
+            'title' => 'Antrian Hari Ini',
+            'registrations' => $registrations
+        ]);
     }
 
     /**
