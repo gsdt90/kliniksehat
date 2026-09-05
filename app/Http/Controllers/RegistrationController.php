@@ -36,10 +36,7 @@ class RegistrationController extends Controller
     {
         $patient = Patient::where('name', $name)->firstOrFail();
         $poli = Poli::get();
-        /* $dokter = Dokter::whereHas('poli', fn($query)
-        => $query->where('poli_name', $request->input('poli')))
-            ->get(); */
-        $dokter = Dokter::get();
+        $dokter = Dokter::with('poli')->get();
 
         return view('regist.create', [
             'title' => 'Daftar Kunjungan',
@@ -55,7 +52,12 @@ class RegistrationController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validate = $request->validate([
+            'patient_id' => 'required',
+            'registration_date' => 'required|date',
+        ]);
+
+        dd($validate);
     }
 
     /**

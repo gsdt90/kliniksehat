@@ -45,4 +45,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('pendaftaran/kunjungan', [RegistrationController::class, 'index']);
     Route::get('pendaftaran/kunjungan/{name}', [RegistrationController::class, 'create'])
         ->name('pendaftaran.kunjungan.create');
+    Route::post('pendaftaran/kunjungan/{name}', [RegistrationController::class, 'store'])
+        ->name('pendaftaran.kunjungan.store');
 });

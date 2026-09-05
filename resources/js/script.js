@@ -181,3 +181,23 @@ $(function () {
         addJadwalRow();
     }
 });
+
+// Cari dokter berdasarkan poli untuk registration
+document.addEventListener("DOMContentLoaded", function () {
+    const poliSelect = document.getElementById("poli");
+    if (!poliSelect) return;
+
+    poliSelect.addEventListener("change", function () {
+        const poliId = this.value;
+        const dokterSelect = document.getElementById("dokter");
+        const options = dokterSelect.querySelectorAll("option[data-poli-id]");
+
+        dokterSelect.value = "";
+
+        options.forEach((opt) => {
+            const cocok = opt.dataset.poliId === poliId;
+            opt.classList.toggle("d-none", !cocok);
+            opt.disabled = !cocok;
+        });
+    });
+});
