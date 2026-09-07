@@ -13,8 +13,12 @@ class CheckRole
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next, ...$roles): Response
+    public function handle(Request $request, Closure $next, $roles): Response
     {
+
+// mengubah variadic ... menjadi collection 
+    $role = collect($roles)->flatten();
+
         // Cek user sudah login
         if (!auth()->check()) {
             abort(401); //Unauthorized
@@ -27,7 +31,7 @@ class CheckRole
             return $next($request);
         }
         // Cek role dalam daftar
-        if (!in_array($userRole, $roles)) {
+        if (!in_array($userRole, $role)) {
             abort(403);
         }
         return $next($request);
