@@ -47,7 +47,7 @@
                                 </td>
                                 <td class="text-end">
                                     @if ($registration->status !== 'belum_checkin')
-                                        <button class="btn btn-secondary btn-sm rounded-pill" disabled>Check-in
+                                        <button class="btn btn-secondary btn-sm rounded-pill" disabled>Sudah Check-in
                                         </button>
                                     @else
                                         <form action="/pendaftaran/kunjungan/{{ $registration->id }}/checkin"
