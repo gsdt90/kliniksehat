@@ -53,6 +53,17 @@ class RegistrationController extends Controller
      */
     public function store(Request $request)
     {
+        $today = Carbon::today();
+        // Jika pasien sudah daftar kunjungan
+        $sudahTerdaftar = Registration::where('patient_id', $request->patient_id)
+            ->where('poli_id', $request->poli_id)
+            ->whereDate('registration_date', $today)->exists();
+
+        if ($sudahTerdaftar) {
+            return back()
+                ->with('error', 'Pasien sudah terdaftar hari ini.');
+        }
+
         $validate = $request->validate([
             'patient_id' => 'required|max:5|unique:registrations',
             'poli_id' => 'required|max:5',
@@ -60,23 +71,23 @@ class RegistrationController extends Controller
             'registration_date' => 'required|date',
             'registration_time' => 'required',
             'complaint' => 'required|string',
-            'checkin_time' => 'nullable'
         ]);
 
-        $today = Carbon::today();
-        $lastQueue = Registration::whereDate('registration_date', $today)->max('queue_number');
+        // Nomor antrian
+        $lastQueue = Registration::where('poli_id', $validate['poli_id'])
+            ->whereDate('registration_date', $today)
+            ->lockForUpdate()
+            ->max('queue_number');
         // kalau belum ada antrian hari ini
-        $nextQueue = $lastQueue ? (int)$lastQueue + 1 : 1;
-        // format queue number
-        $queueNumber = 'A-' . str_pad($nextQueue, 3, '0', STR_PAD_LEFT);
-        $validate['queue_number'] = $queueNumber;
+        $nextQueue = $lastQueue ? (int) $lastQueue + 1 : 1;
+
+        $validate['queue_number'] = $nextQueue;
         $validate['status'] = 'belum_checkin';
         $validate['created_by'] = auth()->id();
 
-        dd($queueNumber);
         Registration::create($validate);
 
-        return redirect('pendaftaran/dashboard')
+        return redirect('pendaftaran/kunjungan/antrian')
             ->with('success', 'Kunjungan pasien telah terdaftar.');
     }
 
@@ -92,27 +103,13 @@ class RegistrationController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Registration $registration)
+    public function checkin(Registration $registration)
     {
-        // 
-    }
+        $registration->update([
+            'status' => 'menunggu',
+            'checkin_time' => now()
+        ]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Registration $registration)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Registration $registration)
-    {
-        //
+        return back()->with('success', 'Check-in berhasil');
     }
 }

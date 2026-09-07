@@ -32,9 +32,9 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($registrations as $registration)
+                        @foreach ($registrations as $registration)
                             <tr>
-                                <td>{{ $registration->queue_number }}</td>
+                                <td>{{ $registration->queueNumber }}</td>
                                 <td class="d-flex align-items-center gap-2"><span
                                         class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
                                         style="width:30px;height:30px;font-size:.75rem;">{{ strtoupper(substr($registration->patient->name, 0, 2)) }}</span>{{ $registration->patient->name }}
@@ -43,14 +43,25 @@
                                 <td>{{ $registration->dokter->user->name }}</td>
                                 <td>{{ $registration->registration_time }}</td>
                                 <td><span
-                                        class="badge text-bg-{{ $registration->status === 'belum_checkin' ? 'warning' : 'success' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
+                                        class="badge text-bg-{{ $registration->status === 'belum_checkin' ? 'warning' : 'info' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
                                 </td>
-                                <td class="text-end"><button
-                                        class="btn btn-primary btn-sm rounded-pill">Check-in</button>
+                                <td class="text-end">
+                                    @if ($registration->status !== 'belum_checkin')
+                                        <button class="btn btn-secondary btn-sm rounded-pill" disabled>Check-in
+                                        </button>
+                                    @else
+                                        <form action="/pendaftaran/kunjungan/{{ $registration->id }}/checkin"
+                                            method="post">
+                                            @method('put')
+                                            @csrf
+                                            <button class="btn btn-primary btn-sm rounded-pill">Check-in
+                                            </button>
+                                        </form>
+                                    @endif
+
                                 </td>
                             </tr>
-                        @empty
-                        @endforelse
+                        @endforeach
                     </tbody>
                 </table>
             </div>

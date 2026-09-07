@@ -6,6 +6,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistrationController;
 use App\Models\Patient;
+use App\Models\Registration;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -18,35 +19,43 @@ Route::post('/auth/login', [LoginController::class, 'authenticate'])
     ->name('login');
 Route::post('/auth/logout', [LoginController::class, 'logout']);
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'role:Admin'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard.index', [
             'title' => 'Dashboard',
             'user' => User::get()
         ]);
     });
-    Route::get('/pendaftaran/dashboard', function () {
-        $patient = Patient::latest()->paginate(5);
-        $newPatient = Patient::whereDate('created_at', today())->count();
-        return view('pasien.index', [
-            'title' => 'Halaman Pendaftaran',
-            'patients' => $patient,
-            'newPatients' => $newPatient,
-        ]);
-    });
     Route::resource('dashboard/user', DashboardUserController::class)
         ->except('show');
     Route::resource('dashboard/dokter', DashboardDokterController::class)
         ->except('show', 'destroy');
+});
+
+Route::middleware((['auth', 'role:Staff']))->group(function () {
+    Route::get('/pendaftaran/dashboard', function () {
+        $patient = Patient::latest()->paginate(5);
+        $newPatient = Patient::whereDate('created_at', today())->count();
+        $registration = Registration::latest()->paginate(5);
+        return view('pasien.index', [
+            'title' => 'Halaman Pendaftaran',
+            'patients' => $patient,
+            'registrations' => $registration,
+            'newPatients' => $newPatient,
+        ]);
+    });
     Route::get('pendaftaran/pasien/daftar', [PatientController::class, 'create'])
         ->name('pendaftaran.pasien.create');
     Route::resource('pendaftaran/pasien', PatientController::class)
         ->except(['create']);
+    // Route::resource('pendaftaran/kunjungan', RegistrationController::class);
 
-    Route::get('/pendaftaran/kunjungan/antrian', [RegistrationController::class, 'show']);
-    Route::post('/pendaftaran/kunjungan/{name}', [RegistrationController::class, 'store'])
-        ->name('pendaftaran.kunjungan.store');
     Route::get('/pendaftaran/kunjungan', [RegistrationController::class, 'index']);
-    Route::get('/pendaftaran/kunjungan/{name}', [RegistrationController::class, 'create'])
+    Route::get('/pendaftaran/kunjungan/antrian', [RegistrationController::class, 'show']);
+    Route::put('/pendaftaran/kunjungan/{registration:id}/checkin', [RegistrationController::class, 'checkin'])
+        ->name('pendaftaran.kunjungan.checkin');
+    Route::get('/pendaftaran/kunjungan/{registration}', [RegistrationController::class, 'create'])
         ->name('pendaftaran.kunjungan.create');
+    Route::post('/pendaftaran/kunjungan/{registration}', [RegistrationController::class, 'store'])
+        ->name('pendaftaran.kunjungan.store');
 });

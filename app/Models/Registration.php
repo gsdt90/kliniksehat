@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,6 +16,7 @@ class Registration extends Model
     use HasFactory;
 
     protected $with = ['patient', 'dokter', 'poli'];
+    protected $casts = ['registration_date' => 'date'];
 
     public function patient(): BelongsTo
     {
@@ -44,5 +46,15 @@ class Registration extends Model
     public function getRouteKeyName(): string
     {
         return 'name';
+    }
+
+    /**
+     * Format queue number dengan accessor.
+     */
+    protected function queueNumber(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => $this->poli->prefix . '-' . str_pad($this->attributes['queue_number'], 3, '0', STR_PAD_LEFT)
+        );
     }
 }

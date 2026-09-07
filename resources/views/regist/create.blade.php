@@ -49,7 +49,8 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-medium">Dokter</label>
-                                <select class="form-select" id="dokter_id" name="dokter_id" required>
+                                <select class="form-select @error('dokter_id') is-invalid @enderror" id="dokter_id"
+                                    name="dokter_id" required>
                                     <option value="" selected disabled>Pilih dokter</option>
                                     @foreach ($dokters as $dokter)
                                         <option value="{{ $dokter->id }}" data-poli-id="{{ $dokter->poli_id }}"

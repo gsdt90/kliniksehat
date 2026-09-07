@@ -14,8 +14,21 @@ class PoliSeeder extends Seeder
      */
     public function run(): void
     {
-        Poli::create(['poli_name' => 'Umum']);
-        Poli::create(['poli_name' => 'Anak']);
-        Poli::create(['poli_name' => 'Gigi']);
+        Poli::create(
+            [
+                'poli_name' => 'Umum',
+                'prefix' => 'A'
+            ]
+        );
+        Poli::create([
+            'poli_name' => 'Anak',
+            'prefix' => 'N'
+        ]);
+        Poli::create(
+            [
+                'poli_name' => 'Gigi',
+                'prefix' => 'G'
+            ]
+        );
     }
 }

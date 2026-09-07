@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class CheckRole
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  Closure(Request): (Response)  $next
+     */
+    public function handle(Request $request, Closure $next, ...$roles): Response
+    {
+        // Cek user sudah login
+        if (!auth()->check()) {
+            abort(401); //Unauthorized
+        }
+
+        $userRole = auth()->user()->role->name;
+
+        // Admin selalu diizinkan, apapun route-nya
+        if ($userRole === 'Admin') {
+            return $next($request);
+        }
+        // Cek role dalam daftar
+        if (!in_array($userRole, $roles)) {
+            abort(403);
+        }
+        return $next($request);
+    }
+}

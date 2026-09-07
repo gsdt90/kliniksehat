@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('polis', function (Blueprint $table) {
             $table->id();
             $table->string('poli_name');
+            $table->string('prefix', 2)->unique();
             $table->timestamps();
         });
     }

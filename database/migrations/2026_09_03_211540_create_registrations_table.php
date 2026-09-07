@@ -31,7 +31,7 @@ return new class extends Migration
                     table: 'users',
                     indexName: 'users_create_by'
                 );
-            $table->string('queue_number')->unique();
+            $table->unsignedInteger('queue_number');
             $table->date('registration_date');
             $table->time('registration_time');
             $table->string('complaint');
