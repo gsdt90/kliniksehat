@@ -44,8 +44,8 @@
                                 <input type="password" id="InputPassword" name="password"
                                     class="form-control border-2 @error('password') is-invalid @enderror"
                                     placeholder="Masukan Password">
-                                <i class="bi bi-eye position-absolute top-50 end-0 translate-middle-y me-3"
-                                    id="togglePassword"></i>
+                                <i class="bi bi-eye-fill position-absolute top-50 end-0 translate-middle-y me-3"
+                                    role="button" id="togglePassword"></i>
                             </div>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-4 mt-2">

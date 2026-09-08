@@ -105,14 +105,14 @@ $(document).ready(function () {
         const isHidden = $input.attr("type") == "password";
 
         $input.attr("type", isHidden ? "text" : "password");
-        $(this).toggleClass("bi-eye bi-eye-slash");
+        $(this).toggleClass("bi-eye-fill bi-eye-slash-fill");
     });
     $("#togglePassword2").on("click", function () {
         const $input = $("#InputPassword2");
         const isHidden = $input.attr("type") == "password";
 
         $input.attr("type", isHidden ? "text" : "password");
-        $(this).toggleClass("bi-eye bi-eye-slash");
+        $(this).toggleClass("bi-eye-fill bi-eye-slash-fill");
     });
 });
 

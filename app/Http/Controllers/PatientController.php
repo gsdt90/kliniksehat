@@ -12,7 +12,8 @@ class PatientController extends Controller
      */
     public function index()
     {
-        $patients = Patient::filter(request(['search']))->latest()
+        $patients = Patient::with('registrations')
+            ->filter(request(['search']))->latest()
             ->paginate(8)->withQueryString();
         return view('pasien.riwayat', [
             'title' => "Riwayat Pendaftaran",
@@ -54,7 +55,7 @@ class PatientController extends Controller
         $validate['created_by'] = auth()->id();
         Patient::create($validate);
 
-        return redirect('/pendaftaran/dashboard')
+        return redirect('/dashboard/pendaftaran')
             ->with('success', 'Berhasil mendaftarkan pasien baru!');
     }
 

@@ -23,27 +23,38 @@ class RegistrationController extends Controller
                 ->limit(10)->get();
         }
 
-        return view('regist.index', [
+        return view('registrasi.index', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
-            'patients' => $patient
+            'patients' => $patient,
         ]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create($name)
+    public function create(string $name)
     {
-        $patient = Patient::where('name', $name)->firstOrFail();
+        $patient = Patient::where('name', $name)
+            ->firstOrFail();
         $poli = Poli::get();
-        $dokter = Dokter::with('poli')->get();
 
-        return view('regist.create', [
+        $days = [0 => 'Minggu', 1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'];
+        $today = $days[now()->dayOfWeek];
+        $dokter = Dokter::get()->each(function ($dokter) use ($today) {
+            $dokter->todaySchedule = $dokter->schedule
+                ->where('day_of_week', $today)->first();
+        });
+
+        $registration = $patient->registrations
+            ->first();
+
+        return view('registrasi.create', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
             'patient' => $patient,
             'polis' => $poli,
+            'registration' => $registration,
             'dokters' => $dokter,
         ]);
     }
@@ -97,7 +108,7 @@ class RegistrationController extends Controller
     public function show(Registration $registration)
     {
         $registrations = $registration->latest()->get();
-        return view('regist.antrian', [
+        return view('registrasi.antrian', [
             'title' => 'Antrian Hari Ini',
             'registrations' => $registrations
         ]);

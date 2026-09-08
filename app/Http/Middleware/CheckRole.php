@@ -16,8 +16,8 @@ class CheckRole
     public function handle(Request $request, Closure $next, $roles): Response
     {
 
-// mengubah variadic ... menjadi collection 
-    $role = collect($roles)->flatten();
+        // mengubah variadic ... menjadi collection 
+        $role = collect($roles)->flatten()->toArray();
 
         // Cek user sudah login
         if (!auth()->check()) {

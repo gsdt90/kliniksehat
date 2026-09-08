@@ -52,9 +52,18 @@
                                     <div class="text-muted small">NIK {{ $patient->nik }} · {{ $patient->phone }}</div>
                                     <div class="text-muted small">{{ $patient->address }}</div>
                                 </div>
-                                <span
-                                    class="badge bg-primary-subtle text-primary-emphasis rounded-pill fw-normal">Kunjungan
-                                    terakhir: 07 Agu 2026</span>
+                                @if ($patient->registrations->isNotEmpty())
+                                    <span class="badge bg-primary-subtle text-primary-emphasis rounded-pill fw-normal">
+                                        Kunjungan terakhir:
+                                        {{ $patient->registrations->first()->registration_date->format('d m Y') }}
+                                    </span>
+                                @else
+                                    <span
+                                        class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill fw-normal">
+                                        Belum ada kunjungan
+                                    </span>
+                                @endif
+
                                 <i class="bi bi-chevron-right text-muted"></i>
                             </div>
                         </div>

@@ -37,11 +37,17 @@ class LoginController extends Controller
             'password' => $password
         ];
 
-        if (Auth::attempt($credentials, $request->remember)) {
 
+        if (Auth::attempt($credentials, $request->remember)) {
+            $user = Auth::user();
             $request->session()->regenerate();
-            return redirect()->intended('dashboard')
-                ->with('success', 'Selamat Datang Kembali ' . Auth::user()->name);
+            if ($user->role->name === 'Admin') {
+                return redirect()->intended('dashboard')
+                    ->with('success', 'Selamat Datang Kembali ' . $user->name);
+            } elseif ($user->role->name === 'Staff') {
+                return redirect()->intended('dashboard/pendaftaran')
+                    ->with('success', 'Selamat Datang Kembali ' . $user->name);
+            }
         }
 
         return back()

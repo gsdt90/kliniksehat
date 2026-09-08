@@ -15,7 +15,7 @@ class Registration extends Model
     /** @use HasFactory<\Database\Factories\RegistrationFactory> */
     use HasFactory;
 
-    protected $with = ['patient', 'dokter', 'poli'];
+    protected $with = ['patient', 'dokter', 'poli', 'reg_by'];
     protected $casts = ['registration_date' => 'date'];
 
     public function patient(): BelongsTo
@@ -29,6 +29,10 @@ class Registration extends Model
     public function poli(): BelongsTo
     {
         return $this->belongsTo(Poli::class);
+    }
+    public function reg_by(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     protected function scopeFilter(Builder $query): void

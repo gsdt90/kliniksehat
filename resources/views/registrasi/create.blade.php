@@ -54,7 +54,8 @@
                                     <option value="" selected disabled>Pilih dokter</option>
                                     @foreach ($dokters as $dokter)
                                         <option value="{{ $dokter->id }}" data-poli-id="{{ $dokter->poli_id }}"
-                                            class="d-none" @selected(old('dokter_id') == $dokter->id)>{{ $dokter->user->name }} -
+                                            @if (!$dokter->todaySchedule) disable @endif class="d-none"
+                                            @selected(old('dokter_id') == $dokter->id)>{{ $dokter->user->name }} -
                                             Poli {{ $dokter->poli->poli_name }}
                                         </option>
                                     @endforeach
@@ -90,46 +91,35 @@
         <div class="col-md-4">
             <div class="card border-0 shadow-sm rounded-4 mb-3">
                 <div class="card-body p-4">
-                    <h6 class="fw-semibold mb-3"><i class="bi bi-calendar2-plus me-2 text-primary-emphasis"></i>Riwayat
+                    <h6 class="fw-semibold mb-3"><i class="bi bi-clock-history me-2 text-primary-emphasis"></i>Riwayat
                         Kunjungan
                     </h6>
                     <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label small fw-medium">Poli</label>
-                            <select class="form-select" id="poli" name="poli" required>
-                                <option value="" selected disabled>Pilih poli</option>
-                                @foreach ($polis as $poli)
-                                    <option value="{{ $poli->id }}" @selected(old('poli') == $poli->poli_name)>
-                                        {{ $poli->poli_name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-medium">Dokter</label>
-                            <select class="form-select" id="dokter" name="dokter" required>
-                                <option value="" selected disabled>Pilih dokter</option>
-                                @foreach ($dokters as $dokter)
-                                    <option value="{{ $dokter->id }}" data-poli-id="{{ $dokter->poli_id }}"
-                                        class="d-none">{{ $dokter->user->name }} -
-                                        Poli {{ $dokter->poli->poli_name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-medium">Tanggal</label>
-                            <input type="date" id="registration_date" name="registration_date" class="form-control"
-                                value="{{ now()->format('Y-m-d') }}" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label small fw-medium">Jam</label>
-                            <input type="time" class="form-control" value="{{ now()->format('H:i') }}" disabled
-                                required>
-                        </div>
-                        <div class="col-12">
-                            <label class="form-label small fw-medium">Keluhan</label>
-                            <textarea class="form-control" rows="2" placeholder="Contoh: demam sejak 2 hari, batuk kering"></textarea>
-                        </div>
+                        @if ($registration)
+                            <ul class="list-group list-group-flush ">
+                                <li class="list-group-item px-1 mb-2">
+                                    <div class="d-flex justify-content-between">
+                                        <span
+                                            class="fw-semibold">{{ $registration->registration_date->format('d M Y') }}</span>
+                                        <span class="text-muted small">Poli
+                                            {{ $registration->poli->poli_name }}</span>
+                                    </div>
+                                    <div class="small text-muted">Didaftarkan Oleh:
+                                        {{ $registration->reg_by->name }}
+                                    </div>
+                                </li>
+                            </ul>
+                        @else
+                            <ul class="list-group list-group-flush ">
+                                <li class="list-group-item px-1 mb-2">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="fw-semibold">Belum ada kunjungan</span>
+                                        <span class="text-muted small">-</span>
+                                    </div>
+                                    <div class="small text-muted">-</div>
+                                </li>
+                            </ul>
+                        @endif
                     </div>
                 </div>
             </div>

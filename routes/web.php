@@ -33,7 +33,7 @@ Route::middleware(['auth', 'role:Admin'])->group(function () {
 });
 
 Route::middleware((['auth', 'role:Staff']))->group(function () {
-    Route::get('/pendaftaran/dashboard', function () {
+    Route::get('/dashboard/pendaftaran', function () {
         $patient = Patient::latest()->paginate(5);
         $newPatient = Patient::whereDate('created_at', today())->count();
         $registration = Registration::latest()->paginate(5);

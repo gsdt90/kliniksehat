@@ -26,9 +26,10 @@
                             <th>Pasien</th>
                             <th>Poli</th>
                             <th>Dokter</th>
+                            <th>Didaftarkan Oleh</th>
                             <th>Jam</th>
                             <th>Status</th>
-                            <th class="text-end">Aksi</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -41,11 +42,12 @@
                                 </td>
                                 <td>{{ $registration->poli->poli_name }}</td>
                                 <td>{{ $registration->dokter->user->name }}</td>
+                                <td>{{ $registration->reg_by->name }}</td>
                                 <td>{{ $registration->registration_time }}</td>
                                 <td><span
                                         class="badge text-bg-{{ $registration->status === 'belum_checkin' ? 'warning' : 'info' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
                                 </td>
-                                <td class="text-end">
+                                <td class="text-center">
                                     @if ($registration->status !== 'belum_checkin')
                                         <button class="btn btn-secondary btn-sm rounded-pill" disabled>Sudah Check-in
                                         </button>
@@ -67,5 +69,4 @@
             </div>
         </div>
     </div>
-
 </x-layout.main>

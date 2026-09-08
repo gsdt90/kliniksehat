@@ -9,6 +9,7 @@
         </div>
         <div class="pulse-line d-none d-md-block"></div>
     </div>
+
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
             <div class="card border-0 shadow-sm rounded-4 h-100">
@@ -53,6 +54,7 @@
         </div>
     </div>
 
+    {{-- Tombol daftar dan buat kunjungan --}}
     <div class="row g-3 mb-4">
         <div class="col-md-6">
             <a href="/pendaftaran/pasien/daftar" class="text-decoration-none">
@@ -108,7 +110,12 @@
                     <tbody>
                         @foreach ($patients as $patient)
                             <tr>
-                                <td class="d-flex align-items-center gap-2">{{ $patient->name }}
+                                <td class="d-flex align-items-center gap-2">
+                                <td class="d-flex align-items-center gap-2"><span
+                                        class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
+                                        style="width:30px;height:30px;font-size:.75rem;">{{ strtoupper(substr($patient->name, 0, 2)) }}</span><a
+                                        href="/pendaftaran/kunjungan/{{ $patient->name }}"
+                                        class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a>
                                 </td>
                                 <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
                                 <td>{{ $patient->created_at->format('d-m-Y H:i') }}</td>
@@ -174,7 +181,4 @@
             </div>
         </div>
     </div>
-
-
-
 </x-layout.main>

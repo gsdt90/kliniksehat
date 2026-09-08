@@ -24,48 +24,54 @@
             <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas"
                 data-bs-target="#sidebarOffcanvas"></button>
         </div>
-
-        {{-- Menu --}}
-        <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
-            Menu Utama
-        </div>
-        <ul class="nav nav-pills flex-column gap-1 mb-4" id="mainNav">
-            <x-layout.nav-link href="/dashboard" :active="request()->is('dashboard')"><i
-                    class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
-            <x-layout.nav-link href="/dashboard/user" :active="request()->is('dashboard/user*')"><i class="bi bi-people-fill"></i>Manajemen
-                User</x-layout.nav-link>
-            <x-layout.nav-link href="/dashboard/dokter" :active="request()->is('dashboard/dokter*')"><i
-                    class="bi bi-clipboard2-pulse-fill"></i>Manajemen
-                Dokter</x-layout.nav-link>
-        </ul>
-        <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
-            Halaman Pendaftaran
-        </div>
-        <ul class="nav nav-pills flex-column gap-1">
-            <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/dashboard" :active="request()->is('pendaftaran/dashboard')"><i
+        @can('admin')
+            {{-- Menu --}}
+            <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
+                Menu Utama
+            </div>
+            <ul class="nav nav-pills flex-column gap-1 mb-4" id="mainNav">
+                <x-layout.nav-link href="/dashboard" :active="request()->is('dashboard')"><i
                         class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
-            </li>
-            <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/pasien" :active="request()->is('pendaftaran/pasien')"><i
-                        class="bi bi-clock-history"></i>Riwayat
-                    Pendaftaran</x-layout.nav-link>
-            </li>
-            <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/pasien/daftar" :active="request()->is('pendaftaran/pasien/daftar')"><i
-                        class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
-            </li>
-            <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/kunjungan" :active="request()->is('pendaftaran/kunjungan')"><i
-                        class="bi bi-calendar2-plus-fill"></i>Buat
-                    Kunjungan</x-layout.nav-link>
-            </li>
-            <li class="nav-item">
-                <x-layout.nav-link href="/pendaftaran/kunjungan/antrian" :active="request()->is('pendaftaran/kunjungan/antrian')"><i
-                        class="bi bi-list-ol"></i>Antrian Hari
-                    Ini</x-layout.nav-link>
-            </li>
-        </ul>
+                <x-layout.nav-link href="/dashboard/user" :active="request()->is('dashboard/user*')"><i class="bi bi-people-fill"></i>Manajemen
+                    User</x-layout.nav-link>
+                <x-layout.nav-link href="/dashboard/dokter" :active="request()->is('dashboard/dokter*')"><i
+                        class="bi bi-clipboard2-pulse-fill"></i>Manajemen
+                    Dokter</x-layout.nav-link>
+            </ul>
+        @endcan
+
+        @canany(['admin', 'staf admin'])
+            {{-- Halaman Admin Pendaftaran --}}
+            <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
+                Halaman Pendaftaran
+            </div>
+            <ul class="nav nav-pills flex-column gap-1">
+                <li class="nav-item">
+                    <x-layout.nav-link href="/dashboard/pendaftaran" :active="request()->is('dashboard/pendaftaran')"><i
+                            class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
+                </li>
+                <li class="nav-item">
+                    <x-layout.nav-link href="/pendaftaran/pasien/daftar" :active="request()->is('pendaftaran/pasien/daftar')"><i
+                            class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
+                </li>
+                <li class="nav-item">
+                    <x-layout.nav-link href="/pendaftaran/kunjungan" :active="request()->is('pendaftaran/kunjungan')"><i
+                            class="bi bi-calendar2-plus-fill"></i>Buat
+                        Kunjungan</x-layout.nav-link>
+                </li>
+                <li class="nav-item">
+                    <x-layout.nav-link href="/pendaftaran/kunjungan/antrian" :active="request()->is('pendaftaran/kunjungan/antrian')"><i
+                            class="bi bi-list-ol"></i>Antrian Hari
+                        Ini</x-layout.nav-link>
+                </li>
+                <li class="nav-item">
+                    <x-layout.nav-link href="/pendaftaran/pasien" :active="request()->is('pendaftaran/pasien')"><i
+                            class="bi bi-clock-history"></i>Riwayat
+                        Pendaftaran</x-layout.nav-link>
+                </li>
+            </ul>
+            {{-- Halaman Admin Pendaftaran --}}
+        @endcanany
         {{-- End Menu --}}
 
         <div class="mt-auto pt-3 border-top">
