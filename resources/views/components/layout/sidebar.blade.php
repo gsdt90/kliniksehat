@@ -72,7 +72,10 @@
             </ul>
             {{-- Halaman Admin Pendaftaran --}}
         @endcanany
-
+        {{-- Halaman Admin Pendaftaran --}}
+        <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
+            Halaman Dokter
+        </div>
         <ul class="nav nav-pills flex-column mt-3 px-2">
             <li class="nav-item"><a class="nav-link" href="dashboard.html"><i
                         class="bi bi-grid-1x2 me-2"></i>Dashboard</a></li>
