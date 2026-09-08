@@ -72,6 +72,19 @@
             </ul>
             {{-- Halaman Admin Pendaftaran --}}
         @endcanany
+
+        <ul class="nav nav-pills flex-column mt-3 px-2">
+            <li class="nav-item"><a class="nav-link" href="dashboard.html"><i
+                        class="bi bi-grid-1x2 me-2"></i>Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="user-management.html"><i
+                        class="bi bi-people me-2"></i>Manajemen User</a></li>
+            <li class="nav-item"><a class="nav-link" href="doctor-management.html"><i
+                        class="bi bi-heart-pulse me-2"></i>Manajemen Dokter</a></li>
+            <li class="nav-item"><a class="nav-link" href="registrasi-pasien.html"><i
+                        class="bi bi-clipboard2-pulse me-2"></i>Portal Pendaftaran</a></li>
+            <li class="nav-item"><a class="nav-link active" href="portal-dokter.html"><i
+                        class="bi bi-file-earmark-medical me-2"></i>Portal Dokter</a></li>
+        </ul>
         {{-- End Menu --}}
 
         <div class="mt-auto pt-3 border-top">
