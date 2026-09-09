@@ -15,24 +15,34 @@ class DashboardDokterController extends Controller
     /**
      * Display a listing of the resource.
      */
+    protected array $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
     public function index()
     {
+
+        $days = $this->days;
+        $today = $this->days[now()->dayOfWeek];
         $poli = Poli::get();
         $dokters = Dokter::get();
-        $days = [0 => 'Minggu', 1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'];
-        $today = $days[now()->dayOfWeek];
         $dokters->each(function ($dokter) use ($today) {
             $dokter->todaySchedule = $dokter->schedule
                 ->where('day_of_week', $today)->first();
         });
 
+        $dokters->each(function ($dokter) use ($days) {
+            $scheduleByDay = [];
+            foreach ($days as $day) {
+                $scheduleByDay[$day] = $dokter->schedule->firstWhere('day_of_week', $day);
+            }
+            $dokter->scheduleByDay = $scheduleByDay;
+        });
+
         return view('dashboard.dokter.index', [
             'title' => 'Manajemen Dokter',
-            'dokters' => $dokters,
             'today' => $today,
             'polis' => $poli,
-            'days' => $days
+            'dokters' => $dokters,
+            'days' => $days,
         ]);
     }
 
@@ -41,7 +51,6 @@ class DashboardDokterController extends Controller
      */
     public function create()
     {
-        $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
         // User dengan role dokter yang belum ada di table dokter
         $dokters = User::whereHas('role', fn($query)
         => $query->where('name', 'Dokter'))
@@ -52,7 +61,7 @@ class DashboardDokterController extends Controller
             'title' => 'Manajemen Dokter',
             'subtitle' => 'Tambah Dokter Baru',
             'dokters' => $dokters,
-            'days' => $days,
+            'days' => $this->days,
             'polis' => $poli
         ]);
     }
@@ -92,7 +101,6 @@ class DashboardDokterController extends Controller
      */
     public function edit(Dokter $dokter)
     {
-        $days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
         $poli = Poli::get();
 
         // Queri schedule berdasarkan id dokter yang dipilih
@@ -105,7 +113,7 @@ class DashboardDokterController extends Controller
             'subtitle' => 'Ubah Data Dokter',
             'dokter' => $dokter,
             'polis' => $poli,
-            'days' => $days,
+            'days' => $this->days,
             'schedules' => $schedules
         ]);
     }

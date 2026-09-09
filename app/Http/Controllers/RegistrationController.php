@@ -23,7 +23,7 @@ class RegistrationController extends Controller
                 ->limit(10)->get();
         }
 
-        return view('registrasi.index', [
+        return view('registration.appointment.index', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
             'patients' => $patient,
@@ -49,7 +49,7 @@ class RegistrationController extends Controller
         $registration = $patient->registrations
             ->first();
 
-        return view('registrasi.create', [
+        return view('registration.appointment.create', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
             'patient' => $patient,
@@ -98,7 +98,7 @@ class RegistrationController extends Controller
 
         Registration::create($validate);
 
-        return redirect('pendaftaran/kunjungan/antrian')
+        return redirect('pendaftaran/appointment/antrian')
             ->with('success', 'Kunjungan pasien telah terdaftar.');
     }
 
@@ -108,7 +108,7 @@ class RegistrationController extends Controller
     public function show(Registration $registration)
     {
         $registrations = $registration->latest()->get();
-        return view('registrasi.antrian', [
+        return view('registration.appointment.antrian', [
             'title' => 'Antrian Hari Ini',
             'registrations' => $registrations
         ]);

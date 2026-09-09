@@ -1,15 +1,22 @@
-<nav class="navbar bg-white border rounded-2 shadow-sm px-3 mb-4">
+<nav class="navbar bg-white border-bottom rounded-2 shadow-sm px-3 mb-4">
     <button class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
         <i class="bi bi-list"></i>
     </button>
 
     {{-- Search --}}
-    <form action="">
-        <div class="input-group d-none d-md-flex ms-2" style="max-width: 480px">
+    <form action="" style="max-width: 520px">
+        {{-- <div class="input-group d-none d-md-flex ms-2" style="max-width: 480px">
             <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
             <input type="text" name="search" id="search" class="form-control border-start-0 ps-0"
                 @if (request('search')) value="{{ request('search') }}" @endif
                 placeholder="Cari pasien, dokter, atau user..." />
+        </div> --}}
+        <div class="input-group d-none d-md-flex ms-2">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="search" name="search" class="form-control"
+                @if (request('search')) value="{{ request('search') }}" @endif
+                placeholder="Cari pasien, dokter, atau user...">
+            <button type="submit" class="btn btn-primary px-4" id="searchBtn">Cari</button>
         </div>
     </form>
 
@@ -23,7 +30,8 @@
                     style="width: 36px; height: 36px; font-size: 0.8rem">AS</span>
                 <span class="d-none d-sm-inline text-start">
                     <span class="d-block fw-semibold small lh-1">{{ auth()->user()->name }}</span>
-                    <span class="d-block text-muted lh-1" style="font-size: 0.72rem">Administrator</span>
+                    <span class="d-block text-muted lh-1"
+                        style="font-size: 0.72rem">{{ auth()->user()->role->name }}</span>
                 </span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow-sm p-2" style="min-width: 240px">

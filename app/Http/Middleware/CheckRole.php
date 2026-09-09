@@ -13,7 +13,7 @@ class CheckRole
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next, $roles): Response
+    public function handle(Request $request, Closure $next, string $roles): Response
     {
 
         // mengubah variadic ... menjadi collection 

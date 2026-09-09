@@ -14,9 +14,6 @@
             Dokter</a>
     </div>
 
-    <!-- For Sweetalert -->
-    <div class="flashData" data-flashdata="{{ session('success') }}"></div>
-
     <div class="row g-3">
         @foreach ($dokters as $dokter)
             <div class="col-md-6 col-lg-4">
@@ -78,12 +75,11 @@
                                 <td>{{ $dokter->user->name }}</td>
                                 <td>{{ $dokter->poli->poli_name }}</td>
                                 @foreach ($days as $day)
-                                    @php
-                                        $schedule = $dokter->schedule->firstWhere('day_of_week', $day);
-                                    @endphp
-                                    @if ($schedule)
-                                        <td class="text-center">{{ $schedule->start_time->format('H:i') }} -
-                                            {{ $schedule->end_time->format('H:i') }}
+                                    @if ($dokter->scheduleByDay[$day])
+                                        <td class="text-center">
+                                            {{ $dokter->scheduleByDay[$day]->start_time->format('H:i') }}
+                                            -
+                                            {{ $dokter->scheduleByDay[$day]->end_time->format('H:i') }}
                                         </td>
                                     @else
                                         <td class="text-muted text-center">-</td>

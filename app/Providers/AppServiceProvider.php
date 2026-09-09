@@ -37,5 +37,6 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('admin', fn($user) => $user->role->name === 'Admin');
         Gate::define('staf admin', fn($user) => $user->role->name === 'Staff');
+        Gate::define('dokter', fn($user) => $user->role->name === 'Dokter');
     }
 }

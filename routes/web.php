@@ -37,7 +37,7 @@ Route::middleware((['auth', 'role:Staff']))->group(function () {
         $patient = Patient::latest()->paginate(5);
         $newPatient = Patient::whereDate('created_at', today())->count();
         $registration = Registration::latest()->paginate(5);
-        return view('pasien.index', [
+        return view('registration.index', [
             'title' => 'Halaman Pendaftaran',
             'patients' => $patient,
             'registrations' => $registration,
@@ -50,12 +50,18 @@ Route::middleware((['auth', 'role:Staff']))->group(function () {
         ->except(['create']);
     // Route::resource('pendaftaran/kunjungan', RegistrationController::class);
 
-    Route::get('/pendaftaran/kunjungan', [RegistrationController::class, 'index']);
-    Route::get('/pendaftaran/kunjungan/antrian', [RegistrationController::class, 'show']);
-    Route::put('/pendaftaran/kunjungan/{registration:id}/checkin', [RegistrationController::class, 'checkin'])
-        ->name('pendaftaran.kunjungan.checkin');
-    Route::get('/pendaftaran/kunjungan/{registration}', [RegistrationController::class, 'create'])
-        ->name('pendaftaran.kunjungan.create');
-    Route::post('/pendaftaran/kunjungan/{registration}', [RegistrationController::class, 'store'])
-        ->name('pendaftaran.kunjungan.store');
+    Route::get('/pendaftaran/appointment', [RegistrationController::class, 'index']);
+    Route::get('/pendaftaran/appointment/antrian', [RegistrationController::class, 'show']);
+    Route::put('/pendaftaran/appointment/{registration:id}/checkin', [RegistrationController::class, 'checkin'])
+        ->name('pendaftaran.appointment.checkin');
+    Route::get('/pendaftaran/appointment/{registration}', [RegistrationController::class, 'create'])
+        ->name('pendaftaran.appointment.create');
+    Route::post('/pendaftaran/appointment/{registration}', [RegistrationController::class, 'store'])
+        ->name('pendaftaran.appointment.store');
+});
+
+Route::get('dashboard/dokter', function () {
+    return view('dokter.index', [
+        'title' => 'Halaman Dokter'
+    ]);
 });

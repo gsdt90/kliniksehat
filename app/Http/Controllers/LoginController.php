@@ -47,6 +47,9 @@ class LoginController extends Controller
             } elseif ($user->role->name === 'Staff') {
                 return redirect()->intended('dashboard/pendaftaran')
                     ->with('success', 'Selamat Datang Kembali ' . $user->name);
+            } elseif ($user->role->name === 'Dokter') {
+                return redirect()->intended('dashboard/dokter')
+                    ->with('success', 'Selamat Datang Kembali ' . $user->name);
             }
         }
 

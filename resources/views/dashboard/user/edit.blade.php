@@ -15,7 +15,7 @@
     </div>
 
     <div class="d-flex justify-content-between">
-        <form action="/dashboard/user/{{ $user->username }}" method="post" class="col-md-6">
+        <form action="/dashboard/user/{{ $user->username }}" method="post" class="col-md-8">
             @csrf
             @method('put')
             <div class="card border shadow-sm rounded-4 mb-3">
@@ -23,9 +23,11 @@
                     <h6 class="fw-semibold mb-3">
                         <i class="bi bi-person-vcard me-2 text-primary-emphasis"></i>Informasi Akun
                     </h6>
-                    <div class="row g-3">
-                        <div class="col-12">
+                    <div class="row g-4">
+                        <div class="col-md-2">
                             <label class="form-label small fw-medium">Nama Lengkap</label>
+                        </div>
+                        <div class="col-10">
                             <input type="text" id="name" name="name"
                                 class="form-control @error('name') is-invalid @enderror"
                                 placeholder="Contoh: Lina Wijaya" required autofocus
@@ -36,13 +38,19 @@
                                 </div>
                             @enderror
                         </div>
-                        <div class="col-12">
+                        <div class="col-md-2">
                             <label class="form-label small fw-medium">NIP</label>
+                        </div>
+                        <div class="col-10">
+                            {{-- <label class="form-label small fw-medium">NIP</label> --}}
                             <input type="text" id="nip" name="nip" class="form-control" disabled
                                 value="{{ old('nip', $user->nip) }}" />
                         </div>
-                        <div class="col-12">
+                        <div class="col-md-2">
                             <label class="form-label small fw-medium">Username</label>
+                        </div>
+                        <div class="col-10">
+                            {{-- <label class="form-label small fw-medium">Username</label> --}}
                             <input type="text" id="username" name="username"
                                 class="form-control @error('username') is-invalid @enderror" required
                                 value="{{ old('username', $user->username) }}" />
@@ -52,8 +60,10 @@
                                 </div>
                             @enderror
                         </div>
-                        <div class="col-12">
+                        <div class="col-md-2">
                             <label class="form-label small fw-medium">Email</label>
+                        </div>
+                        <div class="col-10">
                             <input type="email" id="email" name="email"
                                 class="form-control @error('email') is-invalid @enderror"
                                 placeholder="nama@kliniksehati.id" required value="{{ old('email', $user->email) }}" />
@@ -63,8 +73,10 @@
                                 </div>
                             @enderror
                         </div>
-                        <div class="col-12">
+                        <div class="col-md-2">
                             <label class="form-label small fw-medium">Role</label>
+                        </div>
+                        <div class="col-10">
                             <select id="role" name="role_id"
                                 class="form-select @error('role_id') is-invalid @enderror">
                                 <option value="" selected disabled>Pilih role</option>

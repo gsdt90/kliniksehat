@@ -20,12 +20,10 @@
                         <div class="text-primary-emphasis small">{{ $patient->address }}</div>
                         <div class="text-primary-emphasis small">NIK {{ $patient->nik }}</div>
                     </div>
-                    <button class="btn btn-sm btn-outline-secondary bg-white rounded-pill" id="gantiPasienBtn">Ganti
-                        Pasien</button>
                 </div>
             </div>
 
-            <form action="/pendaftaran/kunjungan/{{ $patient->name }}" method="POST">
+            <form action="/pendaftaran/appointment/{{ $patient->name }}" method="POST">
                 @csrf
                 <div class="card border-0 shadow-sm rounded-4 mb-3">
                     <div class="card-body p-4">
@@ -80,7 +78,7 @@
                 </div>
 
                 <div class="d-flex justify-content-end align-items-center flex-wrap gap-2">
-                    <a href="" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+                    <a href="/pendaftaran/appointment" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
                     <button type="submit" class="btn btn-primary rounded-pill px-4"><i
                             class="bi bi-check2-circle me-1"></i>Simpan Kunjungan</button>
                 </div>
