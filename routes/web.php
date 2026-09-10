@@ -19,7 +19,7 @@ Route::post('/auth/login', [LoginController::class, 'authenticate'])
     ->name('login');
 Route::post('/auth/logout', [LoginController::class, 'logout']);
 
-Route::middleware(['auth', 'role:Admin'])->group(function () {
+Route::middleware(['auth', 'role:Administrator'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard.index', [
             'title' => 'Dashboard',
@@ -32,11 +32,12 @@ Route::middleware(['auth', 'role:Admin'])->group(function () {
         ->except('show', 'destroy');
 });
 
-Route::middleware((['auth', 'role:Staff']))->group(function () {
+Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
     Route::get('/dashboard/pendaftaran', function () {
         $patient = Patient::latest()->paginate(5);
         $newPatient = Patient::whereDate('created_at', today())->count();
-        $registration = Registration::latest()->paginate(5);
+        $registration = Registration::where('registration_date', today())->latest()->paginate(5);
+
         return view('registration.index', [
             'title' => 'Halaman Pendaftaran',
             'patients' => $patient,
@@ -59,9 +60,10 @@ Route::middleware((['auth', 'role:Staff']))->group(function () {
     Route::post('/pendaftaran/appointment/{registration}', [RegistrationController::class, 'store'])
         ->name('pendaftaran.appointment.store');
 });
-
-Route::get('dashboard/dokter', function () {
-    return view('dokter.index', [
-        'title' => 'Halaman Dokter'
-    ]);
+Route::middleware((['auth', 'role:Dokter']))->group(function () {
+    Route::get('dashboard/dokter', function () {
+        return view('dokter.index', [
+            'title' => 'Halaman Dokter'
+        ]);
+    });
 });

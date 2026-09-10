@@ -29,14 +29,8 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
         Paginator::useBootstrapFour();
 
-        /* Gate::before(function (User $user, string $ability) {
-            if ($user->role->name === $ability) {
-                return true;
-            }
-        }); */
-
-        Gate::define('admin', fn($user) => $user->role->name === 'Admin');
-        Gate::define('staf admin', fn($user) => $user->role->name === 'Staff');
+        Gate::define('admin', fn($user) => $user->role->name === 'Administrator');
+        Gate::define('staf admin', fn($user) => $user->role->name === 'Staff Admin');
         Gate::define('dokter', fn($user) => $user->role->name === 'Dokter');
     }
 }

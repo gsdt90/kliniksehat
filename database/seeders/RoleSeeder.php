@@ -15,7 +15,7 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         Role::create([
-            'name' => 'Admin',
+            'name' => 'Administrator',
             'colors' => 'danger'
         ]);
         Role::create([
@@ -23,7 +23,7 @@ class RoleSeeder extends Seeder
             'colors' => 'info'
         ]);
         Role::create([
-            'name' => 'Staff',
+            'name' => 'Staff Admin',
             'colors' => 'warning'
         ]);
     }

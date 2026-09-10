@@ -1,7 +1,7 @@
 <x-layout.main>
     <x-slot:title>{{ $title }}</x-slot:title>
     <div class="d-flex align-items-center gap-2 mb-1">
-        <a href="/pendaftaran/dashboard" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+        <a href="/pendaftaran/appointment/" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                 class="bi bi-arrow-left"></i></a>
         <div>
             <div class="text-muted small">{{ $title }}</div>
@@ -14,7 +14,7 @@
                 <div class="card-body p-3 d-flex align-items-center gap-3">
                     <span id="selNama-avatar"
                         class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
-                        style="width:44px;height:44px;">{{ strtoupper(substr($patient->name, 0, 2)) }}</span>
+                        style="width:44px;height:44px;">{{ $patient->initials }}</span>
                     <div class="flex-grow-1">
                         <div class="fw-semibold text-primary-emphasis">{{ $patient->name }}</div>
                         <div class="text-primary-emphasis small">{{ $patient->address }}</div>
@@ -93,31 +93,33 @@
                         Kunjungan
                     </h6>
                     <div class="row g-3">
-                        @if ($registration)
-                            <ul class="list-group list-group-flush ">
-                                <li class="list-group-item px-1 mb-2">
-                                    <div class="d-flex justify-content-between">
-                                        <span
-                                            class="fw-semibold">{{ $registration->registration_date->format('d M Y') }}</span>
-                                        <span class="text-muted small">Poli
-                                            {{ $registration->poli->poli_name }}</span>
-                                    </div>
-                                    <div class="small text-muted">Didaftarkan Oleh:
-                                        {{ $registration->reg_by->name }}
-                                    </div>
-                                </li>
-                            </ul>
-                        @else
-                            <ul class="list-group list-group-flush ">
-                                <li class="list-group-item px-1 mb-2">
-                                    <div class="d-flex justify-content-between">
-                                        <span class="fw-semibold">Belum ada kunjungan</span>
-                                        <span class="text-muted small">-</span>
-                                    </div>
-                                    <div class="small text-muted">-</div>
-                                </li>
-                            </ul>
-                        @endif
+                        @foreach ($registrations as $registration)
+                            @if ($registration)
+                                <ul class="list-group list-group-flush ">
+                                    <li class="list-group-item px-1 mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span
+                                                class="fw-semibold">{{ $registration->registration_date->format('d M Y') }}</span>
+                                            <span class="text-muted small">Poli
+                                                {{ $registration->poli->poli_name }}</span>
+                                        </div>
+                                        <div class="small text-muted">Didaftarkan Oleh:
+                                            {{ $registration->reg_by->name }}
+                                        </div>
+                                    </li>
+                                </ul>
+                            @else
+                                <ul class="list-group list-group-flush ">
+                                    <li class="list-group-item px-1 mb-2">
+                                        <div class="d-flex justify-content-between">
+                                            <span class="fw-semibold">Belum ada kunjungan</span>
+                                            <span class="text-muted small">-</span>
+                                        </div>
+                                        <div class="small text-muted">-</div>
+                                    </li>
+                                </ul>
+                            @endif
+                        @endforeach
                     </div>
                 </div>
             </div>

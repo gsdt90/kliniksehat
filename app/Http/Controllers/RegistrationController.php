@@ -24,8 +24,8 @@ class RegistrationController extends Controller
         }
 
         return view('registration.appointment.index', [
-            'title' => 'Daftar Kunjungan',
-            'subtitle' => 'Buat Kunjungan Baru',
+            'title' => 'Daftar Kunjungan Baru',
+            'subtitle' => 'Cari Pasien Terdaftar',
             'patients' => $patient,
         ]);
     }
@@ -39,22 +39,23 @@ class RegistrationController extends Controller
             ->firstOrFail();
         $poli = Poli::get();
 
-        $days = [0 => 'Minggu', 1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'];
+        $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
         $today = $days[now()->dayOfWeek];
         $dokter = Dokter::get()->each(function ($dokter) use ($today) {
             $dokter->todaySchedule = $dokter->schedule
                 ->where('day_of_week', $today)->first();
         });
+        $registration = Registration::whereHas('patient', function ($query) use ($patient) {
+            $query->where('name', $patient->name);
+        })->get();
 
-        $registration = $patient->registrations
-            ->first();
 
-        return view('registration.appointment.create', [
+        return view('registration.appointment.daftar', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
             'patient' => $patient,
             'polis' => $poli,
-            'registration' => $registration,
+            'registrations' => $registration,
             'dokters' => $dokter,
         ]);
     }
@@ -76,7 +77,7 @@ class RegistrationController extends Controller
         }
 
         $validate = $request->validate([
-            'patient_id' => 'required|max:5|unique:registrations',
+            'patient_id' => 'required|max:5',
             'poli_id' => 'required|max:5',
             'dokter_id' => 'required|max:5',
             'registration_date' => 'required|date',
@@ -107,7 +108,9 @@ class RegistrationController extends Controller
      */
     public function show(Registration $registration)
     {
-        $registrations = $registration->latest()->get();
+        $registrations = $registration->where('registration_date', today())
+            ->latest()->get();
+
         return view('registration.appointment.antrian', [
             'title' => 'Antrian Hari Ini',
             'registrations' => $registrations

@@ -113,8 +113,8 @@
                                 <td class="d-flex align-items-center gap-2">
                                 <td class="d-flex align-items-center gap-2"><span
                                         class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                        style="width:30px;height:30px;font-size:.75rem;">{{ strtoupper(substr($patient->name, 0, 2)) }}</span><a
-                                        href="/pendaftaran/kunjungan/{{ $patient->name }}"
+                                        style="width:30px;height:30px;font-size:.75rem;">{{ $patient->initials }}</span><a
+                                        href="/pendaftaran/appointment/{{ $patient->name }}"
                                         class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a>
                                 </td>
                                 <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
@@ -161,13 +161,13 @@
                                 <td>{{ $registration->queueNumber }}</td>
                                 <td class="d-flex align-items-center gap-2"><span
                                         class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                        style="width:30px;height:30px;font-size:.75rem;">{{ strtoupper(substr($registration->patient->name, 0, 2)) }}</span>{{ $registration->patient->name }}
+                                        style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>{{ $registration->patient->name }}
                                 </td>
                                 <td>{{ $registration->poli->poli_name }}</td>
                                 <td>{{ $registration->dokter->user->name }}</td>
                                 <td>{{ $registration->registration_time }}</td>
                                 <td><span
-                                        class="badge text-bg-{{ $registration->status === 'belum_checkin' ? 'warning' : 'success' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
+                                        class="badge {{ $registration->status === 'belum_checkin' ? 'text-bg-warning' : ($registration->status === 'menunggu' ? 'text-bg-info' : 'text-bg-success') }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
                                 </td>
                             </tr>
                         @endforeach

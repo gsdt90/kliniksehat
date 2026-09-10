@@ -27,7 +27,7 @@ class CheckRole
         $userRole = auth()->user()->role->name;
 
         // Admin selalu diizinkan, apapun route-nya
-        if ($userRole === 'Admin') {
+        if ($userRole === 'Administrator') {
             return $next($request);
         }
         // Cek role dalam daftar

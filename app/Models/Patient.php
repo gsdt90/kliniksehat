@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Guarded;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Guarded([])]
@@ -37,6 +38,20 @@ class Patient extends Model
             return $query->where('nik', 'like', '%' . $search . '%')
                 ->orWhere('name', 'like', '%' . $search . '%')
                 ->orWhere('phone', 'like', '%' . $search . '%');
+        });
+    }
+
+    /**
+     * Accessor for initials name.
+     */
+    public function initials(): Attribute
+    {
+        return Attribute::get(function () {
+            if (empty($this->name)) return '';
+
+            preg_match_all('/\b\w/', $this->name, $matches);
+            $limitedMatches = array_slice($matches[0], 0, 2);
+            return strtoupper(implode('', $limitedMatches));
         });
     }
 }

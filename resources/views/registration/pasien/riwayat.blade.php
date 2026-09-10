@@ -12,9 +12,8 @@
             <form>
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                     <div class="btn-group" role="group">
-                        <button type="submit"
-                            class="btn btn-sm rounded-pill me-1 {{ !request('role') ? 'btn-primary' : 'btn-outline-primary' }}">Semua
-                            ({{ $totalAll }})
+                        <button type="submit" class="btn btn-sm rounded-pill me-1 btn-primary">Semua
+                            ({{ $patients->count() }})
                         </button>
                     </div>
                     <div class="position-relative">
@@ -42,7 +41,10 @@
                     @forelse ($patients as $patient)
                         <tr>
                             <td><a href="/pendaftaran/appointment/{{ $patient->name }}"
-                                    class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a></td>
+                                    class="text-decoration-none text-reset link-primary"><span
+                                        class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold me-2"
+                                        style="width:30px;height:30px;font-size:.75rem;">{{ $patient->initials }}</span>{{ $patient->name }}</a>
+                            </td>
                             <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
                             <td>{{ $patient->phone }}</td>
                             <td>{{ $patient->created_at->format('d M Y') }}</td>
