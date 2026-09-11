@@ -25,30 +25,29 @@
                 data-bs-target="#sidebarOffcanvas"></button>
         </div>
         {{-- Menu --}}
-        @can('admin')
+        @canany(['admin', 'staf admin'])
             <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
                 Menu Utama
             </div>
             <ul class="nav nav-pills flex-column gap-1 mb-4" id="mainNav">
                 <x-layout.nav-link href="/dashboard" :active="request()->is('dashboard')"><i
                         class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
-                <x-layout.nav-link href="/dashboard/user" :active="request()->is('dashboard/user*')"><i class="bi bi-people-fill"></i>Manajemen
-                    User</x-layout.nav-link>
-                <x-layout.nav-link href="/dashboard/dokter" :active="request()->is('dashboard/dokter*')"><i
-                        class="bi bi-clipboard2-pulse-fill"></i>Manajemen
-                    Dokter</x-layout.nav-link>
+                @can('admin')
+                    <x-layout.nav-link href="/manajemen/user" :active="request()->is('manajemen/user*')"><i class="bi bi-people-fill"></i>Manajemen
+                        User</x-layout.nav-link>
+                    <x-layout.nav-link href="/manajemen/dokter" :active="request()->is('manajemen/dokter*')"><i
+                            class="bi bi-clipboard2-pulse-fill"></i>Manajemen
+                        Dokter</x-layout.nav-link>
+                @endcan
             </ul>
-        @endcan
-        {{-- Menu --}}
+            {{-- Menu --}}
 
-        {{-- Halaman Admin Pendaftaran --}}
-        @canany(['admin', 'staf admin'])
+            {{-- Halaman Admin Pendaftaran --}}
+
             <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
                 Menu Pendaftaran
             </div>
             <ul class="nav nav-pills flex-column gap-1" id="mainNav">
-                <x-layout.nav-link href="/dashboard/pendaftaran" :active="request()->is('dashboard/pendaftaran')"><i
-                        class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
                 <x-layout.nav-link href="/pendaftaran/pasien/daftar" :active="request()->is('pendaftaran/pasien/daftar')"><i
                         class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
                 <x-layout.nav-link href="/pendaftaran/appointment" :active="request()->is('pendaftaran/appointment')"><i

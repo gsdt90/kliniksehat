@@ -3,7 +3,7 @@
 
     <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
-            <a href="/dashboard/user" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+            <a href="/manajemen/user" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                     class="bi bi-arrow-left"></i></a>
             <div>
                 <div class="text-muted small">{{ $title }}</div>
@@ -15,7 +15,7 @@
     </div>
 
     <div class="d-flex justify-content-between">
-        <form action="/dashboard/user/{{ $user->username }}" method="post" class="col-md-8">
+        <form action="/manajemen/user/{{ $user->username }}" method="post" class="col-md-8">
             @csrf
             @method('put')
             <div class="card border shadow-sm rounded-4 mb-3">
@@ -99,7 +99,7 @@
             </div>
 
             <div class="d-flex justify-content-end flex-wrap gap-2">
-                <a href="/dashboard/user" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+                <a href="/manajemen/user" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
                 <button type="submit" class="btn btn-primary rounded-pill px-4">
                     <i class="bi bi-check2-circle me-1"></i>Update User
                 </button>

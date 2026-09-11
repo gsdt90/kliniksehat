@@ -20,19 +20,26 @@ Route::post('/auth/login', [LoginController::class, 'authenticate'])
 Route::post('/auth/logout', [LoginController::class, 'logout']);
 
 Route::middleware(['auth', 'role:Administrator'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard.index', [
-            'title' => 'Dashboard',
-            'user' => User::get()
-        ]);
-    });
-    Route::resource('dashboard/user', DashboardUserController::class)
+    Route::resource('manajemen/user', DashboardUserController::class)
         ->except('show');
-    Route::resource('dashboard/dokter', DashboardDokterController::class)
+    Route::resource('manajemen/dokter', DashboardDokterController::class)
         ->except('show', 'destroy');
 });
 
 Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
+    Route::get('/dashboard', function () {
+        $patient = Patient::latest()->paginate(5);
+        $newPatient = Patient::whereDate('created_at', today())->count();
+        $registration = Registration::where('registration_date', today())->latest()->paginate(5);
+
+        return view('dashboard.index', [
+            'title' => 'Dashboard',
+            'user' => User::get(),
+            'patients' => $patient,
+            'registrations' => $registration,
+            'newPatients' => $newPatient,
+        ]);
+    });
     Route::get('/dashboard/pendaftaran', function () {
         $patient = Patient::latest()->paginate(5);
         $newPatient = Patient::whereDate('created_at', today())->count();

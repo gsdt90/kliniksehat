@@ -3,7 +3,7 @@
 
     <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
-            <a href="/dashboard/user" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+            <a href="/manajemen/user" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                     class="bi bi-arrow-left"></i></a>
             <div>
                 <div class="text-muted small">{{ $title }}</div>
@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    <form action="/dashboard/user" method="post">
+    <form action="/manajemen/user" method="post">
         @csrf
         <div class="d-flex flex-column flex-md-row gap-2 mx-1">
             <div class="col-md-6">
@@ -27,8 +27,8 @@
                             <div class="col-12">
                                 <label class="form-label small fw-medium">Nama Lengkap</label>
                                 <input type="text" id="name" name="name"
-                                    class="form-control @error('name') is-invalid @enderror"
-                                    placeholder="Nama Lengkap" required autofocus value="{{ old('name') }}" />
+                                    class="form-control @error('name') is-invalid @enderror" placeholder="Nama Lengkap"
+                                    required autofocus value="{{ old('name') }}" />
                                 @error('name')
                                     <div class="invalid-feedback">
                                         {{ $message }}
@@ -38,9 +38,8 @@
                             <div class="col-12">
                                 <label class="form-label small fw-medium">Username</label>
                                 <input type="text" id="username" name="username"
-                                    class="form-control @error('username') is-invalid @enderror"
-                                    placeholder="username" required autofocus
-                                    value="{{ old('username') }}" />
+                                    class="form-control @error('username') is-invalid @enderror" placeholder="username"
+                                    required autofocus value="{{ old('username') }}" />
                                 @error('username')
                                     <div class="invalid-feedback">
                                         {{ $message }}
@@ -124,7 +123,7 @@
                 </div>
 
                 <div class="d-flex justify-content-end flex-wrap gap-2">
-                    <a href="/dashboard/user" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+                    <a href="/manajemen/user" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
                     <button type="submit" class="btn btn-primary rounded-pill px-4">
                         <i class="bi bi-check2-circle me-1"></i>Simpan User
                     </button>

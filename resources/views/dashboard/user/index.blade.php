@@ -15,20 +15,8 @@
             <i class="bi bi-plus-lg"></i> Tambah User
         </button> --}}
 
-        <a href="/dashboard/user/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah User</a>
+        <a href="/manajemen/user/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah User</a>
     </div>
-
-    {{-- @if ($errors->any())
-        <div class="my-3">
-            <div class="alert alert-danger">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        </div>
-    @endif --}}
 
     <div class="card border shadow-sm rounded-4">
         {{-- Pencarian --}}
@@ -75,11 +63,11 @@
                             </td>
                             <td>{{ $user->created_at->format('d M Y') }}</td>
                             <td class="text-end">
-                                <a href="/dashboard/user/{{ $user->username }}/edit"
+                                <a href="/manajemen/user/{{ $user->username }}/edit"
                                     class="btn btn-outline-secondary btn-sm rounded-circle">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <form action="/dashboard/user/{{ $user->username }}" method="post" class="d-inline">
+                                <form action="/manajemen/user/{{ $user->username }}" method="post" class="d-inline">
                                     @csrf
                                     @method('delete')
                                     <button class="btn btn-outline-danger btn-sm rounded-circle border-01"

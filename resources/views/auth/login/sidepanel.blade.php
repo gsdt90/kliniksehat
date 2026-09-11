@@ -54,7 +54,7 @@
         </svg>
     </div>
 
-    <img src="https://images.unsplash.com/photo-1697980825665-10b25a70bd1d?fm=jpg&q=80&w=900&auto=format&fit=crop"
-        alt="Tenaga medis Klinik Sehati" class="position-relative rounded-4 shadow-sm"
-        style="width:50%; max-width:240px; aspect-ratio:4/5; object-fit:cover; z-index:1;">
+    <img src="https://plus.unsplash.com/premium_photo-1700681802465-63aae555de29?q=80&w=870&auto=format&fit=crop"
+        alt="Klinik Sehat Medika" class="position-relative rounded-4 shadow-sm"
+        style="width:100%; max-width:540px; object-fit:cover; z-index:1;">
 </div>

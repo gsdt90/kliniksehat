@@ -55,7 +55,7 @@ class PatientController extends Controller
         $validate['created_by'] = auth()->id();
         Patient::create($validate);
 
-        return redirect('/dashboard/pendaftaran')
+        return redirect('/dashboard')
             ->with('success', 'Berhasil mendaftarkan pasien baru!');
     }
 

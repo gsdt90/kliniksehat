@@ -68,7 +68,7 @@ class DashboardUserController extends Controller
 
         $request->session()->flash('success', 'Berhasil menabahkan user baru!');
 
-        return redirect('dashboard/user');
+        return redirect('manajemen/user');
     }
 
     /**
@@ -110,7 +110,7 @@ class DashboardUserController extends Controller
 
         $user->where('id', $user->id)->update($validated);
 
-        return redirect('/dashboard/user')->with('success', 'Berhasil memperbarui data User!');
+        return redirect('/manajemen/user')->with('success', 'Berhasil memperbarui data User!');
     }
 
     /**
@@ -120,6 +120,6 @@ class DashboardUserController extends Controller
     {
         $user->destroy($user->id);
 
-        return redirect('/dashboard/user')->with('success', 'Akun Berhasil di Hapus!');
+        return redirect('/manajemen/user')->with('success', 'Akun Berhasil di Hapus!');
     }
 }

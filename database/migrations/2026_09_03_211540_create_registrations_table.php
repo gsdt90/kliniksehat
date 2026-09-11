@@ -16,20 +16,21 @@ return new class extends Migration
             $table->foreignId('patient_id')->constrained(
                 table: 'patients',
                 indexName: 'patients_patient_id'
-            );
+            )->onUpdate('cascade');
             $table->foreignId('dokter_id')->constrained(
                 table: 'dokters',
                 indexName: 'dokters_dokter1_id'
-            );
+            )->onUpdate('cascade')
+                ->onDelete('cascade');
             $table->foreignId('poli_id')->constrained(
                 table: 'polis',
                 indexName: 'polis_poli1_id'
             );
-            $table->foreignId('created_by')
-                ->constrained(
-                    table: 'users',
-                    indexName: 'users_create_by'
-                );
+            $table->foreignId('created_by')->constrained(
+                table: 'users',
+                indexName: 'users_create_by'
+            )->onUpdate('cascade')
+                ->onDelete('cascade');
             $table->unsignedInteger('queue_number');
             $table->date('registration_date');
             $table->time('registration_time');

@@ -13,11 +13,10 @@ return new class extends Migration
     {
         Schema::create('patients', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('created_by')
-                ->constrained(
-                    table: 'users',
-                    indexName: 'users_created_by'
-                );
+            $table->foreignId('created_by')->constrained(
+                table: 'users',
+                indexName: 'users_created_by'
+            )->onUpdate('cascade');
             $table->string('nik')->unique();
             $table->string('name');
             $table->string('email')->unique()->nullable();

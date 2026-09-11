@@ -3,7 +3,7 @@
 
     <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
-            <a href="/dashboard/dokter" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+            <a href="/manajemen/dokter" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                     class="bi bi-arrow-left"></i></a>
             <div>
                 <div class="text-muted small">{{ $title }}</div>
@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    <form action="/dashboard/dokter" method="post">
+    <form action="/manajemen/dokter" method="post">
         @csrf
         <div class="d-flex flex-column flex-md-row gap-2 mb-1">
             <div class="col-md-6">
@@ -48,7 +48,7 @@
                             </div>
                         @enderror
                         <div class="form-text">
-                            Belum ada akunnya? <a href="/dashboard/user/create" class="link-primary">Buat user
+                            Belum ada akunnya? <a href="/manajemen/user/create" class="link-primary">Buat user
                                 Dokter</a> terlebih dahulu.
                         </div>
 

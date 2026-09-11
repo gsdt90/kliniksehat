@@ -3,7 +3,7 @@
 
     <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
-            <a href="/dashboard/dokter" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+            <a href="/manajemen/dokter" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                     class="bi bi-arrow-left"></i></a>
             <div>
                 <div class="text-muted small">{{ $title }}</div>
@@ -13,8 +13,7 @@
             </div>
         </div>
     </div>
-    {{-- @dump($dokter->user->name) --}}
-    <form action="/dashboard/dokter/{{ $dokter->id }}" method="post">
+    <form action="/manajemen/dokter/{{ $dokter->id }}" method="post">
         @method('put')
         @csrf
         <div class="d-flex gap-2 mb-1">
@@ -187,7 +186,7 @@
         </div>
 
         <div class="d-flex justify-content-end align-items-center flex-wrap gap-2">
-            <a href="/dashboard/dokter" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+            <a href="/manajemen/dokter" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
             <button type="submit" class="btn btn-primary rounded-pill px-4"">
                 <i class="bi bi-check2-circle me-1"></i>Ubah Data
                 Dokter</button>

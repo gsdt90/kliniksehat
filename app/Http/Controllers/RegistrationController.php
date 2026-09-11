@@ -49,7 +49,6 @@ class RegistrationController extends Controller
             $query->where('name', $patient->name);
         })->get();
 
-
         return view('registration.appointment.daftar', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',

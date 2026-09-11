@@ -17,7 +17,7 @@ class PatientSeeder extends Seeder
     {
 
         $admins = User::whereHas('role', fn($query)
-        => $query->where('name', 'Admin'))->get();
+        => $query->where('name', 'Administrator'))->get();
 
         foreach ($admins as $admin) {
             Patient::factory(10)->recycle([])->create(['created_by' => $admin]);

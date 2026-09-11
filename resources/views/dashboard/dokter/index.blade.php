@@ -10,7 +10,7 @@
                 Daftar dokter, spesialisasi, dan jadwal praktik
             </div>
         </div>
-        <a href="/dashboard/dokter/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah
+        <a href="/manajemen/dokter/create" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Tambah
             Dokter</a>
     </div>
 
@@ -40,7 +40,7 @@
                             <span
                                 class="badge {{ $dokter->todaySchedule ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis' }} mt-1">{{ $dokter->todaySchedule ? 'Praktik' : 'Cuti' }}</span>
                         </div>
-                        <a href="/dashboard/dokter/{{ $dokter->id }}/edit"
+                        <a href="/manajemen/dokter/{{ $dokter->id }}/edit"
                             class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
                     </div>
                 </div>

@@ -57,6 +57,7 @@ class DashboardDokterController extends Controller
             ->whereDoesntHave('dokter')
             ->get();
         $poli = Poli::get();
+
         return view('dashboard.dokter.create', [
             'title' => 'Manajemen Dokter',
             'subtitle' => 'Tambah Dokter Baru',
@@ -92,7 +93,7 @@ class DashboardDokterController extends Controller
         $dokter->schedule()
             ->createMany($validated['schedules']);
 
-        return redirect('/dashboard/dokter')
+        return redirect('/manajemen/dokter')
             ->with('success', 'Berhasil menambahkan dokter!');
     }
 
@@ -158,7 +159,7 @@ class DashboardDokterController extends Controller
         $dokter->schedule()
             ->createMany($validated['schedules']);
 
-        return redirect('/dashboard/dokter')
+        return redirect('/manajemen/dokter')
             ->with('success', 'Berhasil memperbarui data Dokter!');
     }
 }
