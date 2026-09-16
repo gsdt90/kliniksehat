@@ -70,7 +70,8 @@
             <ul class="nav nav-pills flex-column gap-1">
                 <x-layout.nav-link href="/dashboard/dokter" :active="request()->is('dashboard/dokter')"><i
                         class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
-                <x-layout.nav-link href="" :active="request()->is()"><i class="bi bi-calendar2-week-fill"></i>Jadwal
+                <x-layout.nav-link href="/dokter/schedules" :active="request()->is('dokter/schedules')"><i
+                        class="bi bi-calendar2-week-fill"></i>Jadwal
                     Saya</x-layout.nav-link>
                 <x-layout.nav-link href="" :active="request()->is()"><i class="bi bi-people-fill"></i>Pasien Hari
                     Ini</x-layout.nav-link>

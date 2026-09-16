@@ -28,6 +28,16 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
             'remember_token' => Str::random(10),
         ]);
+        User::factory()->create([
+            'name' => 'dr. Kinar A',
+            'nip' => '00100120',
+            'username' => 'drkinar',
+            'email' => 'dr.kinar@kliniksehat.dev',
+            'role_id' => 2,
+            'email_verified_at' => now(),
+            'password' => Hash::make('password'),
+            'remember_token' => Str::random(10),
+        ]);
 
         $roleDokter = Role::where('name', 'Dokter')->first();
         $roleOthers = Role::where('name', '!=', 'Dokter')->get();

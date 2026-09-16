@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\DashboardUserController;
+use App\Http\Controllers\DokterController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistrationController;
@@ -73,4 +74,5 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
             'title' => 'Halaman Dokter'
         ]);
     });
+    Route::get('dokter/schedules', [DokterController::class, 'index']);
 });
