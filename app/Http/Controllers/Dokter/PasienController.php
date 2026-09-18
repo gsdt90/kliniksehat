@@ -12,7 +12,7 @@ class PasienController extends Controller
         $dokter = auth()->user()->dokter;
         $registration = $dokter->registration()
             ->whereDate('registration_date', today())
-            // ->where('status', 'menunggu')
+            ->where('status', '<>','belum_checkin')
             ->get();
 
         return view('dokter.patient', [
