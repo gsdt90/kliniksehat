@@ -35,9 +35,9 @@
                                 <td>{{ $registration->queueNumber }}</td>
                                 <td class="d-flex align-items-center gap-2"><span
                                         class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                        style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>Siti
-                                    Rahma</td>
-                                <td>{{ $registration->patient->name }}</td>
+                                        style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>
+                                    {{ $registration->patient->name }}</td>
+                                <td>{{ $registration->complaint }}</td>
                                 <td>{{ $registration->registration_time->format('H:i') }}</td>
                                 <td><span
                                         class="badge {{ $registration->status === 'menunggu' ? 'text-bg-warning' : 'text-bg-success' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
