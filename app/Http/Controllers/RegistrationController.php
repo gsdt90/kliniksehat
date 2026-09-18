@@ -64,11 +64,10 @@ class RegistrationController extends Controller
      */
     public function store(Request $request)
     {
-        $today = Carbon::today();
         // Jika pasien sudah daftar kunjungan
         $sudahTerdaftar = Registration::where('patient_id', $request->patient_id)
             ->where('poli_id', $request->poli_id)
-            ->whereDate('registration_date', $today)->exists();
+            ->whereDate('registration_date', today())->exists();
 
         if ($sudahTerdaftar) {
             return back()
@@ -86,7 +85,7 @@ class RegistrationController extends Controller
 
         // Nomor antrian
         $lastQueue = Registration::where('poli_id', $validate['poli_id'])
-            ->whereDate('registration_date', $today)
+            ->whereDate('registration_date', today())
             ->lockForUpdate()
             ->max('queue_number');
         // kalau belum ada antrian hari ini
