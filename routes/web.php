@@ -2,9 +2,9 @@
 
 use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\DashboardUserController;
-use App\Http\Controllers\DokterController;
-use App\Http\Controllers\LoginController;
+use App\Http\Controllers\Dokter\PasienController;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegistrationController;
 use App\Models\Patient;
 use App\Models\Registration;
@@ -26,7 +26,7 @@ Route::middleware(['auth', 'role:Administrator'])->group(function () {
     Route::resource('manajemen/dokter', DashboardDokterController::class)
         ->except('show', 'destroy');
 });
-
+// Halaman Staf Admin
 Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
     Route::get('/dashboard', function () {
         $patient = Patient::latest()->paginate(5);
@@ -68,11 +68,14 @@ Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
     Route::post('/pendaftaran/appointment/{registration}', [RegistrationController::class, 'store'])
         ->name('pendaftaran.appointment.store');
 });
+// Halaman Dokter
 Route::middleware((['auth', 'role:Dokter']))->group(function () {
     Route::get('dashboard/dokter', function () {
         return view('dokter.index', [
             'title' => 'Halaman Dokter'
         ]);
     });
-    Route::get('dokter/schedules', [DokterController::class, 'index']);
+    Route::get('/pasien', [PasienController::class, 'index']);
+    Route::put('/pasien/{registration:id}/periksa', [PasienController::class, 'periksa']);
+    Route::get('/pasien/rekam-medis', [PasienController::class, 'medical_records']);
 });

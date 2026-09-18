@@ -73,9 +73,10 @@
                 <x-layout.nav-link href="/dokter/schedules" :active="request()->is('dokter/schedules')"><i
                         class="bi bi-calendar2-week-fill"></i>Jadwal
                     Saya</x-layout.nav-link>
-                <x-layout.nav-link href="" :active="request()->is()"><i class="bi bi-people-fill"></i>Pasien Hari
+                <x-layout.nav-link href="/pasien" :active="request()->is('pasien')"><i class="bi bi-people-fill"></i>Pasien Hari
                     Ini</x-layout.nav-link>
-                <x-layout.nav-link href="" :active="request()->is()"><i class="bi bi-file-earmark-medical-fill"></i>Rekam
+                <x-layout.nav-link href="/pasien/rekam-medis" :active="request()->is('pasien/rekam-medis')"><i
+                        class="bi bi-file-earmark-medical-fill"></i>Rekam
                     Medis</x-layout.nav-link>
             </ul>
             <div class="text-uppercase text-muted fw-semibold my-2 px-2" style="letter-spacing: .06em; font-size: .7rem;">

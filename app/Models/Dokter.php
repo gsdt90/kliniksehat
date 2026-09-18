@@ -56,4 +56,9 @@ class Dokter extends Model
     {
         return $this->hasMany(Schedule::class);
     }
+
+    public function registration(): HasMany
+    {
+        return $this->hasMany(Registration::class);
+    }
 }

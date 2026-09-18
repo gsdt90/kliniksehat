@@ -16,7 +16,10 @@ class Registration extends Model
     use HasFactory;
 
     protected $with = ['patient', 'dokter', 'poli', 'reg_by'];
-    protected $casts = ['registration_date' => 'date'];
+    protected $casts = [
+        'registration_date' => 'date',
+        'registration_time' => 'datetime',
+    ];
 
     public function patient(): BelongsTo
     {
