@@ -38,13 +38,13 @@ class RegistrationController extends Controller
         $patient = Patient::where('name', $name)
             ->firstOrFail();
         $poli = Poli::get();
+        $today = now()->dayName;
 
-        $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-        $today = $days[now()->dayOfWeek];
         $dokter = Dokter::get()->each(function ($dokter) use ($today) {
             $dokter->todaySchedule = $dokter->schedule
                 ->where('day_of_week', $today)->first();
         });
+
         $registration = Registration::whereHas('patient', function ($query) use ($patient) {
             $query->where('name', $patient->name);
         })->get();

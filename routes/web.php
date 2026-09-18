@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\DashboardUserController;
-use App\Http\Controllers\Dokter\PasienController;
+use App\Http\Controllers\DokterPatientController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegistrationController;
@@ -75,7 +75,7 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
             'title' => 'Halaman Dokter'
         ]);
     });
-    Route::get('/pasien', [PasienController::class, 'index']);
-    Route::put('/pasien/{registration:id}/periksa', [PasienController::class, 'periksa']);
-    Route::get('/pasien/rekam-medis', [PasienController::class, 'medical_records']);
+    Route::get('/pasien', [DokterPatientController::class, 'index']);
+    Route::put('/pasien/{registration:id}/periksa', [DokterPatientController::class, 'periksa']);
+    Route::get('/pasien/rekam-medis/{patient}', [DokterPatientController::class, 'medical_records']);
 });
