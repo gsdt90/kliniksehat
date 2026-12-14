@@ -28,8 +28,10 @@ class DokterPatientController extends Controller
             'checkin_time' => now()
         ]);
 
-        return redirect('/pasien/rekam-medis/{patient}')->with('success', 'Periksa Pasien');
+        return redirect('/pasien/rekam-medis/' . $registration->patient->name)
+            ->with('success', 'Periksa Pasien');
     }
+
 
     public function medical_records(string $name)
     {
