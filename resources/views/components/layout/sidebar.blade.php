@@ -75,7 +75,7 @@
                     Saya</x-layout.nav-link>
                 <x-layout.nav-link href="/pasien" :active="request()->is('pasien')"><i class="bi bi-people-fill"></i>Pasien Hari
                     Ini</x-layout.nav-link>
-                <x-layout.nav-link href="/pasien/rekam-medis" :active="request()->is('pasien/rekam-medis')"><i
+                <x-layout.nav-link href="/pasien/rekam-medis/" :active="request()->is('pasien/rekam-medis/*')"><i
                         class="bi bi-file-earmark-medical-fill"></i>Rekam
                     Medis</x-layout.nav-link>
             </ul>

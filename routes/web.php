@@ -72,7 +72,8 @@ Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
 Route::middleware((['auth', 'role:Dokter']))->group(function () {
     Route::get('dashboard/dokter', function () {
         return view('dokter.index', [
-            'title' => 'Halaman Dokter'
+            'title' => 'Halaman Dokter',
+            'user' => User::get()
         ]);
     });
     Route::get('/pasien', [DokterPatientController::class, 'index']);
