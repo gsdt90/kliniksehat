@@ -40,7 +40,7 @@
                                 <td>{{ $registration->complaint }}</td>
                                 <td>{{ $registration->registration_time->format('H:i') }}</td>
                                 <td><span
-                                        class="badge {{ $registration->status === 'menunggu' ? 'text-bg-warning' : 'text-bg-success' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
+                                        class="badge {{ $registration->status === 'menunggu' ? 'text-bg-info' : 'text-bg-warning' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
                                 </td>
                                 @if ($registration->status == 'diperiksa')
                                     <td class="text-end"><a href=""

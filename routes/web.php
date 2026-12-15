@@ -108,8 +108,12 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
             'registration' => $registration
         ]);
     });
+    Route::get('/pasien/rekammedis', function () {
+        return view('dokter.patient.MedicalRecord', [
+            'title' => 'Riwayat Rekam Medis',
+        ]);
+    });
 
 
     // Route::get('/pasien', [DokterPatientController::class, 'index']);
-    // Route::get('/pasien/rekammedis', [DokterPatientController::class, 'view']);
 });
