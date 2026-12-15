@@ -68,23 +68,23 @@
                 Menu
                 Saya</div>
             <ul class="nav nav-pills flex-column gap-1">
-                <x-layout.nav-link href="/dashboard/dokter" :active="request()->is('dashboard/dokter')"><i
+                <x-layout.nav-link href="/dashboard" :active="request()->is('dashboard')"><i
                         class="bi bi-grid-1x2-fill"></i>Dashboard</x-layout.nav-link>
-                <x-layout.nav-link href="/dokter/schedules" :active="request()->is('dokter/schedules')"><i
-                        class="bi bi-calendar2-week-fill"></i>Jadwal
-                    Saya</x-layout.nav-link>
-                <x-layout.nav-link href="/pasien" :active="request()->is('pasien')"><i class="bi bi-people-fill"></i>Pasien Hari
+                <x-layout.nav-link href="/pasien/hari-ini" :active="request()->is('pasien/hari-ini')"><i class="bi bi-people-fill"></i>Pasien Hari
                     Ini</x-layout.nav-link>
-                <x-layout.nav-link href="/pasien/rekam-medis/" :active="request()->is('pasien/rekam-medis/*')"><i
+                <x-layout.nav-link href="/pasien/rekammedis" :active="request()->is('pasien/rekammedis*')"><i
                         class="bi bi-file-earmark-medical-fill"></i>Rekam
                     Medis</x-layout.nav-link>
+                {{-- <x-layout.nav-link href="/dokter/schedules" :active="request()->is('dokter/schedules')"><i
+                        class="bi bi-calendar2-week-fill"></i>Jadwal
+                    Saya</x-layout.nav-link> --}}
             </ul>
-            <div class="text-uppercase text-muted fw-semibold my-2 px-2" style="letter-spacing: .06em; font-size: .7rem;">
+            {{-- <div class="text-uppercase text-muted fw-semibold my-2 px-2" style="letter-spacing: .06em; font-size: .7rem;">
                 Lainnya</div>
             <ul class="nav nav-pills flex-column gap-1">
                 <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-clock-history"></i>Riwayat
                     Kunjungan</x-layout.nav-link>
-            </ul>
+            </ul> --}}
         @endcan
         {{-- Halaman Dokter --}}
 

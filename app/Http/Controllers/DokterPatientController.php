@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Patient;
 use App\Models\Registration;
 
 class DokterPatientController extends Controller
@@ -21,6 +20,13 @@ class DokterPatientController extends Controller
         ]);
     }
 
+    public function view()
+    {
+        return view('dokter.patient.MedicalRecord', [
+            'title' => 'Riwayat Rekam Medis',
+        ]);
+    }
+
     public function periksa(Registration $registration)
     {
         $registration->update([
@@ -28,7 +34,7 @@ class DokterPatientController extends Controller
             'checkin_time' => now()
         ]);
 
-        return redirect('/pasien/rekam-medis/' . $registration->patient->name)
+        return redirect('/pasien/rekammedis/' . $registration->patient->name)
             ->with('success', 'Periksa Pasien');
     }
 
