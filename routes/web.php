@@ -2,9 +2,10 @@
 
 use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\DashboardUserController;
-// use App\Http\Controllers\DokterPatientController;
-use App\Http\Controllers\PatientController;
+use App\Http\Controllers\DokterPatientController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\MedicalRecordController;
+use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistrationController;
 use App\Models\Patient;
 use App\Models\Registration;
@@ -26,6 +27,7 @@ Route::middleware(['auth', 'role:Administrator'])->group(function () {
     Route::resource('manajemen/dokter', DashboardDokterController::class)
         ->except('show', 'destroy');
 });
+
 // Halaman Staf Admin
 Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
     Route::get('/dashboard', function () {
@@ -68,6 +70,7 @@ Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
     Route::post('/pendaftaran/appointment/{registration}', [RegistrationController::class, 'store'])
         ->name('pendaftaran.appointment.store');
 });
+
 // Halaman Dokter
 Route::middleware((['auth', 'role:Dokter']))->group(function () {
     Route::get('dokter/dashboard', function () {
@@ -77,7 +80,7 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
         ]);
     });
 
-    Route::get('pasien/hari-ini', function () {
+    Route::get('pasien/antrean/hari-ini', function () {
         $dotker = auth()->user()->dokter;
         $registration = $dotker->registration()
             ->whereDate('registration_date', today())
@@ -89,31 +92,15 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
             'dotker' => $dotker
         ]);
     });
-    Route::put('pasien/{registration:id}/periksa', function (Registration $registration) {
-        $registration->update([
-            'status' => 'diperiksa',
-            'checkin_time' => now()
-        ]);
 
-        return redirect('/pasien/rekammedis/' . $registration->patient->name . '/create')
-            ->with('success', 'Periksa Pasien');
-    });
+    Route::put('pasien/{registration}/periksa', [DokterPatientController::class, 'periksa']);
 
-    Route::get('/pasien/rekammedis/{patient}/create', function (string $name) {
-        $registration = Registration::whereHas('patient', fn($query)
-        =>  $query->where('name', $name))->firstOrFail();
-
-        return view('dokter.patient.rekam-medis', [
-            'title' => 'Isi Rekam Medis',
-            'registration' => $registration
-        ]);
-    });
-    Route::get('/pasien/rekammedis', function () {
-        return view('dokter.patient.MedicalRecord', [
+    Route::get('pasien/rekammedis', function () {
+        return view('dokter.medicalrecord.index', [
             'title' => 'Riwayat Rekam Medis',
         ]);
     });
 
-
-    // Route::get('/pasien', [DokterPatientController::class, 'index']);
+    Route::resource('pasien.rekammedis', MedicalRecordController::class)
+        ->parameters(['pasien' => 'registration']);
 });

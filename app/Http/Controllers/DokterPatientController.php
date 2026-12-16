@@ -20,13 +20,6 @@ class DokterPatientController extends Controller
         ]);
     }
 
-    public function view()
-    {
-        return view('dokter.patient.MedicalRecord', [
-            'title' => 'Riwayat Rekam Medis',
-        ]);
-    }
-
     public function periksa(Registration $registration)
     {
         $registration->update([
@@ -34,19 +27,7 @@ class DokterPatientController extends Controller
             'checkin_time' => now()
         ]);
 
-        return redirect('/pasien/rekammedis/' . $registration->patient->name)
-            ->with('success', 'Periksa Pasien');
-    }
-
-
-    public function medical_records(string $name)
-    {
-        $registration = Registration::whereHas('patient', fn($query)
-        =>  $query->where('name', $name))->firstOrFail();
-
-        return view('dokter.patient.rekam-medis', [
-            'title' => 'Isi Rekam Medis',
-            'registration' => $registration
-        ]);
+        return redirect('pasien/' . $registration->id . '/rekammedis/create')
+            ->with('success', 'Periksa dan isi rekam medis pasien');
     }
 }

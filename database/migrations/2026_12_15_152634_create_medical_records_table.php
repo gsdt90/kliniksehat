@@ -16,11 +16,15 @@ return new class extends Migration
             $table->string('record_number', 20)->unique();
             $table->foreignId('patient_id')->constrained(
                 table: 'patients',
-                indexName: 'patiens_patient_id'
+                indexName: 'medical_record_patient_id'
             )->cascadeOnDelete();
             $table->foreignId('dokter_id')->constrained(
                 table: 'dokters',
-                indexName: 'doktersid_dokter_id'
+                indexName: 'medical_record_dokter_id'
+            )->cascadeOnDelete();
+            $table->foreignId('registration_id')->constrained(
+                table: 'registrations',
+                indexName: 'medical_record_registration_id'
             )->cascadeOnDelete();
             $table->string('diagnose');
             $table->string('prescription');
