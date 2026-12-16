@@ -7,6 +7,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MedicalRecordController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistrationController;
+use App\Models\MedicalRecord;
 use App\Models\Patient;
 use App\Models\Registration;
 use App\Models\User;
@@ -98,6 +99,7 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
     Route::get('pasien/rekammedis', function () {
         return view('dokter.medicalrecord.index', [
             'title' => 'Riwayat Rekam Medis',
+            'medicalrecords' => MedicalRecord::get()
         ]);
     });
 

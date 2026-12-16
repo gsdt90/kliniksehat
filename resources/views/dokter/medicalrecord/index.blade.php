@@ -23,18 +23,16 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- @foreach ($registrations as $registration) --}}
-                        <tr>
-                            <td>RM-261215-001</td>
-                            <td class="d-flex align-items-center gap-2"><span
-                                    class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                    style="width:30px;height:30px;font-size:.75rem;">AD</span>
-                                Ahmad Dhani</td>
-                            <td>Batuk Berdahak</td>
-                            <td>OBH Combi plus</td>
-                            <td></td>
-                            <td>2026-12-15</td>
-                            {{-- <td><span
+                        @foreach ($medicalrecords as $mr)
+                            <tr>
+                                <td>{{ $mr->record_number }}</td>
+                                <td class="d-flex align-items-center gap-2">
+                                    {{ $mr->patient->name }}</td>
+                                <td>{{ $mr->diagnose }}</td>
+                                <td>{{ $mr->prescription }}</td>
+                                <td>{{ $mr->note }}</td>
+                                <td>{{ $mr->created_at->format('d M Y') }}</td>
+                                {{-- <td><span
                                     class="badge {{ $registration->status === 'menunggu' ? 'text-bg-warning' : 'text-bg-success' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
                             </td>
                             @if ($registration->status == 'diperiksa')
@@ -51,8 +49,8 @@
                                     </form>
                                 </td>
                             @endif --}}
-                        </tr>
-                        {{-- @endforeach --}}
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>

@@ -61,4 +61,9 @@ class Dokter extends Model
     {
         return $this->hasMany(Registration::class);
     }
+
+    public function medicalRecords(): HasMany
+    {
+        return $this->hasMany(MedicalRecord::class);
+    }
 }

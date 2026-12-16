@@ -42,7 +42,7 @@
                                 <td><span
                                         class="badge {{ $registration->status === 'menunggu' ? 'text-bg-info' : 'text-bg-warning' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
                                 </td>
-                                @if ($registration->status == 'diperiksa')
+                                @if ($registration->status != 'menunggu')
                                     <td class="text-end"><a href=""
                                             class="btn btn-outline-secondary btn-sm rounded-pill"
                                             data-nav="rekam-medis">Lihat Rekam Medis</a></td>

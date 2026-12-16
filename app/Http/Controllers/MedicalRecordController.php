@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MedicalRecord;
 use App\Models\Registration;
 use Illuminate\Http\Request;
 
@@ -29,9 +30,25 @@ class MedicalRecordController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Registration $registration)
     {
-        //
+        $validate = $request->validate([
+            'diagnose' => 'required|string|max:255',
+            'prescription' => 'required|string|max:255',
+            'note' => 'nullable|string|max:255'
+        ]);
+
+        $validate['patient_id'] = $registration->patient->id;
+        $validate['dokter_id'] = auth()->user()->dokter->id;
+        $validate['registration_id'] = $registration->id;
+        $validate['record_number'] = 'RM-' . now()->format('Ymd') . '-' . str_pad($registration->id, 4, '0', STR_PAD_LEFT);
+
+        MedicalRecord::create($validate);
+
+        $registration->update(['status' => 'selesai periksa']);
+
+        return redirect('/pasien/antrean/hari-ini')
+            ->with('success', 'Rekam medis sudah disimpan');
     }
 
     /**
