@@ -1,6 +1,6 @@
 # Klinik Sehat
 
-Aplikasi web administrasi klinik berbasis **Laravel** untuk mengelola data dokter, user, dan pasien, serta menyediakan **portal dokter** untuk memeriksa pasien dan mengisi rekam medis.
+Aplikasi web administrasi berbasis **Laravel** untuk mengelola data dokter, user, pasien, dan **portal dokter** untuk memeriksa pasien dan mengisi rekam medis.
 
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?logo=php&logoColor=white)
@@ -8,9 +8,7 @@ Aplikasi web administrasi klinik berbasis **Laravel** untuk mengelola data dokte
 ![Vite](https://img.shields.io/badge/Vite-build-646CFF?logo=vite&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-database-4479A1?logo=mysql&logoColor=white)
 
-## 📸 Tampilan Aplikasi
-
-<!-- Ganti dengan screenshot aplikasimu, simpan di folder docs/screenshots -->
+## 📸 Screenshot Aplikasi
 
 ![Login](docs/screenshots/login.png)
 ![Dashboard](docs/screenshots/dashboard.png)
@@ -57,7 +55,7 @@ Aplikasi web administrasi klinik berbasis **Laravel** untuk mengelola data dokte
 - Riwayat rekam medis
 - Dokter hanya bisa memproses pasien miliknya sendiri
 
-## 🧰 Teknologi yang Digunakan
+## 🧰 Bahasa dan Framework yang digunakan
 
 - **Backend:** Laravel, PHP, MySQL
 - **Frontend:** Blade, Bootstrap 5.3, Bootstrap Icons, jQuery
@@ -166,8 +164,6 @@ Aplikasi web administrasi klinik berbasis **Laravel** untuk mengelola data dokte
 Pull request dipersilakan. Untuk perubahan besar, silakan buka _issue_ terlebih dahulu untuk mendiskusikan apa yang ingin diubah.
 
 ## 📄 Lisensi
-
-<!-- Pilih lisensi, misalnya MIT -->
 
 Proyek ini dirilis di bawah lisensi [MIT](LICENSE).
 
