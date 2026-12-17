@@ -24,53 +24,66 @@
     </div>
     {{-- Main Dashboard --}}
     {{-- Card informasi --}}
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
+    <div class="row g-3 mb-4 justify-content-between">
+        <div class="col-6 col-lg-4">
             <div class="card border shadow-sm rounded-4 h-100">
                 <div class="card-body">
-                    <div class="bg-primary bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
-                        style="width: 44px; height: 44px; font-size: 1.2rem">
-                        <i class="bi bi-person-lines-fill"></i>
-                    </div>
-                    <div class="font-heading fw-bold fs-4">128</div>
-                    <div class="text-muted small">Pasien Hari Ini</div>
-                    <div class="text-success small fw-semibold mt-1">
-                        <i class="bi bi-arrow-up-short"></i> 8% dari kemarin
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="bg-primary bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 44px; height: 44px; font-size: 1.2rem">
+                            <i class="bi bi-person-lines-fill"></i>
+                        </div>
+                        <div>
+                            <div class="font-heading fw-bold fs-4">128</div>
+                            <div class="text-muted small">Pasien Hari Ini</div>
+                        </div>
+                        <div class="text-success small fw-semibold mt-1">
+                            <i class="bi bi-arrow-up-short"></i> 8% dari kemarin
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-4">
             <div class="card border shadow-sm rounded-4 h-100">
                 <div class="card-body">
-                    <div class="bg-success bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
-                        style="width: 44px; height: 44px; font-size: 1.2rem">
-                        <i class="bi bi-heart-pulse"></i>
-                    </div>
-                    <div class="font-heading fw-bold fs-4">14</div>
-                    <div class="text-muted small">Dokter Bertugas</div>
-                    <div class="text-muted small fw-semibold mt-1">
-                        <i class="bi bi-dash"></i> Sama seperti kemarin
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="bg-success bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 44px; height: 44px; font-size: 1.2rem">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <div class="font-heading fw-bold fs-4">6</div>
+                            <div class="text-muted small">Dokter Bertugas</div>
+                        </div>
+                        <div class="text-muted small fw-semibold mt-1">
+                            <i class="bi bi-dash"></i> Sama seperti kemarin
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-lg-4">
             <div class="card border shadow-sm rounded-4 h-100">
                 <div class="card-body">
-                    <div class="bg-warning bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
-                        style="width: 44px; height: 44px; font-size: 1.2rem">
-                        <i class="bi bi-calendar2-check"></i>
-                    </div>
-                    <div class="font-heading fw-bold fs-4">42</div>
-                    <div class="text-muted small">Janji Temu Terjadwal</div>
-                    <div class="text-success small fw-semibold mt-1">
-                        <i class="bi bi-arrow-up-short"></i> 5% dari kemarin
+                    <div class="d-flex align-items-center gap-4">
+                        <div class="bg-warning bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 44px; height: 44px; font-size: 1.2rem">
+                            <i class="bi bi-calendar2-check"></i>
+                        </div>
+                        <div>
+                            <div class="font-heading fw-bold fs-4">42</div>
+                            <div class="text-muted small">Janji Temu Terjadwal</div>
+                        </div>
+                        <div class="text-success small fw-semibold mt-1">
+                            <i class="bi bi-arrow-up-short"></i> 5% dari kemarin
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
+        {{-- Pendapatan --}}
+        {{-- <div class="col-6 col-lg-3">
             <div class="card border shadow-sm rounded-4 h-100">
                 <div class="card-body">
                     <div class="bg-info bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
@@ -84,7 +97,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 
     {{-- Tabel Pendaftaran terbaru --}}
