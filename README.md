@@ -12,9 +12,9 @@ Aplikasi web administrasi klinik berbasis **Laravel** untuk mengelola data dokte
 
 <!-- Ganti dengan screenshot aplikasimu, simpan di folder docs/screenshots -->
 
-![Login](.github/docs/screenshots/login.png)
-![Dashboard](.github/docs/screenshots/dashboard.png)
-![Dashboard2](.github/docs/screenshots/dashboard2.png)
+![Login](docs/screenshots/login.png)
+![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard2](docs/screenshots/dashboard2.png)
 
 <!-- ![Portal Dokter](.github/screenshots/portal-dokter.png) -->
 
