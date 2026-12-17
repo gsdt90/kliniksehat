@@ -1,4 +1,4 @@
-# 🏥 Klinik Sehat
+# Klinik Sehat
 
 Aplikasi web administrasi klinik berbasis **Laravel** untuk mengelola data dokter, user, dan pasien, serta menyediakan **portal dokter** untuk memeriksa pasien dan mengisi rekam medis.
 
