@@ -220,10 +220,7 @@ footer.app-footer a:hover {
     display: none;
 }
 
-/* Perbaikan sidebar: Bootstrap otomatis menyembunyikan .offcanvas-header saat offcanvas-lg jadi statis
-     di layar ≥992px (makanya logo sempat hilang) — logo sudah dipindah ke offcanvas-body.
-     Aturan di bawah ini memastikan sidebar setinggi layar penuh & menempel (sticky) saat statis,
-     supaya kartu nama user yang pakai .mt-auto benar-benar terdorong ke bawah. */
+/* Perbaikan sidebar */
 @media (min-width: 992px) {
     #sidebarOffcanvas {
         position: sticky;
@@ -233,5 +230,29 @@ footer.app-footer a:hover {
     #sidebarOffcanvas .offcanvas-body {
         flex-grow: 1 !important;
         height: 100%;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    /* Sembunyikan sidebar, navbar, footer dari layout */
+    #sidebarOffcanvas,
+    nav.navbar,
+    footer {
+        display: none !important;
+    }
+
+    /* Hilangkan bayangan dan border kartu */
+    #printArea {
+        border: 0 !important;
+        box-shadow: none !important;
     }
 }
