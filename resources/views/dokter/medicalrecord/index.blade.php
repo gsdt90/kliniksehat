@@ -10,7 +10,7 @@
     <div class="card border-0 shadow-sm rounded-4">
         <div class="card-body p-4">
             <div class="table-responsive">
-                <table class="table align-middle mb-0">
+                <table class="table align-middle mb-0 fs-6">
                     <thead>
                         <tr class="text-muted small text-uppercase">
                             <th>No. Rekam Medis</th>
@@ -26,29 +26,15 @@
                         @foreach ($medicalrecords as $mr)
                             <tr>
                                 <td>{{ $mr->record_number }}</td>
-                                <td class="d-flex align-items-center gap-2">
+                                <td class="align-items-center">
                                     {{ $mr->patient->name }}</td>
-                                <td>{{ $mr->diagnose }}</td>
-                                <td>{{ $mr->prescription }}</td>
+                                <td style="white-space: pre-line">{{ $mr->diagnose }}</td>
+                                <td style="white-space: pre-line">{{ $mr->prescription }}</td>
                                 <td>{{ $mr->note }}</td>
                                 <td>{{ $mr->created_at->format('d M Y') }}</td>
-                                {{-- <td><span
-                                    class="badge {{ $registration->status === 'menunggu' ? 'text-bg-warning' : 'text-bg-success' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
-                            </td>
-                            @if ($registration->status == 'diperiksa')
                                 <td class="text-end"><a href=""
                                         class="btn btn-outline-secondary btn-sm rounded-pill"
-                                        data-nav="rekam-medis">Lihat Rekam Medis</a></td>
-                            @else
-                                <td class="text-end">
-                                    <form action="/pasien/{{ $registration->id }}/periksa" method="post">
-                                        @method('put')
-                                        @csrf
-                                        <button class="btn btn-primary btn-sm rounded-pill"
-                                            data-nav="rekam-medis">Periksa</button>
-                                    </form>
-                                </td>
-                            @endif --}}
+                                        data-nav="rekam-medis">Lihat</a></td>
                             </tr>
                         @endforeach
                     </tbody>

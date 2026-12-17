@@ -41,7 +41,7 @@ class MedicalRecordController extends Controller
         $validate['patient_id'] = $registration->patient->id;
         $validate['dokter_id'] = auth()->user()->dokter->id;
         $validate['registration_id'] = $registration->id;
-        $validate['record_number'] = 'RM-' . now()->format('Ymd') . '-' . str_pad($registration->id, 4, '0', STR_PAD_LEFT);
+        $validate['record_number'] = 'RM-' . now()->format('ymd') . '-' . str_pad($registration->id, 4, '0', STR_PAD_LEFT);
 
         MedicalRecord::create($validate);
 

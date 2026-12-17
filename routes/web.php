@@ -99,7 +99,7 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
     Route::get('pasien/rekammedis', function () {
         return view('dokter.medicalrecord.index', [
             'title' => 'Riwayat Rekam Medis',
-            'medicalrecords' => MedicalRecord::get()
+            'medicalrecords' => MedicalRecord::latest()->paginate(10)
         ]);
     });
 

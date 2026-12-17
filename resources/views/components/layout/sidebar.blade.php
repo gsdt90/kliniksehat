@@ -24,6 +24,7 @@
             <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas"
                 data-bs-target="#sidebarOffcanvas"></button>
         </div>
+
         {{-- Menu --}}
         @canany(['admin', 'staf admin'])
             <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
@@ -43,7 +44,6 @@
             {{-- Menu --}}
 
             {{-- Halaman Admin Pendaftaran --}}
-
             <div class="text-uppercase text-muted fw-semibold mb-2 px-2" style="letter-spacing: 0.06em; font-size: 0.7rem">
                 Menu Pendaftaran
             </div>
@@ -80,16 +80,21 @@
                         class="bi bi-calendar2-week-fill"></i>Jadwal
                     Saya</x-layout.nav-link> --}}
             </ul>
-            {{-- <div class="text-uppercase text-muted fw-semibold my-2 px-2" style="letter-spacing: .06em; font-size: .7rem;">
-                Lainnya</div>
-            <ul class="nav nav-pills flex-column gap-1">
-                <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-clock-history"></i>Riwayat
-                    Kunjungan</x-layout.nav-link>
-            </ul> --}}
         @endcan
-        {{-- Halaman Dokter --}}
+        {{-- Akhir Halaman Dokter --}}
 
-        {{-- <div class="mt-auto pt-3 border-top">
+        <div class="text-uppercase text-muted fw-semibold my-2 px-2 pt-2"
+            style="letter-spacing: 0.06em; font-size: 0.7rem">
+            Lainnya
+        </div>
+        <ul class="nav nav-pills flex-column gap-1">
+            <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-person"></i>Profil
+                Saya</x-layout.nav-link>
+            <x-layout.nav-link href="" :active="request()->is('')"><i
+                    class="bi bi-gear"></i>Pengaturan</x-layout.nav-link>
+        </ul>
+
+        <div class="mt-auto pt-3 border-top">
             <div class="d-flex align-items-center gap-2 bg-light rounded-3 p-2 mt-3 border">
                 <div class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
                     style="width: 34px; height: 34px; font-size: 0.75rem">
@@ -102,6 +107,6 @@
                     </div>
                 </div>
             </div>
-        </div> --}}
+        </div>
     </div>
 </div>
