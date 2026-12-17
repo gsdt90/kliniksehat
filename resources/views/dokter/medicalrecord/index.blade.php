@@ -31,7 +31,7 @@
                                 <td style="white-space: pre-line">{{ $mr->diagnose }}</td>
                                 <td style="white-space: pre-line">{{ $mr->prescription }}</td>
                                 <td>{{ $mr->note }}</td>
-                                <td>{{ $mr->created_at->format('d M Y') }}</td>
+                                <td>{{ $mr->created_at->translatedFormat('d M Y, H:i') }}</td>
                                 <td class="text-end"><a href=""
                                         class="btn btn-outline-secondary btn-sm rounded-pill"
                                         data-nav="rekam-medis">Lihat</a></td>
