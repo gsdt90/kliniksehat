@@ -50,10 +50,10 @@ class Registration extends Model
     /**
      * Get the route key for the model.
      */
-    // public function getRouteKeyName(): string
-    // {
-    //     return 'name';
-    // }
+    /* public function getRouteKeyName(): string
+    {
+        return 'name';
+    } */
 
     /**
      * Format queue number dengan accessor.

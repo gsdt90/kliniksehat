@@ -20,10 +20,10 @@ class MedicalRecordController extends Controller
             abort_unless($record->dokter_id === $user->dokter->id, 403);
         }
 
-
         return view('dokter.medicalrecord.view', [
-            'title' => 'Rekam Medis' . $record->record_number,
-            'record' => $record
+            'title' => 'Rekam Medis - ' . $record->record_number,
+            'record' => $record,
+            'registration' => $registration
         ]);
     }
 
@@ -65,9 +65,9 @@ class MedicalRecordController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(MedicalRecord $medicalRecord)
+    public function show(MedicalRecord $medicalRecord, Registration $registration)
     {
-        //
+        // 
     }
 
     /**

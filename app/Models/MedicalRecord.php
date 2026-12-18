@@ -22,4 +22,12 @@ class MedicalRecord extends Model
     {
         return $this->belongsTo(Dokter::class);
     }
+
+    /**
+     * Get the route key for the model.
+     */
+    /* public function getRouteKeyName(): string
+    {
+        return 'record_number';
+    } */
 }

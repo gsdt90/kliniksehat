@@ -32,7 +32,7 @@
                                 <td style="white-space: pre-line">{{ $mr->prescription }}</td>
                                 <td>{{ $mr->note }}</td>
                                 <td>{{ $mr->created_at->translatedFormat('d M Y, H:i') }}</td>
-                                <td class="text-end"><a href=""
+                                <td class="text-end"><a href="/pasien/{{ $mr->id }}/rekammedis"
                                         class="btn btn-outline-secondary btn-sm rounded-pill"
                                         data-nav="rekam-medis">Lihat</a></td>
                             </tr>
