@@ -1,0 +1,65 @@
+<x-layout.main>
+    <x-slot:title>{{ $title }}</x-slot:title>
+
+    {{-- Tombol aksi, tidak ikut tercetak --}}
+    <div class="d-flex justify-content-between mb-3 d-print-none">
+        <a href="{{ url()->previous() }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Kembali
+        </a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+            <i class="bi bi-printer"></i> Cetak / Simpan PDF
+        </button>
+    </div>
+
+    <div class="card border shadow-sm" id="printArea">
+        <div class="card-body p-4 p-md-5">
+
+            {{-- Kop --}}
+            <div class="text-center border-bottom pb-3 mb-4">
+                <h4 class="fw-bold mb-0">Nama klinik</h4>
+                <div class="small text-muted">Alamat klinik, telepon, email</div>
+                <h5 class="mt-3 mb-0">Rekam Medis Pasien</h5>
+                <div class="small">No. Rekam medis</div>
+            </div>
+
+            {{-- Data pasien dan pemeriksaan --}}
+            <div class="row g-2 mb-4">
+                <div class="col-6 col-md-3 text-muted">Nama Pasien</div>
+                <div class="col-6 col-md-9 fw-semibold">: </div>
+
+                <div class="col-6 col-md-3 text-muted">Tanggal Periksa</div>
+                <div class="col-6 col-md-9">: 12 Des 20206, 08:10</div>
+
+                <div class="col-6 col-md-3 text-muted">Dokter</div>
+                <div class="col-6 col-md-9">: dr. Ina</div>
+
+                <div class="col-6 col-md-3 text-muted">Poli</div>
+                <div class="col-6 col-md-9">: Umum</div>
+            </div>
+
+            {{-- Isi rekam medis --}}
+            <div class="mb-3">
+                <div class="fw-bold">Diagnosa</div>
+                <div class="border rounded p-2">Ispa</div>
+            </div>
+            <div class="mb-3">
+                <div class="fw-bold">Resep / Tindakan</div>
+                <div class="border rounded p-2">{{ $record->prescription }}</div>
+            </div>
+            <div class="mb-5">
+                <div class="fw-bold">Catatan</div>
+                <div class="border rounded p-2">{{ $record->note ?? '-' }}</div>
+            </div>
+
+            {{-- Tanda tangan --}}
+            <div class="row">
+                <div class="col-6 offset-6 text-center">
+                    <div>{{ now()->format('d M Y') }}</div>
+                    <div class="mb-5">Dokter Pemeriksa,</div>
+                    <div class="fw-bold text-decoration-underline">{{ $record->dokter->user->name }}</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</x-layout.main>
