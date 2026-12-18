@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,6 +13,9 @@ class MedicalRecord extends Model
 {
     /** @use HasFactory<\Database\Factories\MedicalRecordsFactory> */
     use HasFactory;
+    use HasUuids;
+
+    protected $with = ['registration', 'dokter', 'patient'];
 
     public function patient(): BelongsTo
     {
@@ -23,11 +27,21 @@ class MedicalRecord extends Model
         return $this->belongsTo(Dokter::class);
     }
 
+    public function registration(): BelongsTo
+    {
+        return $this->belongsTo(Registration::class);
+    }
+
+    public function uniqueIds(): array
+    {
+        return ['uuid'];
+    }
+
     /**
      * Get the route key for the model.
      */
-    /* public function getRouteKeyName(): string
+    public function getRouteKeyName(): string
     {
-        return 'record_number';
-    } */
+        return 'uuid';
+    }
 }

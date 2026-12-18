@@ -127,7 +127,7 @@
                                         <td class="d-flex align-items-center gap-2"><span
                                                 class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
                                                 style="width:30px;height:30px;font-size:.75rem;">{{ $patient->initials }}</span><a
-                                                href="/pendaftaran/appointment/{{ $patient->name }}"
+                                                href="/pendaftaran/{{ $patient->uuid }}/appointment"
                                                 class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a>
                                         </td>
                                         <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>

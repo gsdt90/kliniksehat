@@ -18,6 +18,7 @@
                             <th>Diagnosa</th>
                             <th>Resep</th>
                             <th>Catatan Tambahan</th>
+                            <th>Dokter</th>
                             <th>Tanggal Periksa</th>
                             <th class="text-end">Aksi</th>
                         </tr>
@@ -29,10 +30,11 @@
                                 <td class="align-items-center">
                                     {{ $mr->patient->name }}</td>
                                 <td style="white-space: pre-line">{{ $mr->diagnose }}</td>
-                                <td style="white-space: pre-line">{{ $mr->prescription }}</td>
+                                <td style="white-space: pre-line">{{ Str::limit($mr->prescription, 20) }}</td>
                                 <td>{{ $mr->note }}</td>
+                                <td>{{ $mr->dokter->user->name }}</td>
                                 <td>{{ $mr->created_at->translatedFormat('d M Y, H:i') }}</td>
-                                <td class="text-end"><a href="/pasien/{{ $mr->id }}/rekammedis"
+                                <td class="text-end"><a href="/rekammedis/{{ $mr->uuid }}"
                                         class="btn btn-outline-secondary btn-sm rounded-pill"
                                         data-nav="rekam-medis">Lihat</a></td>
                             </tr>

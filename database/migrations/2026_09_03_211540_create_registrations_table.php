@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('registrations', function (Blueprint $table) {
             $table->id();
+            $table->uuid('uuid')->unique();
             $table->foreignId('patient_id')->constrained(
                 table: 'patients',
                 indexName: 'patients_patient_id'

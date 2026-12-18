@@ -43,12 +43,12 @@
                                         class="badge {{ $registration->status === 'menunggu' ? 'text-bg-info' : 'text-bg-warning' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
                                 </td>
                                 @if ($registration->status != 'menunggu')
-                                    <td class="text-end"><a href=""
+                                    <td class="text-end"><a href="/rekammedis/{{ $registration->medicalRecord->uuid }}"
                                             class="btn btn-outline-secondary btn-sm rounded-pill"
                                             data-nav="rekam-medis">Lihat Rekam Medis</a></td>
                                 @else
                                     <td class="text-end">
-                                        <form action="/pasien/{{ $registration->id }}/periksa" method="post">
+                                        <form action="/pasien/{{ $registration->uuid }}/periksa" method="post">
                                             @method('put')
                                             @csrf
                                             <button class="btn btn-primary btn-sm rounded-pill"

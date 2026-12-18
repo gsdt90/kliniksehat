@@ -56,20 +56,20 @@ Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
             'newPatients' => $newPatient,
         ]);
     });
+    Route::get('pendaftaran/pasien', [PatientController::class, 'index']);
     Route::get('pendaftaran/pasien/daftar', [PatientController::class, 'create'])
         ->name('pendaftaran.pasien.create');
-    Route::resource('pendaftaran/pasien', PatientController::class)
-        ->except(['create']);
-    // Route::resource('pendaftaran/kunjungan', RegistrationController::class);
+    Route::post('pendaftaran/pasien', [PatientController::class, 'store']);
 
-    Route::get('/pendaftaran/appointment', [RegistrationController::class, 'index']);
-    Route::get('/pendaftaran/appointment/antrian', [RegistrationController::class, 'show']);
-    Route::put('/pendaftaran/appointment/{registration:id}/checkin', [RegistrationController::class, 'checkin'])
-        ->name('pendaftaran.appointment.checkin');
-    Route::get('/pendaftaran/appointment/{registration}', [RegistrationController::class, 'create'])
+    Route::get('/pendaftaran/appointment', [RegistrationController::class, 'index'])
+        ->name('pendaftaran.appointment.index');
+    Route::get('/pendaftaran/{patient}/appointment', [RegistrationController::class, 'create'])
         ->name('pendaftaran.appointment.create');
-    Route::post('/pendaftaran/appointment/{registration}', [RegistrationController::class, 'store'])
+    Route::post('/pendaftaran/{patient}/appointment', [RegistrationController::class, 'store'])
         ->name('pendaftaran.appointment.store');
+    Route::get('/pendaftaran/appointment/antrian', [RegistrationController::class, 'show']);
+    Route::put('/pendaftaran/{registration:id}/appointment/checkin', [RegistrationController::class, 'checkin'])
+        ->name('pendaftaran.appointment.checkin');
 });
 
 // Halaman Dokter
@@ -104,5 +104,5 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
     });
 
     Route::resource('pasien.rekammedis', MedicalRecordController::class)
-        ->parameters(['pasien' => 'registration'])->shallow();
+        ->parameters(['pasien' => 'registration', 'rekammedis' => 'medicalRecord'])->shallow();
 });

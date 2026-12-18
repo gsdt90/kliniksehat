@@ -10,6 +10,7 @@ class DokterPatientController extends Controller
     {
         $dotker = auth()->user()->dokter;
         $registration = $dotker->registration()
+            ->with(['patient', 'medicalRecord'])
             ->whereDate('registration_date', today())
             ->where('status', '<>', 'belum_checkin')
             ->get();
@@ -27,7 +28,7 @@ class DokterPatientController extends Controller
             'checkin_time' => now()
         ]);
 
-        return redirect('pasien/' . $registration->id . '/rekammedis/create')
+        return redirect('pasien/' . $registration->uuid . '/rekammedis/create')
             ->with('success', 'Periksa dan isi rekam medis pasien');
     }
 }

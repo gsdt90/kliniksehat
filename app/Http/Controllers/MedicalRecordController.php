@@ -65,9 +65,18 @@ class MedicalRecordController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(MedicalRecord $medicalRecord, Registration $registration)
+    public function show(MedicalRecord $medicalRecord)
     {
-        // 
+        $user = auth()->user();
+
+        if ($user->role->name === 'Dokter') {
+            abort_unless($medicalRecord->dokter->poli_id === $user->dokter->poli_id, 403);
+        }
+
+        return view('dokter.medicalrecord.view', [
+            'title' => 'Rekam Medis - ' . $medicalRecord->record_number,
+            'record' => $medicalRecord,
+        ]);
     }
 
     /**

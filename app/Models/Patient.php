@@ -59,4 +59,17 @@ class Patient extends Model
             return strtoupper(implode('', $limitedMatches));
         });
     }
+
+    public function uniqueIds()
+    {
+        return ['uuid'];
+    }
+
+    /**
+     * Get the route key for the model.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
 }

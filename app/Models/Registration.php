@@ -4,9 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Query\Builder;
 
 #[Guarded([])]
@@ -14,6 +16,7 @@ class Registration extends Model
 {
     /** @use HasFactory<\Database\Factories\RegistrationFactory> */
     use HasFactory;
+    use HasUuids;
 
     protected $with = ['patient', 'dokter', 'poli', 'reg_by'];
     protected $casts = [
@@ -38,6 +41,11 @@ class Registration extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function medicalRecord(): HasOne
+    {
+        return $this->hasOne(MedicalRecord::class);
+    }
+
     protected function scopeFilter(Builder $query): void
     {
         $query->when($filters['search'] ?? false, function ($query, $search) {
@@ -47,13 +55,18 @@ class Registration extends Model
         });
     }
 
+    public function uniqueIds()
+    {
+        return ['uuid'];
+    }
+
     /**
      * Get the route key for the model.
      */
-    /* public function getRouteKeyName(): string
+    public function getRouteKeyName(): string
     {
-        return 'name';
-    } */
+        return 'uuid';
+    }
 
     /**
      * Format queue number dengan accessor.

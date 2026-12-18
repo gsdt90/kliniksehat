@@ -52,7 +52,7 @@
                                         <button class="btn btn-secondary btn-sm rounded-pill" disabled>Sudah Check-in
                                         </button>
                                     @else
-                                        <form action="/pendaftaran/appointment/{{ $registration->id }}/checkin"
+                                        <form action="/pendaftaran/{{ $registration->id }}/appointment/checkin"
                                             method="post">
                                             @method('put')
                                             @csrf

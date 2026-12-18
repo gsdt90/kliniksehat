@@ -50,14 +50,14 @@
             <ul class="nav nav-pills flex-column gap-1" id="mainNav">
                 <x-layout.nav-link href="/pendaftaran/pasien/daftar" :active="request()->is('pendaftaran/pasien/daftar')"><i
                         class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
+                <x-layout.nav-link href="/pendaftaran/pasien" :active="request()->is('pendaftaran/pasien')"><i class="bi bi-clock-history"></i>Riwayat
+                    Pendaftaran</x-layout.nav-link>
                 <x-layout.nav-link href="/pendaftaran/appointment" :active="request()->is('pendaftaran/appointment')"><i
                         class="bi bi-calendar2-plus-fill"></i>Buat
                     Kunjungan</x-layout.nav-link>
                 <x-layout.nav-link href="/pendaftaran/appointment/antrian" :active="request()->is('pendaftaran/appointment/antrian')"><i
                         class="bi bi-list-ol"></i>Antrian Hari
                     Ini</x-layout.nav-link>
-                <x-layout.nav-link href="/pendaftaran/pasien" :active="request()->is('pendaftaran/pasien')"><i class="bi bi-clock-history"></i>Riwayat
-                    Pendaftaran</x-layout.nav-link>
             </ul>
         @endcanany
         {{-- Halaman Admin Pendaftaran --}}
@@ -73,14 +73,15 @@
                 <x-layout.nav-link href="/pasien/antrean/hari-ini" :active="request()->is('pasien/antrean/hari-ini')"><i class="bi bi-people-fill"></i>Pasien
                     Hari
                     Ini</x-layout.nav-link>
+            </ul>
+        @endcan
+        @canany(['dokter', 'admin', 'staf admin'])
+            <ul class="nav nav-pills flex-column gap-1">
                 <x-layout.nav-link href="/pasien/rekammedis" :active="request()->is('pasien/rekammedis*')"><i
                         class="bi bi-file-earmark-medical-fill"></i>Rekam
                     Medis</x-layout.nav-link>
-                {{-- <x-layout.nav-link href="/dokter/schedules" :active="request()->is('dokter/schedules')"><i
-                        class="bi bi-calendar2-week-fill"></i>Jadwal
-                    Saya</x-layout.nav-link> --}}
             </ul>
-        @endcan
+        @endcanany
         {{-- Akhir Halaman Dokter --}}
 
         <div class="text-uppercase text-muted fw-semibold my-2 px-2 pt-2"
@@ -88,6 +89,11 @@
             Lainnya
         </div>
         <ul class="nav nav-pills flex-column gap-1">
+            @can('dokter')
+                <x-layout.nav-link href="/dokter/schedules" :active="request()->is('dokter/schedules')"><i
+                        class="bi bi-calendar2-week-fill"></i>Jadwal
+                    Saya</x-layout.nav-link>
+            @endcan
             <x-layout.nav-link href="" :active="request()->is('')"><i class="bi bi-person"></i>Profil
                 Saya</x-layout.nav-link>
             <x-layout.nav-link href="" :active="request()->is('')"><i

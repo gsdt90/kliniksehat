@@ -34,7 +34,7 @@
                             Ditemukan {{ $patients->count() }} pasien
                         </div>
                     @endif
-                    <a href="/pendaftaran/appointment/{{ $patient->name }}" class="text-decoration-none">
+                    <a href="/pendaftaran/{{ $patient->uuid }}/appointment" class="text-decoration-none">
                         <div class="card border rounded-4 mb-2">
                             <div class="card-body p-3 d-flex align-items-center gap-3 patient-hit">
                                 <span

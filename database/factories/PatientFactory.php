@@ -19,6 +19,7 @@ class PatientFactory extends Factory
     public function definition(): array
     {
         return [
+            'uuid' => fake()->uuid(),
             'nik' => fake()->unique()->numerify('31##########00##'),
             'name' => fake()->name(),
             'birth_date' => fake()->dateTimeBetween('-80 years', '2 years')->format('Y-m-d'),

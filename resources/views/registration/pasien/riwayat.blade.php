@@ -40,7 +40,7 @@
                 <tbody>
                     @forelse ($patients as $patient)
                         <tr>
-                            <td><a href="/pendaftaran/appointment/{{ $patient->name }}"
+                            <td><a href="/pendaftaran/{{ $patient->uuid }}/appointment"
                                     class="text-decoration-none text-reset link-primary"><span
                                         class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold me-2"
                                         style="width:30px;height:30px;font-size:.75rem;">{{ $patient->initials }}</span>{{ $patient->name }}</a>

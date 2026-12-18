@@ -21,21 +21,21 @@ class UserSeeder extends Seeder
         User::factory()->create([
             'name' => 'Admin Sehat',
             'nip' => '00100115',
-            'username' => 'superadmin',
+            'username' => 'admin',
             'email' => 'admin@kliniksehat.dev',
             'role_id' => 1,
             'email_verified_at' => now(),
-            'password' => Hash::make('password'),
+            'password' => Hash::make('superadmin'),
             'remember_token' => Str::random(10),
         ]);
         User::factory()->create([
-            'name' => 'dr. Kinar A',
+            'name' => 'dr. Kinar Yumna A',
             'nip' => '00100120',
-            'username' => 'drkinar',
+            'username' => 'dr.yumna',
             'email' => 'dr.kinar@kliniksehat.dev',
             'role_id' => 2,
             'email_verified_at' => now(),
-            'password' => Hash::make('password'),
+            'password' => Hash::make('dokteryumna'),
             'remember_token' => Str::random(10),
         ]);
 

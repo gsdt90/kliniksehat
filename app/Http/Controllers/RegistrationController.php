@@ -33,17 +33,20 @@ class RegistrationController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(string $name)
+    public function create(Patient $patient)
     {
-        $patient = Patient::where('name', $name)
-            ->firstOrFail();
         $poli = Poli::get();
         $today = now()->dayName;
 
-        $dokter = Dokter::get()->each(function ($dokter) use ($today) {
-            $dokter->todaySchedule = $dokter->schedule
-                ->where('day_of_week', $today)->first();
-        });
+        $dokter = Dokter::whereHas('schedule', function ($query) use ($today) {
+            $query->where('day_of_week', $today);
+        })
+            ->get()
+            ->each(function ($dokter) use ($today) {
+                $dokter->todaySchedule = $dokter->schedule
+                    ->where('day_of_week', $today)
+                    ->first();
+            });
 
         $registration = Registration::whereHas('patient', function ($query) use ($patient) {
             $query->where('name', $patient->name);
@@ -52,7 +55,7 @@ class RegistrationController extends Controller
         return view('registration.appointment.daftar', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
-            'patient' => $patient,
+            'patient' => $patient->firstOrFail(),
             'polis' => $poli,
             'registrations' => $registration,
             'dokters' => $dokter,
@@ -101,9 +104,6 @@ class RegistrationController extends Controller
             ->with('success', 'Kunjungan pasien telah terdaftar.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Registration $registration)
     {
         $registrations = $registration->where('registration_date', today())
