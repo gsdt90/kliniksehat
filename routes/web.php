@@ -104,5 +104,5 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
     });
 
     Route::resource('pasien.rekammedis', MedicalRecordController::class)
-        ->parameters(['pasien' => 'registration']);
+        ->parameters(['pasien' => 'registration'])->shallow();
 });

@@ -11,9 +11,20 @@ class MedicalRecordController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(MedicalRecord $medicalRecord, Registration $registration)
     {
-        //
+        $record = $medicalRecord->where('id', $registration->id)->firstOrFail();
+        $user = auth()->user();
+
+        if ($user->role->name === 'Dokter') {
+            abort_unless($record->dokter_id === $user->dokter->id, 403);
+        }
+
+
+        return view('dokter.medicalrecord.view', [
+            'title' => 'Rekam Medis' . $record->record_number,
+            'record' => $record
+        ]);
     }
 
     /**
@@ -54,7 +65,7 @@ class MedicalRecordController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Registration $registration)
+    public function show(MedicalRecord $medicalRecord)
     {
         //
     }
