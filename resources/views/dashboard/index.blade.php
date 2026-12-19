@@ -207,10 +207,10 @@
                                 <span>{{ $poli->poli_name }}</span><span
                                     class="text-muted">{{ $total($poli->poli_name) }} pasien</span>
                             </div>
-                            <div class="progress" style="height: 8px">
-                                <div class="progress-bar bg-primary" style="width: {{ $poli->persen_hari_ini }}%">
+                            {{-- <div class="progress" style="height: 8px">
+                                <div class="progress-bar bg-primary" style="width: 10%">
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     @endforeach
                 </div>

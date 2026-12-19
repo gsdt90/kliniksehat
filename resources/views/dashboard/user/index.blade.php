@@ -61,7 +61,7 @@
                                 <span
                                     class="badge text-bg-{{ $user->role->colors }} rounded-pill fw-normal">{{ $user->role->name }}</span>
                             </td>
-                            <td>{{ $user->created_at->format('d M Y') }}</td>
+                            <td>{{ $user->created_at->translatedFormat('d M Y') }}</td>
                             <td class="text-end">
                                 <a href="/manajemen/user/{{ $user->username }}/edit"
                                     class="btn btn-outline-secondary btn-sm rounded-circle">

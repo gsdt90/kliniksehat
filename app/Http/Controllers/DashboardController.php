@@ -14,12 +14,8 @@ class DashboardController extends Controller
         $targetPoli = 3;
         $newPatient = Patient::whereDate('created_at', today())->count();
         $registration = Registration::where('registration_date', today())->latest()->paginate(5);
-        $polis = Poli::filter(request(['poli']))->latest()->get()
-            ->each(function ($poli) use ($targetPoli) {
-                $poli->persen_hari_ini = $targetPoli > 0
-                    ? min(100, (float) number_format(($poli->total_hari_ini / $targetPoli) * 100, 1, '.', ''))
-                    : 0;
-            });
+        $polis = Poli::filter(request(['poli']))->latest()->get();
+
         $total = fn($poli) => Registration::whereDate('registration_date', today())
             ->whereHas(
                 'poli',

@@ -21,7 +21,7 @@
             </div>
         </div>
 
-        <form action="/pasien/{{ $registration->id }}/rekammedis" method="POST">
+        <form action="/pasien/{{ $registration->uuid }}/rekammedis" method="POST">
             @csrf
             <div class="card border shadow-sm rounded-4 mb-3">
                 <div class="card-body p-4">
