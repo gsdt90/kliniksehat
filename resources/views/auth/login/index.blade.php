@@ -41,11 +41,11 @@
                         <div class="mb-3">
                             <label for="password" class="form-label small fw-medium">Password</label>
                             <div class="position-relative">
-                                <input type="password" id="InputPassword" name="password"
-                                    class="form-control border-2 @error('password') is-invalid @enderror"
+                                <input type="password" name="password"
+                                    class="form-control border-2 password-input @error('password') is-invalid @enderror"
                                     placeholder="Masukan Password">
-                                <i class="bi bi-eye-fill position-absolute top-50 end-0 translate-middle-y me-3"
-                                    role="button" id="togglePassword"></i>
+                                <i class="bi bi-eye-fill position-absolute top-50 end-0 translate-middle-y me-3 toggle-password"
+                                    role="button"></i>
                             </div>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
@@ -59,10 +59,10 @@
 
                         <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Masuk</button>
                     </form>
-                    <div class="text-center mt-4 small text-muted">
+                    {{-- <div class="text-center mt-4 small text-muted">
                         Butuh akun? <a href="#" class="link-primary text-decoration-none">Hubungi
                             administrator</a>
-                    </div>
+                    </div> --}}
 
                 </div>
             </div>

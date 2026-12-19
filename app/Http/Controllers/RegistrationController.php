@@ -107,12 +107,19 @@ class RegistrationController extends Controller
 
     public function show(Registration $registration)
     {
-        $registrations = $registration->where('registration_date', today())
-            ->latest()->get();
+        $registrations = $registration->whereDate('registration_date', today())
+            ->when(request('poli'), fn($q, $poli) =>
+            $q->whereHas('poli', fn($p) => $p->where('poli_name', $poli)))
+            ->latest()
+            ->get();
+        $polis = Poli::withCount(['registration as total_today' =>
+        fn($query) => $query->whereDate('registration_date', today())])
+            ->orderByDesc('total_today')->get();
 
         return view('registration.appointment.antrian', [
             'title' => 'Antrian Hari Ini',
-            'registrations' => $registrations
+            'registrations' => $registrations,
+            'polis' => $polis,
         ]);
     }
 

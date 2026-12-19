@@ -86,5 +86,5 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
         ->parameters(['pasien' => 'registration', 'rekammedis' => 'medicalRecord'])->shallow();
 });
 
-Route::resource('/user/profile', UserController::class)
+Route::resource('profile', UserController::class)
     ->parameters(['profile' => 'user']);

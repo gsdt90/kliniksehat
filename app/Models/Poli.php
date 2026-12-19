@@ -30,10 +30,7 @@ class Poli extends Model
     {
         $query->when(
             $filters['poli'] ?? false,
-            fn($query, $poli) => $query->whereHas(
-                'poli',
-                fn($query) => $query->where('poli_name', $poli)
-            )
+            fn($query, $poli) => $query->where('poli_name', $poli)
         );
     }
 }

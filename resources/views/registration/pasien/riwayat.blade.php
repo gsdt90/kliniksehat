@@ -11,11 +11,11 @@
         <div class="card-body p-4">
             <form>
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                    <div class="btn-group" role="group">
+                    {{-- <div class="btn-group" role="group">
                         <button type="submit" class="btn btn-sm rounded-pill me-1 btn-primary">Semua
                             ({{ $patients->count() }})
                         </button>
-                    </div>
+                    </div> --}}
                     <div class="position-relative">
                         <i class="bi bi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-3"></i>
                         <input type="search" id="search" name="search" class="form-control ps-5"
@@ -47,7 +47,7 @@
                             </td>
                             <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
                             <td>{{ $patient->phone }}</td>
-                            <td>{{ $patient->created_at->format('d M Y') }}</td>
+                            <td>{{ $patient->created_at->translatedFormat('d M Y') }}</td>
                             <td>{{ $patient->create_by->name }}</td>
                             <td class="text-end"><button class="btn btn-outline-secondary btn-sm rounded-circle"><i
                                         class="bi bi-eye"></i></button>

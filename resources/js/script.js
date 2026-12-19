@@ -99,21 +99,12 @@ $(document).on("click", "[data-confirm-logout]", function (e) {
     });
 });
 
-$(document).ready(function () {
-    $("#togglePassword").on("click", function () {
-        const $input = $("#InputPassword");
-        const isHidden = $input.attr("type") == "password";
+$(document).on("click", ".toggle-password", function () {
+    const $input = $(this).siblings(".password-input");
+    const isHidden = $input.attr("type") === "password";
 
-        $input.attr("type", isHidden ? "text" : "password");
-        $(this).toggleClass("bi-eye-fill bi-eye-slash-fill");
-    });
-    $("#togglePassword2").on("click", function () {
-        const $input = $("#InputPassword2");
-        const isHidden = $input.attr("type") == "password";
-
-        $input.attr("type", isHidden ? "text" : "password");
-        $(this).toggleClass("bi-eye-fill bi-eye-slash-fill");
-    });
+    $input.attr("type", isHidden ? "text" : "password");
+    $(this).toggleClass("bi-eye-fill bi-eye-slash-fill");
 });
 
 $(document).ready(function () {

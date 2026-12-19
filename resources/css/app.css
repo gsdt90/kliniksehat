@@ -98,6 +98,10 @@ h6,
     --bs-btn-hover-color: var(--bs-primary-text-emphasis);
     --bs-btn-hover-border-color: var(--bs-border-color);
 }
+.profile-cover {
+    height: 110px;
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #4e8a85 100%);
+}
 .nav-pills {
     --bs-nav-pills-link-active-bg: var(--bs-primary);
 }

@@ -94,11 +94,11 @@
                         class="bi bi-calendar2-week-fill"></i>Jadwal
                     Saya</x-layout.nav-link>
             @endcan
-            <x-layout.nav-link href="/user/profile/{{ auth()->user()->username }}" :active="request()->is('user/profile*')"><i
+            <x-layout.nav-link href="/profile/{{ auth()->user()->username }}" :active="request()->is('profile*')"><i
                     class="bi bi-person"></i>Profil
                 Saya</x-layout.nav-link>
-            <x-layout.nav-link href="" :active="request()->is('')"><i
-                    class="bi bi-gear"></i>Pengaturan</x-layout.nav-link>
+            {{-- <x-layout.nav-link href="" :active="request()->is('')"><i
+                    class="bi bi-gear"></i>Pengaturan</x-layout.nav-link> --}}
         </ul>
 
         <div class="mt-auto pt-3 border-top">

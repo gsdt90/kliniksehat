@@ -51,7 +51,7 @@
                 <li>
                     <hr class="dropdown-divider" />
                 </li>
-                <li class="px-2 py-1 d-flex align-items-center gap-2 text-muted" style="font-size: 0.82rem">
+                <li class="px-3 py-2 d-flex align-items-center gap-2 text-muted" style="font-size: 0.82rem">
                     <i class="bi bi-person-badge"></i> Role:
                     <span
                         class="badge text-bg-{{ auth()->user()->role->colors }} rounded-pill">{{ auth()->user()->role->name }}</span>
@@ -61,19 +61,19 @@
                 </li>
                 <li>
                     <a class="dropdown-item rounded-3 d-flex align-items-center gap-2"
-                        href="/user/profile/{{ auth()->user()->username }}"><i class="bi bi-person"></i> Profil Saya</a>
+                        href="/profile/{{ auth()->user()->username }}"><i class="bi bi-person"></i> Profil Saya</a>
                 </li>
-                <li>
+                {{-- <li>
                     <a class="dropdown-item rounded-3 d-flex align-items-center gap-2" href="#"><i
                             class="bi bi-gear"></i> Pengaturan</a>
-                </li>
+                </li> --}}
                 <li>
                     <hr class="dropdown-divider" />
                 </li>
                 <li>
                     <form action="/auth/logout" method="post">
                         @csrf
-                        <button class="dropdown-item rounded-3 d-flex align-items-center gap-2 text-danger">
+                        <button class="dropdown-item rounded-3 d-flex align-items-center gap-2">
                             <i class="bi bi-box-arrow-right"></i> Keluar
                         </button>
                     </form>
