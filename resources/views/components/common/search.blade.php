@@ -10,19 +10,12 @@
                      class="btn btn-sm rounded-pill me-1 {{ !request('role') ? 'btn-primary' : 'btn-outline-primary' }}">Semua
                      ({{ $totalAll }})
                  </button>
-                 <button type="submit" name="role" value="administrator"
-                     class="btn btn-sm rounded-pill me-1 {{ request('role') === 'administrator' ? 'btn-primary' : 'btn-outline-primary' }}">Admin
-                     ({{ $totalAdmin }})
-                 </button>
-                 <button type="submit" name="role" value="staff admin"
-                     class="btn btn-sm rounded-pill me-1 {{ request('role') === 'staff admin' ? 'btn-primary' : 'btn-outline-primary' }}">Staff
-                     Admin
-                     ({{ $totalStaff }})
-                 </button>
-                 <button type="submit" name="role" value="dokter"
-                     class="btn btn-sm rounded-pill me-1 {{ request('role') === 'dokter' ? 'btn-primary' : 'btn-outline-primary' }}">Dokter
-                     ({{ $totalDokter }})
-                 </button>
+                 @foreach ($roles as $role)
+                     <button type="submit" name="role" value="{{ $role->name }}"
+                         class="btn btn-sm rounded-pill me-1 {{ request('role') === $role->name ? 'btn-primary' : 'btn-outline-primary' }}">{{ $role->name }}
+                         ({{ $role->user_count }})
+                     </button>
+                 @endforeach
              </div>
 
              <div class="position-relative" style="max-width:500px;">

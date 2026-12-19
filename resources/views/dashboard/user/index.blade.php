@@ -20,7 +20,7 @@
 
     <div class="card border shadow-sm rounded-4">
         {{-- Pencarian --}}
-        <x-common.search :$totalAll :$totalAdmin :$totalStaff :$totalDokter />
+        <x-common.search :$totalAll :$roles />
 
         <div class="table-responsive">
             <table class="table align-middle mb-0">

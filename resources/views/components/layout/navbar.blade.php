@@ -60,8 +60,8 @@
                     <hr class="dropdown-divider" />
                 </li>
                 <li>
-                    <a class="dropdown-item rounded-3 d-flex align-items-center gap-2" href="#"><i
-                            class="bi bi-person"></i> Profil Saya</a>
+                    <a class="dropdown-item rounded-3 d-flex align-items-center gap-2"
+                        href="/user/profile/{{ auth()->user()->username }}"><i class="bi bi-person"></i> Profil Saya</a>
                 </li>
                 <li>
                     <a class="dropdown-item rounded-3 d-flex align-items-center gap-2" href="#"><i

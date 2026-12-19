@@ -11,16 +11,12 @@ class DashboardController extends Controller
 {
     public function index(Patient $patient)
     {
-        $targetPoli = 3;
         $newPatient = Patient::whereDate('created_at', today())->count();
         $registration = Registration::where('registration_date', today())->latest()->paginate(5);
-        $polis = Poli::filter(request(['poli']))->latest()->get();
-
-        $total = fn($poli) => Registration::whereDate('registration_date', today())
-            ->whereHas(
-                'poli',
-                fn($query) => $query->where('poli_name', $poli)
-            )->count();
+        $polis = Poli::filter(request(['poli']))->withCount(['registration as total_today' =>
+        fn($query) => $query->whereDate('registration_date', today())])
+            ->orderByDesc('total_today')->get();
+        $maxTotal = $polis->max('total_today') ?: 1;
 
         return view('dashboard.index', [
             'title' => 'Dashboard',
@@ -29,7 +25,7 @@ class DashboardController extends Controller
             'registrations' => $registration,
             'newPatients' => $newPatient,
             'polis' => $polis,
-            'total' => $total,
+            'maxTotal' => $maxTotal
         ]);
     }
 

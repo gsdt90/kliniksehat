@@ -35,6 +35,7 @@ class RegistrationController extends Controller
      */
     public function create(Patient $patient)
     {
+        $patients = $patient->where('uuid', $patient->uuid)->firstOrFail();
         $poli = Poli::get();
         $today = now()->dayName;
 
@@ -55,7 +56,7 @@ class RegistrationController extends Controller
         return view('registration.appointment.daftar', [
             'title' => 'Daftar Kunjungan',
             'subtitle' => 'Buat Kunjungan Baru',
-            'patient' => $patient->firstOrFail(),
+            'patient' => $patients,
             'polis' => $poli,
             'registrations' => $registration,
             'dokters' => $dokter,

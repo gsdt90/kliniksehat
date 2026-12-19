@@ -8,6 +8,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MedicalRecordController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\UserController;
 use App\Models\MedicalRecord;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -84,3 +85,6 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
     Route::resource('pasien.rekammedis', MedicalRecordController::class)
         ->parameters(['pasien' => 'registration', 'rekammedis' => 'medicalRecord'])->shallow();
 });
+
+Route::resource('/user/profile', UserController::class)
+    ->parameters(['profile' => 'user']);

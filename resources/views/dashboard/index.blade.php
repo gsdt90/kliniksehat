@@ -34,7 +34,7 @@
                             <i class="bi bi-person-lines-fill"></i>
                         </div>
                         <div>
-                            <div class="font-heading fw-bold fs-4">128</div>
+                            <div class="font-heading fw-bold fs-4">{{ $registrations->count() }}</div>
                             <div class="text-muted small">Pasien Hari Ini</div>
                         </div>
                         <div class="text-success small fw-semibold mt-1">
@@ -72,7 +72,7 @@
                             <i class="bi bi-calendar2-check"></i>
                         </div>
                         <div>
-                            <div class="font-heading fw-bold fs-4">42</div>
+                            <div class="font-heading fw-bold fs-4">{{ $registrations->count() }}</div>
                             <div class="text-muted small">Janji Temu Terjadwal</div>
                         </div>
                         <div class="text-success small fw-semibold mt-1">
@@ -82,22 +82,6 @@
                 </div>
             </div>
         </div>
-        {{-- Pendapatan --}}
-        {{-- <div class="col-6 col-lg-3">
-            <div class="card border shadow-sm rounded-4 h-100">
-                <div class="card-body">
-                    <div class="bg-info bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
-                        style="width: 44px; height: 44px; font-size: 1.2rem">
-                        <i class="bi bi-wallet2"></i>
-                    </div>
-                    <div class="font-heading fw-bold fs-4">Rp 18,4jt</div>
-                    <div class="text-muted small">Pendapatan Hari Ini</div>
-                    <div class="text-success small fw-semibold mt-1">
-                        <i class="bi bi-arrow-up-short"></i> 12% dari kemarin
-                    </div>
-                </div>
-            </div>
-        </div> --}}
     </div>
 
     {{-- Tabel Pendaftaran terbaru --}}
@@ -204,13 +188,14 @@
                     @foreach ($polis as $poli)
                         <div class="mb-3">
                             <div class="d-flex justify-content-between mb-1 small">
-                                <span>{{ $poli->poli_name }}</span><span
-                                    class="text-muted">{{ $total($poli->poli_name) }} pasien</span>
+                                <span>{{ $poli->poli_name }}</span><span class="text-muted">{{ $poli->total_today }}
+                                    pasien</span>
                             </div>
-                            {{-- <div class="progress" style="height: 8px">
-                                <div class="progress-bar bg-primary" style="width: 10%">
+                            <div class="progress" style="height: 8px">
+                                <div class="progress-bar bg-primary"
+                                    style="width: {{ round(($poli->total_today / $maxTotal) * 100) }}%">
                                 </div>
-                            </div> --}}
+                            </div>
                         </div>
                     @endforeach
                 </div>
