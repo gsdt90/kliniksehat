@@ -28,8 +28,8 @@ class DashboardUserController extends Controller
             'roles' => $role,
             'users' => $user,
             'totalAll' => User::count(),
-            'totalAdmin' => $total('Admin'),
-            'totalStaff' => $total('Staff'),
+            'totalAdmin' => $total('Administrator'),
+            'totalStaff' => $total('Staff Admin'),
             'totalDokter' => $total('Dokter')
         ]);
     }

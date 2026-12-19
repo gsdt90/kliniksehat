@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return redirect('/auth/login');
 });
+
 Route::get('/auth/login', [LoginController::class, 'index'])
     ->middleware('guest');
 Route::post('/auth/login', [LoginController::class, 'authenticate'])

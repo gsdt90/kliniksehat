@@ -10,12 +10,13 @@
                      class="btn btn-sm rounded-pill me-1 {{ !request('role') ? 'btn-primary' : 'btn-outline-primary' }}">Semua
                      ({{ $totalAll }})
                  </button>
-                 <button type="submit" name="role" value="admin"
-                     class="btn btn-sm rounded-pill me-1 {{ request('role') === 'admin' ? 'btn-primary' : 'btn-outline-primary' }}">Admin
+                 <button type="submit" name="role" value="administrator"
+                     class="btn btn-sm rounded-pill me-1 {{ request('role') === 'administrator' ? 'btn-primary' : 'btn-outline-primary' }}">Admin
                      ({{ $totalAdmin }})
                  </button>
-                 <button type="submit" name="role" value="staff"
-                     class="btn btn-sm rounded-pill me-1 {{ request('role') === 'staff' ? 'btn-primary' : 'btn-outline-primary' }}">Staff
+                 <button type="submit" name="role" value="staff admin"
+                     class="btn btn-sm rounded-pill me-1 {{ request('role') === 'staff admin' ? 'btn-primary' : 'btn-outline-primary' }}">Staff
+                     Admin
                      ({{ $totalStaff }})
                  </button>
                  <button type="submit" name="role" value="dokter"
