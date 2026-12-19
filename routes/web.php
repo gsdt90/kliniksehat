@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DashboardDokterController;
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DokterPatientController;
@@ -8,8 +9,6 @@ use App\Http\Controllers\MedicalRecordController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistrationController;
 use App\Models\MedicalRecord;
-use App\Models\Patient;
-use App\Models\Registration;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -32,31 +31,9 @@ Route::middleware(['auth', 'role:Administrator'])->group(function () {
 
 // Halaman Staf Admin
 Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
-    Route::get('/dashboard', function () {
-        $patient = Patient::latest()->paginate(5);
-        $newPatient = Patient::whereDate('created_at', today())->count();
-        $registration = Registration::where('registration_date', today())->latest()->paginate(5);
+    Route::get('/dashboard', [DashboardController::class, 'index']);
+    Route::get('/dashboard/pendaftaran', [DashboardController::class, 'registration']);
 
-        return view('dashboard.index', [
-            'title' => 'Dashboard',
-            'user' => User::get(),
-            'patients' => $patient,
-            'registrations' => $registration,
-            'newPatients' => $newPatient,
-        ]);
-    });
-    Route::get('/dashboard/pendaftaran', function () {
-        $patient = Patient::latest()->paginate(5);
-        $newPatient = Patient::whereDate('created_at', today())->count();
-        $registration = Registration::where('registration_date', today())->latest()->paginate(5);
-
-        return view('registration.index', [
-            'title' => 'Halaman Pendaftaran',
-            'patients' => $patient,
-            'registrations' => $registration,
-            'newPatients' => $newPatient,
-        ]);
-    });
     Route::get('pendaftaran/pasien', [PatientController::class, 'index']);
     Route::get('pendaftaran/pasien/daftar', [PatientController::class, 'create'])
         ->name('pendaftaran.pasien.create');

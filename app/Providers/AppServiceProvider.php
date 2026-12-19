@@ -23,8 +23,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Local timezone Indonesia
-        config(['app.locale' => 'id']);
-        Carbon::setLocale('id');
+        /* config(['app.locale' => 'id']);
+        Carbon::setLocale('id'); */
 
         // Bootstrap
         Paginator::useBootstrapFive();

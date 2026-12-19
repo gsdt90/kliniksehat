@@ -131,7 +131,7 @@
                                                 class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a>
                                         </td>
                                         <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
-                                        <td>{{ $patient->created_at->format('d/m/y H:i') }}</td>
+                                        <td>{{ $patient->created_at->translatedFormat('d M y - H:i') }}</td>
                                         <td>{{ $patient->create_by->name }}</td>
                                     </tr>
                                 @endforeach
@@ -177,7 +177,7 @@
                                             </td>
                                             <td>{{ $registration->poli->poli_name }}</td>
                                             <td>{{ $registration->dokter->user->name }}</td>
-                                            <td>{{ $registration->registration_time }}</td>
+                                            <td>{{ $registration->registration_time->format('H:i') }}</td>
                                             <td><span
                                                     class="badge {{ $registration->status === 'belum_checkin' ? 'text-bg-warning' : ($registration->status === 'menunggu' ? 'text-bg-info' : 'text-bg-success') }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
                                             </td>
@@ -201,38 +201,18 @@
             <div class="card border shadow-sm rounded-4 h-100">
                 <div class="card-body p-4">
                     <h5 class="mb-3">Poli Terpadat</h5>
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between mb-1 small">
-                            <span>Poli Umum</span><span class="text-muted">10 pasien</span>
+                    @foreach ($polis as $poli)
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1 small">
+                                <span>{{ $poli->poli_name }}</span><span
+                                    class="text-muted">{{ $total($poli->poli_name) }} pasien</span>
+                            </div>
+                            <div class="progress" style="height: 8px">
+                                <div class="progress-bar bg-primary" style="width: {{ $poli->persen_hari_ini }}%">
+                                </div>
+                            </div>
                         </div>
-                        <div class="progress" style="height: 8px">
-                            <div class="progress-bar bg-primary" style="width: 10%"></div>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between mb-1 small">
-                            <span>Poli Gigi</span><span class="text-muted">1 pasien</span>
-                        </div>
-                        <div class="progress" style="height: 8px">
-                            <div class="progress-bar bg-success" style="width: 1%"></div>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between mb-1 small">
-                            <span>Poli Anak</span><span class="text-muted">1 pasien</span>
-                        </div>
-                        <div class="progress" style="height: 8px">
-                            <div class="progress-bar bg-warning" style="width: 1%"></div>
-                        </div>
-                    </div>
-                    <div class="mb-1">
-                        <div class="d-flex justify-content-between mb-1 small">
-                            <span>Poli Kulit</span><span class="text-muted">10 pasien</span>
-                        </div>
-                        <div class="progress" style="height: 8px">
-                            <div class="progress-bar bg-info" style="width: 10%"></div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>
