@@ -50,7 +50,7 @@
             {{-- Isi rekam medis --}}
             <div class="mb-3">
                 <div class="fw-bold">Diagnosa</div>
-                <div class="border rounded p-2">Ispa</div>
+                <div class="border rounded p-2" style="white-space: pre-line">{{ $record->diagnose }}</div>
             </div>
             <div class="mb-3">
                 <div class="fw-bold">Resep / Tindakan</div>
