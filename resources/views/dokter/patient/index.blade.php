@@ -39,8 +39,7 @@
                                     {{ $registration->patient->name }}</td>
                                 <td>{{ $registration->complaint }}</td>
                                 <td>{{ $registration->registration_time->format('H:i') }}</td>
-                                <td><span
-                                        class="badge {{ $registration->status === 'menunggu' ? 'text-bg-info' : 'text-bg-warning' }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
+                                <td><x-common.status-badge :registration="$registration" />
                                 </td>
                                 @if ($registration->status != 'menunggu')
                                     <td class="text-end"><a href="/rekammedis/{{ $registration->medicalRecord->uuid }}"

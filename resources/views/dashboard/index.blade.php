@@ -162,8 +162,7 @@
                                             <td>{{ $registration->poli->poli_name }}</td>
                                             <td>{{ $registration->dokter->user->name }}</td>
                                             <td>{{ $registration->registration_time->format('H:i') }}</td>
-                                            <td><span
-                                                    class="badge {{ $registration->status === 'belum_checkin' ? 'text-bg-warning' : ($registration->status === 'menunggu' ? 'text-bg-info' : 'text-bg-success') }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
+                                            <td><x-common.status-badge :registration="$registration" />
                                             </td>
                                         </tr>
                                     @endforeach

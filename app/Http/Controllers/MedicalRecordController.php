@@ -56,7 +56,7 @@ class MedicalRecordController extends Controller
 
         MedicalRecord::create($validate);
 
-        $registration->update(['status' => 'selesai periksa']);
+        $registration->update(['status' => 'selesai']);
 
         return redirect('/pasien/antrean/hari-ini')
             ->with('success', 'Rekam medis sudah disimpan');

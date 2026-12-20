@@ -77,4 +77,17 @@ class Registration extends Model
             get: fn() => $this->poli->prefix . '-' . str_pad($this->attributes['queue_number'], 3, '0', STR_PAD_LEFT)
         );
     }
+
+    /**
+     * Status color dengan accessor.
+     */
+    protected function statusColor(): Attribute
+    {
+        return Attribute::get(fn() => match ($this->status) {
+            'belum_checkin' => 'text-bg-warning',
+            'menunggu' => 'text-bg-secondary',
+            'diperiksa' => 'text-bg-primary',
+            'selesai' => 'text-bg-success'
+        });
+    }
 }
