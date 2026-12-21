@@ -156,7 +156,7 @@ Aplikasi web administrasi berbasis **Laravel** untuk mengelola data dokter, user
 
 - [ ] Notifikasi antrian real-time ke portal dokter (Laravel Reverb)
 - [ ] Pengajuan dan persetujuan cuti dokter
-- [ ] Cetak rekam medis dan resep (PDF)
+- [✓] Cetak rekam medis dan resep (PDF)
 - [ ] Laporan kunjungan dan statistik
 
 ## 🤝 Kontribusi
