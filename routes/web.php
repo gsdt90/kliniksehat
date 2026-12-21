@@ -60,19 +60,7 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
         ]);
     });
 
-    Route::get('pasien/antrean/hari-ini', function () {
-        $dotker = auth()->user()->dokter;
-        $registration = $dotker->registration()
-            ->whereDate('registration_date', today())
-            ->where('status', '<>', 'belum_checkin')
-            ->get();
-        return view('dokter.patient.index', [
-            'title' => 'Pasien Hari Ini',
-            'registrations' => $registration,
-            'dotker' => $dotker
-        ]);
-    });
-
+    Route::get('pasien/antrean/hari-ini', [DokterPatientController::class, 'index']);
     Route::put('pasien/{registration}/periksa', [DokterPatientController::class, 'periksa']);
 
     Route::get('pasien/rekammedis', function () {

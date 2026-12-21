@@ -45,7 +45,7 @@
             <div class="d-flex justify-content-end align-items-center flex-wrap gap-2">
                 {{-- <button type="button" class="btn btn-outline-secondary rounded-pill px-4">Simpan sebagai Draf</button> --}}
                 <button type="submit" class="btn btn-primary rounded-pill px-4"><i
-                        class="bi bi-check2-circle me-1"></i>Simpan &amp; Selesaikan Kunjungan</button>
+                        class="bi bi-check2-circle me-1"></i>Simpan</button>
             </div>
         </form>
     </div>

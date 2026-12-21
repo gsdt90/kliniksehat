@@ -13,7 +13,9 @@ class DokterPatientController extends Controller
             ->with(['patient', 'medicalRecord'])
             ->whereDate('registration_date', today())
             ->where('status', '<>', 'belum_checkin')
+            ->latest()
             ->get();
+
         return view('dokter.patient.index', [
             'title' => 'Pasien Hari Ini',
             'registrations' => $registration,
