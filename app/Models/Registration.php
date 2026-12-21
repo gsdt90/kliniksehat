@@ -55,7 +55,7 @@ class Registration extends Model
         });
     }
 
-    public function uniqueIds()
+    public function uniqueIds(): array
     {
         return ['uuid'];
     }
