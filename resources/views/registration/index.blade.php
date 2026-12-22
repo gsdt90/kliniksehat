@@ -35,10 +35,12 @@
         <div class="col-6 col-lg-3">
             <div class="card border-0 shadow-sm rounded-4 h-100">
                 <div class="card-body">
-                    <div class="bg-warning bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
-                        style="width:44px;height:44px;font-size:1.2rem;"><i class="bi bi-hourglass-split"></i></div>
-                    <div class="font-heading fw-bold fs-4">7</div>
-                    <div class="text-muted small">Belum Check-in</div>
+                    <div class="bg-success bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 44px; height: 44px; font-size: 1.2rem">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <div class="font-heading fw-bold fs-4">6</div>
+                    <div class="text-muted small">Dokter Bertugas</div>
                 </div>
             </div>
         </div>
