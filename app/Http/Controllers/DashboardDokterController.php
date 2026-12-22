@@ -6,7 +6,6 @@ use App\Models\Dokter;
 use App\Models\Poli;
 use App\Models\Schedule;
 use App\Models\User;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 

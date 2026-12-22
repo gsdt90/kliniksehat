@@ -45,7 +45,7 @@
                                     <input type="checkbox" class="form-check-input" />
                                 </td> --}}
                             <td class="d-flex align-items-center gap-2">
-                                <img src="https://ui-avatars.com/api/?name={{ $user->firstName }}+{{ $user->lastName }}&background=e9eef7&color=4b678f&rounded=true&bold=true"
+                                <img src="https://ui-avatars.com/api/?name={{ $user->firstName }}+{{ $user->lastName }}&background=e3f0ee&color=3e6b67&rounded=true&bold=true"
                                     width="32" height="32" class="rounded-circle">
                                 {{-- @if ($user->role->name == 'Dokter')
                                         dr. {{ $user->name }}

@@ -38,7 +38,7 @@
                         <div class="card border rounded-4 mb-2">
                             <div class="card-body p-3 d-flex align-items-center gap-3 patient-hit">
                                 <span
-                                    class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
+                                    class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
                                     style="width:42px;height:42px;">
                                     {{ $patient->initials }}
                                 </span>

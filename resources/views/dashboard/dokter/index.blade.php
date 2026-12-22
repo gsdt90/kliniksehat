@@ -19,7 +19,7 @@
             <div class="col-md-6 col-lg-4">
                 <div class="card border-1 shadow-sm">
                     <div class="card-body d-flex gap-3 align-items-center">
-                        <img src="https://ui-avatars.com/api/?name={{ $dokter->firstName }}+{{ $dokter->lastName }}&background=8FC1BE&color=fff&rounded=true&bold=true"
+                        <img src="https://ui-avatars.com/api/?name={{ $dokter->firstName }}+{{ $dokter->lastName }}&background=e3f0ee&color=3e6b67&rounded=true&bold=true"
                             width="56" height="56" class="rounded-circle">
                         <div class="flex-grow-1">
                             <div class="fw-bold">{{ $dokter->user->name }}</div>

@@ -18,7 +18,7 @@ class DashboardController extends Controller
             ->orderByDesc('total_today')->get();
         $maxTotal = $polis->max('total_today') ?: 1;
 
-        return view('dashboard.index', [
+        return view('registration.index', [
             'title' => 'Dashboard',
             'user' => User::get(),
             'patients' => $patient->latest()->paginate(5),

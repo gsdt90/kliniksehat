@@ -34,7 +34,7 @@
                             <tr>
                                 <td>{{ $registration->queueNumber }}</td>
                                 <td class="d-flex align-items-center gap-2"><span
-                                        class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
+                                        class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
                                         style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>
                                     {{ $registration->patient->name }}</td>
                                 <td>{{ $registration->complaint }}</td>

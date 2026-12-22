@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['record_number', 'patient_id', 'dokter_id', 'registration_id', 'diagnose', 'prescription', 'note'])]
+#[RouteKey('uuid')]
 class MedicalRecord extends Model
 {
     /** @use HasFactory<\Database\Factories\MedicalRecordsFactory> */
@@ -35,13 +37,5 @@ class MedicalRecord extends Model
     public function uniqueIds(): array
     {
         return ['uuid'];
-    }
-
-    /**
-     * Get the route key for the model.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'uuid';
     }
 }

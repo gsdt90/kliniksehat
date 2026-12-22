@@ -11,11 +11,6 @@
         <div class="card-body p-4">
             <form>
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                    {{-- <div class="btn-group" role="group">
-                        <button type="submit" class="btn btn-sm rounded-pill me-1 btn-primary">Semua
-                            ({{ $patients->count() }})
-                        </button>
-                    </div> --}}
                     <div class="position-relative">
                         <i class="bi bi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-3"></i>
                         <input type="search" id="search" name="search" class="form-control ps-5"
@@ -42,7 +37,7 @@
                         <tr>
                             <td><a href="/pendaftaran/appointment/{{ $patient->uuid }}"
                                     class="text-decoration-none text-reset link-primary"><span
-                                        class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold me-2"
+                                        class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold me-2"
                                         style="width:30px;height:30px;font-size:.75rem;">{{ $patient->initials }}</span>{{ $patient->name }}</a>
                             </td>
                             <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>

@@ -1,7 +1,7 @@
 <x-layout.main>
     <x-slot:title>{{ $title }}</x-slot:title>
     <div class="d-flex align-items-center gap-2 mb-1">
-        <a href="{{ url()->previousPath() }}" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+        <a href="/pendaftaran/appointment" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                 class="bi bi-arrow-left"></i></a>
         <div>
             <div class="text-muted small">{{ $title }}</div>
@@ -12,7 +12,7 @@
         <div class="col-md-8 justify-content-center">
             <div class="card border-0 bg-primary-subtle rounded-4 mb-3">
                 <div class="card-body p-3 d-flex align-items-center gap-3">
-                    <span id="selNama-avatar"
+                    <span
                         class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
                         style="width:44px;height:44px;">{{ $patient->initials }}</span>
                     <div class="flex-grow-1">
@@ -99,7 +99,7 @@
                                     <li class="list-group-item px-1 mb-2">
                                         <div class="d-flex justify-content-between">
                                             <span
-                                                class="fw-semibold">{{ $registration->registration_date->format('d M Y') }}</span>
+                                                class="fw-semibold">{{ $registration->registration_date->translatedFormat('d M Y') }}</span>
                                             <span class="text-muted small">Poli
                                                 {{ $registration->poli->poli_name }}</span>
                                         </div>

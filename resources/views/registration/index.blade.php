@@ -4,7 +4,7 @@
         <div>
             <div class="font-heading fw-600 fs-4 text-primary-emphasis">Selamat datang,
                 {{ auth()->user()->name }}</div>
-            <div class="text-muted small">{{ now()->translatedFormat('l, d F Y') }} — ringkasan pendaftaran hari ini
+            <div class="text-muted small">{{ now()->translatedFormat('l, d F Y') }}
             </div>
         </div>
         <div class="pulse-line d-none d-md-block"></div>
@@ -72,7 +72,7 @@
             </a>
         </div>
         <div class="col-md-6">
-            <a href="/pendaftaran/kunjungan" class="text-decoration-none">
+            <a href="/pendaftaran/appointment" class="text-decoration-none">
                 <div class="card border-1 shadow-sm rounded-4 cta-card h-100">
                     <div class="card-body p-4 d-flex align-items-center gap-3">
                         <div class="bg-info-subtle text-info-emphasis rounded-3 d-inline-flex align-items-center justify-content-center"
@@ -89,90 +89,124 @@
     </div>
 
     {{-- Pendaftaran Terbaru --}}
-    <div class="card border-1 shadow-sm rounded-4 mb-4">
-        <div class="card-body p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="mb-0">Pendaftaran Terbaru</h5>
-
-                <a href="/pendaftaran/pasien" class="link-primary small text-decoration-none" data-nav="riwayat">Lihat
-                    semua</a>
-            </div>
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
-                    <thead>
-                        <tr class="text-muted small text-uppercase">
-                            <th>Nama Pasien</th>
-                            <th>NIK</th>
-                            <th>Waktu Daftar</th>
-                            <th>Didaftarkan Oleh</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($patients as $patient)
-                            <tr>
-                                <td class="d-flex align-items-center gap-2">
-                                <td class="d-flex align-items-center gap-2"><span
-                                        class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                        style="width:30px;height:30px;font-size:.75rem;">{{ $patient->initials }}</span><a
-                                        href="/pendaftaran/appointment/{{ $patient->name }}"
-                                        class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a>
-                                </td>
-                                <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
-                                <td>{{ $patient->created_at->format('d-m-Y H:i') }}</td>
-                                <td>{{ $patient->create_by->name }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
-                    <span class="text-muted small">Menampilkan {{ $patients->perPage() }} dari
-                        {{ $patients->total() }} Pasien
-                    </span>
+    <div class="row g-3 mb-4">
+        <div class="col-lg-12">
+            <div class="card border shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Pendaftaran Terbaru</h5>
+                        <a href="/pendaftaran/pasien" class="link-primary small text-decoration-none"
+                            data-nav="riwayat">Lihat
+                            semua</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr class="text-muted small text-uppercase">
+                                    <th>Nama Pasien</th>
+                                    <th>NIK</th>
+                                    <th>Waktu Daftar</th>
+                                    <th>Didaftarkan Oleh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($patients as $patient)
+                                    <tr>
+                                        <td class="d-flex align-items-center gap-2"><span
+                                                class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
+                                                style="width:30px;height:30px;font-size:.75rem;">{{ $patient->initials }}</span><a
+                                                href="/pendaftaran/appointment/{{ $patient->uuid }}"
+                                                class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a>
+                                        </td>
+                                        <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
+                                        <td>{{ $patient->created_at->translatedFormat('d M y | H:i') }}</td>
+                                        <td>{{ $patient->create_by->name }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                            <span class="text-muted small">Menampilkan {{ $patients->perPage() }} dari
+                                {{ $patients->total() }} Pasien
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     {{-- Antrian hari ini --}}
-    <div class="card border-1 shadow-sm rounded-4 mb-4">
-        <div class="card-body p-4">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="mb-0">Antrian Hari ini</h5>
-
-                <a href="/pendaftaran/kunjungan/antrian" class="link-primary small text-decoration-none"
-                    data-nav="riwayat">Lihat
-                    semua</a>
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="card border shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Antrian Hari ini</h5>
+                        <a href="/pendaftaran/antrian" class="link-primary small text-decoration-none"
+                            data-nav="riwayat">Lihat
+                            semua</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead>
+                                <tr class="text-muted small text-uppercase">
+                                    <th>No.</th>
+                                    <th>Pasien</th>
+                                    <th>Poli</th>
+                                    <th>Dokter</th>
+                                    <th>Jam</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if ($registrations->isNotEmpty())
+                                    @foreach ($registrations as $registration)
+                                        <tr>
+                                            <td>{{ $registration->queueNumber }}</td>
+                                            <td class="d-flex align-items-center gap-2"><span
+                                                    class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
+                                                    style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>{{ $registration->patient->name }}
+                                            </td>
+                                            <td>{{ $registration->poli->poli_name }}</td>
+                                            <td>{{ $registration->dokter->user->name }}</td>
+                                            <td>{{ $registration->registration_time->format('H:i') }}</td>
+                                            <td><x-common.status-badge :registration="$registration" />
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @else
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            Belum ada antrian hari ini.
+                                        </td>
+                                    </tr>
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
-                    <thead>
-                        <tr class="text-muted small text-uppercase">
-                            <th>No.</th>
-                            <th>Pasien</th>
-                            <th>Poli</th>
-                            <th>Dokter</th>
-                            <th>Jam</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($registrations as $registration)
-                            <tr>
-                                <td>{{ $registration->queueNumber }}</td>
-                                <td class="d-flex align-items-center gap-2"><span
-                                        class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                        style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>{{ $registration->patient->name }}
-                                </td>
-                                <td>{{ $registration->poli->poli_name }}</td>
-                                <td>{{ $registration->dokter->user->name }}</td>
-                                <td>{{ $registration->registration_time }}</td>
-                                <td><span
-                                        class="badge {{ $registration->status === 'belum_checkin' ? 'text-bg-warning' : ($registration->status === 'menunggu' ? 'text-bg-info' : 'text-bg-success') }} rounded-pill fw-normal">{{ str($registration->status)->replace('_', ' ')->ucfirst() }}</span>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <h5 class="mb-3">Poli Terpadat</h5>
+                    @foreach ($polis as $poli)
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1 small">
+                                <span>{{ $poli->poli_name }}</span><span class="text-muted">{{ $poli->total_today }}
+                                    pasien</span>
+                            </div>
+                            <div class="progress" style="height: 8px">
+                                <div class="progress-bar bg-primary"
+                                    style="width: {{ round(($poli->total_today / $maxTotal) * 100) }}%">
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>

@@ -6,6 +6,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,6 +18,7 @@ use Illuminate\Notifications\Notifiable;
 
 #[Fillable(['role_id', 'nip', 'username', 'name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
+#[RouteKey('username')]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -70,11 +72,6 @@ class User extends Authenticatable
     public function patient(): HasMany
     {
         return $this->hasMany(Patient::class);
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'username';
     }
 
     /**
