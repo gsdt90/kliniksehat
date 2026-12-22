@@ -101,7 +101,7 @@ class RegistrationController extends Controller
 
         Registration::create($validate);
 
-        return redirect('pendaftaran/appointment/antrian')
+        return redirect('pendaftaran/antrian')
             ->with('success', 'Kunjungan pasien telah terdaftar.');
     }
 

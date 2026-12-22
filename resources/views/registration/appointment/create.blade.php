@@ -1,7 +1,7 @@
 <x-layout.main>
     <x-slot:title>{{ $title }}</x-slot:title>
     <div class="d-flex align-items-center gap-2 mb-1">
-        <a href="/pendaftaran/appointment/" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+        <a href="{{ url()->previousPath() }}" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                 class="bi bi-arrow-left"></i></a>
         <div>
             <div class="text-muted small">{{ $title }}</div>
@@ -23,7 +23,7 @@
                 </div>
             </div>
 
-            <form action="/pendaftaran/{{ $patient->uuid }}/appointment" method="POST">
+            <form action="/pendaftaran/appointment/{{ $patient->uuid }}" method="POST">
                 @csrf
                 <div class="card border-0 shadow-sm rounded-4 mb-3">
                     <div class="card-body p-4">

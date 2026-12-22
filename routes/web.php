@@ -35,20 +35,25 @@ Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index']);
     Route::get('/dashboard/pendaftaran', [DashboardController::class, 'registration']);
 
-    Route::get('pendaftaran/pasien', [PatientController::class, 'index']);
-    Route::get('pendaftaran/pasien/daftar', [PatientController::class, 'create'])
-        ->name('pendaftaran.pasien.create');
-    Route::post('pendaftaran/pasien', [PatientController::class, 'store']);
+    Route::prefix('pendaftaran')->group(function () {
+        Route::get('pasien/daftar', [PatientController::class, 'create'])
+            ->name('pasien.create');
+        Route::resource('pasien', PatientController::class)
+            ->except('create', 'destroy')
+            ->parameters(['pasien' => 'patient']);
 
-    Route::get('/pendaftaran/appointment', [RegistrationController::class, 'index'])
-        ->name('pendaftaran.appointment.index');
-    Route::get('/pendaftaran/{patient}/appointment', [RegistrationController::class, 'create'])
-        ->name('pendaftaran.appointment.create');
-    Route::post('/pendaftaran/{patient}/appointment', [RegistrationController::class, 'store'])
-        ->name('pendaftaran.appointment.store');
-    Route::get('/pendaftaran/appointment/antrian', [RegistrationController::class, 'show']);
-    Route::put('/pendaftaran/{registration:id}/appointment/checkin', [RegistrationController::class, 'checkin'])
-        ->name('pendaftaran.appointment.checkin');
+
+        Route::get('appointment', [RegistrationController::class, 'index'])
+            ->name('appointment.index');
+        Route::get('appointment/{patient}', [RegistrationController::class, 'create'])
+            ->name('appointment.create');
+        Route::post('appointment/{patient}', [RegistrationController::class, 'store'])
+            ->name('appointment.store');
+        Route::get('antrian', [RegistrationController::class, 'show'])
+            ->name('appointment.show');
+        Route::put('appointment/{registration}/checkin', [RegistrationController::class, 'checkin'])
+            ->name('appointment.checkin');
+    });
 });
 
 // Halaman Dokter

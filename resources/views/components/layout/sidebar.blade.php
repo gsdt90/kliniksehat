@@ -48,15 +48,14 @@
                 Menu Pendaftaran
             </div>
             <ul class="nav nav-pills flex-column gap-1" id="mainNav">
-                <x-layout.nav-link href="/pendaftaran/pasien/daftar" :active="request()->is('pendaftaran/pasien/daftar')"><i
-                        class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
                 <x-layout.nav-link href="/pendaftaran/pasien" :active="request()->is('pendaftaran/pasien')"><i class="bi bi-clock-history"></i>Riwayat
                     Pendaftaran</x-layout.nav-link>
-                <x-layout.nav-link href="/pendaftaran/appointment" :active="request()->is('pendaftaran/appointment')"><i
+                <x-layout.nav-link href="/pendaftaran/pasien/daftar" :active="request()->is('pendaftaran/pasien/daftar')"><i
+                        class="bi bi-person-plus-fill"></i>Daftarkan Pasien Baru</x-layout.nav-link>
+                <x-layout.nav-link href="/pendaftaran/appointment" :active="request()->is('pendaftaran/appointment*')"><i
                         class="bi bi-calendar2-plus-fill"></i>Buat
                     Kunjungan</x-layout.nav-link>
-                <x-layout.nav-link href="/pendaftaran/appointment/antrian" :active="request()->is('pendaftaran/appointment/antrian')"><i
-                        class="bi bi-list-ol"></i>Antrian Hari
+                <x-layout.nav-link href="/pendaftaran/antrian" :active="request()->is('pendaftaran/antrian')"><i class="bi bi-list-ol"></i>Antrian Hari
                     Ini</x-layout.nav-link>
             </ul>
         @endcanany

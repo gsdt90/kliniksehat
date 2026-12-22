@@ -60,7 +60,7 @@
                                                 Check-in
                                             </button>
                                         @else
-                                            <form action="/pendaftaran/{{ $registration->id }}/appointment/checkin"
+                                            <form action="/pendaftaran/appointment/{{ $registration->uuid }}/checkin"
                                                 method="post">
                                                 @method('put')
                                                 @csrf
