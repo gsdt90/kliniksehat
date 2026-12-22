@@ -27,7 +27,7 @@
                     <div class="bg-info bg-opacity-75 text-white rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
                         style="width:44px;height:44px;font-size:1.2rem;"><i class="bi bi-calendar2-check-fill"></i>
                     </div>
-                    <div class="font-heading fw-bold fs-4">42</div>
+                    <div class="font-heading fw-bold fs-4">{{ $registrations->count() }}</div>
                     <div class="text-muted small">Kunjungan Dibuat</div>
                 </div>
             </div>
