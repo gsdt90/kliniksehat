@@ -39,15 +39,17 @@ class LoginController extends Controller
 
 
         if (Auth::attempt($credentials, $request->remember)) {
-            $user = Auth::user();
             $request->session()->regenerate();
-            if ($user->role->name === 'Administrator' || $user->role->name === 'Staff Admin') {
-                return redirect()->intended('dashboard')
-                    ->with('success', 'Selamat Datang Kembali ' . $user->name);
-            } elseif ($user->role->name === 'Dokter') {
-                return redirect()->intended('dokter/dashboard')
-                    ->with('success', 'Selamat Datang Kembali ' . $user->name);
-            }
+            $user = Auth::user();
+
+            $url = match ($user->role->name) {
+                'Administrator' => '/dashboard',
+                'Staff Admin' => '/dashboard',
+                'Dokter' => '/dokter/dashboard',
+                default => '/'
+            };
+
+            return redirect($url)->with('success', 'Selamat Datang Kembali ' . $user->name);
         }
 
         return back()
@@ -59,7 +61,6 @@ class LoginController extends Controller
         Auth::logout();
 
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
         return redirect('auth/login')
