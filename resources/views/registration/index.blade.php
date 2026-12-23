@@ -39,7 +39,7 @@
                         style="width: 44px; height: 44px; font-size: 1.2rem">
                         <i class="bi bi-heart-pulse"></i>
                     </div>
-                    <div class="font-heading fw-bold fs-4">6</div>
+                    <div class="font-heading fw-bold fs-4">{{ $dokters }}</div>
                     <div class="text-muted small">Dokter Bertugas</div>
                 </div>
             </div>
@@ -121,7 +121,7 @@
                                                 class="text-decoration-none text-reset link-primary">{{ $patient->name }}</a>
                                         </td>
                                         <td>{{ Str::mask($patient->nik, 'x', 4, 7) }}</td>
-                                        <td>{{ $patient->created_at->translatedFormat('d M y | H:i') }}</td>
+                                        <td>{{ $patient->created_at->translatedFormat('d M y - H:i') }}</td>
                                         <td>{{ $patient->create_by->name }}</td>
                                     </tr>
                                 @endforeach

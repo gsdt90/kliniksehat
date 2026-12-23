@@ -53,7 +53,7 @@
                             <i class="bi bi-heart-pulse"></i>
                         </div>
                         <div>
-                            <div class="font-heading fw-bold fs-4">6</div>
+                            <div class="font-heading fw-bold fs-4">{{ $dokters->count() }}</div>
                             <div class="text-muted small">Dokter Bertugas</div>
                         </div>
                         <div class="text-muted small fw-semibold mt-1">

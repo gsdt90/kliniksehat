@@ -6,7 +6,6 @@ use App\Models\Dokter;
 use App\Models\Patient;
 use App\Models\Poli;
 use App\Models\Registration;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class RegistrationController extends Controller

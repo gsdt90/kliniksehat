@@ -1,7 +1,7 @@
 <x-layout.main>
     <x-slot:title>{{ $title }}</x-slot:title>
     <div class="d-flex align-items-center gap-2 mb-4">
-        <a href="/pendaftaran/dashboard" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+        <a href="/pendaftaran/pasien" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                 class="bi bi-arrow-left"></i></a>
         <div>
             <div class="text-muted small">{{ $title }} - {{ now()->translatedFormat('l, d F Y') }}</div>
@@ -141,5 +141,4 @@
             </form>
         </div>
     </div>
-
 </x-layout.main>

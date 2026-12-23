@@ -2,7 +2,7 @@
     <x-slot:title>{{ $title }}</x-slot:title>
     <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
-            <a href="{{ url()->previous() }}" class="btn btn-outline-secondary btn-sm rounded-circle"><i
+            <a href="/profile/{{ auth()->user()->username }}" class="btn btn-outline-secondary btn-sm rounded-circle"><i
                     class="bi bi-arrow-left"></i></a>
             <div>
                 <div class="text-muted small">Akun</div>
@@ -16,7 +16,7 @@
         <div class="card-body px-4 pb-4 pt-0">
             <div class="d-flex align-items-end justify-content-between flex-wrap gap-3">
                 <div class="d-flex align-items-end gap-3">
-                    <img src="https://ui-avatars.com/api/?name={{ $user->firstName }}+{{ $user->lastName }}&background=e9eef7&color=4b678f&rounded=true&bold=true"
+                    <img src="https://ui-avatars.com/api/?name={{ $user->firstName }}+{{ $user->lastName }}&background=e3f0ee&color=3e6b67&rounded=true&bold=true"
                         width="80" height="80" class="rounded-circle">
                     <div class="pb-1">
                         <div class="font-heading fw-bold fs-5" id="displayName">{{ $user->name }}</div>

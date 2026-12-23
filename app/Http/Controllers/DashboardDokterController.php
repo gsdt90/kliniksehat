@@ -16,12 +16,11 @@ class DashboardDokterController extends Controller
      */
     protected array $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 
-    public function index()
+    public function index(Poli $poli)
     {
 
         $days = $this->days;
-        $today = $this->days[now()->dayOfWeek];
-        $poli = Poli::get();
+        $today = today()->dayName;
         $dokters = Dokter::get();
         $dokters->each(function ($dokter) use ($today) {
             $dokter->todaySchedule = $dokter->schedule

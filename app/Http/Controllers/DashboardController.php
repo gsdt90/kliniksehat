@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Dokter;
 use App\Models\Patient;
 use App\Models\Poli;
 use App\Models\Registration;
@@ -17,6 +18,10 @@ class DashboardController extends Controller
         fn($query) => $query->whereDate('registration_date', today())])
             ->orderByDesc('total_today')->get();
         $maxTotal = $polis->max('total_today') ?: 1;
+        $dokter = Dokter::whereHas(
+            'schedule',
+            fn($query) => $query->where('day_of_week', today()->dayName)
+        )->count();
 
         return view('registration.index', [
             'title' => 'Dashboard',
@@ -24,6 +29,7 @@ class DashboardController extends Controller
             'patients' => $patient->latest()->paginate(5),
             'registrations' => $registration,
             'newPatients' => $newPatient,
+            'dokters' => $dokter,
             'polis' => $polis,
             'maxTotal' => $maxTotal
         ]);
