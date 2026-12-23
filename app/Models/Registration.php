@@ -15,8 +15,7 @@ use Illuminate\Database\Query\Builder;
 class Registration extends Model
 {
     /** @use HasFactory<\Database\Factories\RegistrationFactory> */
-    use HasFactory;
-    use HasUuids;
+    use HasFactory, HasUuids;
 
     protected $with = ['patient', 'dokter', 'poli', 'reg_by'];
     protected $casts = [

@@ -17,8 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Patient extends Model
 {
     /** @use HasFactory<\Database\Factories\PatientFactory> */
-    use HasFactory;
-    use HasUuids;
+    use HasFactory, HasUuids;
 
     protected $with = ['create_by'];
 

@@ -14,8 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class MedicalRecord extends Model
 {
     /** @use HasFactory<\Database\Factories\MedicalRecordsFactory> */
-    use HasFactory;
-    use HasUuids;
+    use HasFactory, HasUuids;
 
     protected $with = ['registration', 'dokter', 'patient'];
 
