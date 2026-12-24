@@ -26,36 +26,47 @@
                             <th>Keluhan</th>
                             <th>Jam</th>
                             <th>Status</th>
-                            <th class="text-end">Aksi</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ($registrations as $registration)
+                        @if ($registrations->isNotEmpty())
+                            @foreach ($registrations as $registration)
+                                <tr>
+                                    <td>{{ $registration->queueNumber }}</td>
+                                    <td class="d-flex align-items-center gap-2"><span
+                                            class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
+                                            style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>
+                                        {{ $registration->patient->name }}</td>
+                                    <td>{{ $registration->complaint }}</td>
+                                    <td>{{ $registration->registration_time->format('H:i') }}</td>
+                                    <td><x-common.status-badge :registration="$registration" />
+                                    </td>
+                                    @if ($registration->status != 'menunggu')
+                                        <td class="text-center"><a
+                                                href="/rekammedis/{{ $registration->medicalRecord->uuid }}"
+                                                class="btn btn-outline-secondary btn-sm rounded-pill">Lihat Rekam
+                                                Medis</a>
+                                        </td>
+                                    @else
+                                        <td class="text-center">
+                                            <form action="/pasien/{{ $registration->uuid }}/periksa" method="post">
+                                                @method('put')
+                                                @csrf
+                                                <button class="btn btn-primary btn-sm rounded-pill">Periksa</button>
+                                            </form>
+                                        </td>
+                                    @endif
+                                </tr>
+                            @endforeach
+                        @else
                             <tr>
-                                <td>{{ $registration->queueNumber }}</td>
-                                <td class="d-flex align-items-center gap-2"><span
-                                        class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                        style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>
-                                    {{ $registration->patient->name }}</td>
-                                <td>{{ $registration->complaint }}</td>
-                                <td>{{ $registration->registration_time->format('H:i') }}</td>
-                                <td><x-common.status-badge :registration="$registration" />
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    Belum ada antrian hari ini.
                                 </td>
-                                @if ($registration->status != 'menunggu')
-                                    <td class="text-end"><a href="/rekammedis/{{ $registration->medicalRecord->uuid }}"
-                                            class="btn btn-outline-secondary btn-sm rounded-pill">Lihat Rekam Medis</a>
-                                    </td>
-                                @else
-                                    <td class="text-end">
-                                        <form action="/pasien/{{ $registration->uuid }}/periksa" method="post">
-                                            @method('put')
-                                            @csrf
-                                            <button class="btn btn-primary btn-sm rounded-pill">Periksa</button>
-                                        </form>
-                                    </td>
-                                @endif
                             </tr>
-                        @endforeach
+                        @endif
+
                     </tbody>
                 </table>
             </div>

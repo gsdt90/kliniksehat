@@ -2,7 +2,7 @@
     <x-slot:title>{{ $title }}</x-slot:title>
     <div class="mb-4">
         <div class="font-heading fw-600 fs-4 text-primary-emphasis">Selamat datang, {{ auth()->user()->name }}</div>
-        <div class="text-muted small">{{ now()->translatedFormat('l, d F Y') }} — berikut ringkasan praktik Anda hari ini
+        <div class="text-muted small">{{ now()->translatedFormat('l, d F Y') }}
         </div>
     </div>
 
@@ -61,7 +61,7 @@
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="mb-0">Antrian Pasien Sekarang</h5>
-                        <a href="#" class="link-primary small text-decoration-none"
+                        <a href="/pasien/antrean/hari-ini" class="link-primary small text-decoration-none"
                             data-nav="pasien-hari-ini">Lihat semua</a>
                     </div>
                     <div class="table-responsive">
@@ -77,39 +77,28 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td class="d-flex align-items-center gap-2"><span
-                                            class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                            style="width:30px;height:30px;font-size:.75rem;">FA</span>Farhan Al Rasyid
-                                    </td>
-                                    <td>Demam, batuk</td>
-                                    <td>11.00</td>
-                                    <td><span class="badge text-bg-warning rounded-pill fw-normal">Menunggu</span></td>
-                                    <td><button class="btn btn-primary btn-sm rounded-pill">Periksa</button></td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td class="d-flex align-items-center gap-2"><span
-                                            class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                            style="width:30px;height:30px;font-size:.75rem;">RP</span>Rani Puspita</td>
-                                    <td>Kontrol rutin</td>
-                                    <td>11.20</td>
-                                    <td><span class="badge text-bg-warning rounded-pill fw-normal">Menunggu</span></td>
-                                    <td><button class="btn btn-outline-secondary btn-sm rounded-pill"
-                                            disabled>Periksa</button></td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td class="d-flex align-items-center gap-2"><span
-                                            class="rounded-circle bg-secondary-subtle text-secondary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                                            style="width:30px;height:30px;font-size:.75rem;">SR</span>Siti Rahma</td>
-                                    <td>Sakit kepala</td>
-                                    <td>09.30</td>
-                                    <td><span class="badge text-bg-success rounded-pill fw-normal">Selesai</span></td>
-                                    <td><button class="btn btn-outline-secondary btn-sm rounded-pill"
-                                            disabled>Selesai</button></td>
-                                </tr>
+                                @if ($patients->isNotEmpty())
+                                    @foreach ($patients as $registration)
+                                        <tr>
+                                            <td>{{ $registration->queueNumber }}</td>
+                                            <td class="d-flex align-items-center gap-2"><span
+                                                    class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
+                                                    style="width:30px;height:30px;font-size:.75rem;">{{ $registration->patient->initials }}</span>{{ $registration->patient->name }}
+                                            </td>
+                                            <td>{{ $registration->complaint }}</td>
+                                            <td>{{ $registration->registration_time->format('H:i') }}</td>
+                                            <td><x-common.status-badge :registration="$registration" />
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @else
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            Belum ada antrian hari ini.
+                                        </td>
+                                    </tr>
+                                @endif
+
                             </tbody>
                         </table>
                     </div>

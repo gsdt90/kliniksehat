@@ -10,7 +10,6 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\UserController;
 use App\Models\MedicalRecord;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -59,9 +58,16 @@ Route::middleware((['auth', 'role:Staff Admin']))->group(function () {
 // Halaman Dokter
 Route::middleware((['auth', 'role:Dokter']))->group(function () {
     Route::get('dokter/dashboard', function () {
+        $user = auth()->user()->dokter;
+        $patient = $user->registration()
+            ->whereDate('registration_date', today())
+            ->where('status', '<>', 'belum_checkin')
+            ->latest()->get();
+
         return view('dokter.index', [
             'title' => 'Halaman Dokter',
-            'user' => User::get()
+            'user' => $user,
+            'patients' => $patient
         ]);
     });
 
