@@ -10,7 +10,7 @@
         <div class="card-body p-4">
             <form id="filterForm">
                 <div class="d-flex justify-content-between align-items-center mb-0 flex-wrap gap-2">
-                    <div class="btn-group" role="group">
+                    <div class="d-flex flex-wrap gap-2">
                         <button type="submit" name="poli" value=""
                             class="btn btn-sm rounded-pill me-1 {{ !request('poli') ? 'btn-primary' : 'btn-outline-primary' }}">Semua
                         </button>

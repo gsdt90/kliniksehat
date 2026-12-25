@@ -1,6 +1,6 @@
 <x-layout.main>
     <x-slot:title>{{ $title }}</x-slot:title>
-    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+    <div class="d-flex justify-content-between align-items-end mb-3 flex-wrap gap-2">
         <div>
             <div class="font-heading fw-600 fs-4 text-primary-emphasis">
                 {{ $title }}
@@ -29,12 +29,12 @@
                         {{-- <th>
                                 <input type="checkbox" class="form-check-input" />
                             </th> --}}
-                        <th>Nama</th>
-                        <th>NIP</th>
-                        <th>Username</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Bergabung</th>
+                        <th class="text-nowrap">Nama</th>
+                        <th class="text-nowrap">NIP</th>
+                        <th class="text-nowrap">Username</th>
+                        <th class="text-nowrap">Email</th>
+                        <th class="text-nowrap">Role</th>
+                        <th class="text-nowrap">Bergabung</th>
                         <th class="text-end">Aksi</th>
                     </tr>
                 </thead>
@@ -54,14 +54,14 @@
                                         @endif --}}
                                 {{ $user->name }}
                             </td>
-                            <td>{{ $user->nip }}</td>
-                            <td>{{ $user->username }}</td>
-                            <td>{{ $user->email }}</td>
-                            <td>
+                            <td class="text-nowrap">{{ $user->nip }}</td>
+                            <td class="text-nowrap">{{ $user->username }}</td>
+                            <td class="text-nowrap">{{ $user->email }}</td>
+                            <td class="text-nowrap">
                                 <span
                                     class="badge text-bg-{{ $user->role->colors }} rounded-pill fw-normal">{{ $user->role->name }}</span>
-                            </td>
-                            <td>{{ $user->created_at->translatedFormat('d M Y') }}</td>
+                            </td class="text-nowrap">
+                            <td class="text-nowrap">{{ $user->created_at->translatedFormat('d M Y') }}</td>
                             <td class="text-end">
                                 <a href="/manajemen/user/{{ $user->username }}/edit"
                                     class="btn btn-outline-secondary btn-sm rounded-circle">

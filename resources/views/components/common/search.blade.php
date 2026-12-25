@@ -5,7 +5,7 @@
              <input type="hidden" name="search" value="{{ request('search') }}" />
          @endif
          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-             <div class="btn-group" role="group">
+             <div class="d-flex flex-wrap gap-2">
                  <button type="submit" name="role" value=""
                      class="btn btn-sm rounded-pill me-1 {{ !request('role') ? 'btn-primary' : 'btn-outline-primary' }}">Semua
                      ({{ $totalAll }})
@@ -18,7 +18,7 @@
                  @endforeach
              </div>
 
-             <div class="position-relative" style="max-width:500px;">
+             <div class="position-relative w-100" style="max-width:500px;">
                  <i class="bi bi-search text-muted position-absolute top-50 start-0 translate-middle-y ms-3"></i>
                  <input type="search" id="search" name="search" class="form-control ps-5"
                      placeholder="Cari user..." autocomplete="off" />
