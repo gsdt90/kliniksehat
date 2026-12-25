@@ -86,4 +86,4 @@ Route::middleware((['auth', 'role:Dokter']))->group(function () {
 });
 
 Route::resource('profile', UserController::class)
-    ->parameters(['profile' => 'user']);
+    ->parameters(['profile' => 'user'])->middleware('auth');
