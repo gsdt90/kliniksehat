@@ -16,7 +16,7 @@
     <form action="/manajemen/dokter/{{ $dokter->id }}" method="post">
         @method('put')
         @csrf
-        <div class="d-flex gap-2 mb-1">
+        <div class="d-flex flex-column flex-lg-row gap-2 mb-1">
             <div class="col-md-6">
                 <div class="card border-1 shadow-sm rounded-4 mb-2">
                     <div class="card-body p-4">
@@ -98,8 +98,8 @@
                 </div>
             </div>
 
-            {{-- Update Jadwal Praktik --}}
-            <div class="col-md-6 col-12">
+            <div class="col-md-6">
+                {{-- Update Jadwal Praktik --}}
                 <div class="card border-1 shadow-sm rounded-4 mb-3">
                     <div class="card-body p-4">
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -155,19 +155,20 @@
                 <script>
                     var jadwalStartIndex = {{ count($schedules) }};
                 </script>
+
             </div>
         </div>
-
         <div class="card border-0 shadow-sm rounded-4 mb-3">
             <div class="card-body p-4">
-                <h6 class="fw-semibold mb-3"><i class="bi bi-info-circle me-2 text-primary-emphasis"></i>Status Akun
+                <h6 class="fw-semibold mb-3"><i class="bi bi-info-circle me-2 text-primary-emphasis"></i>Status
+                    Akun
                 </h6>
-
                 <div id="statusTambah"
                     class="alert bg-info-subtle text-info-emphasis border-0 rounded-3 d-flex gap-2 mb-0">
                     <i class="bi bi-link-45deg fs-5"></i>
                     <div class="small">
-                        Data di halaman ini hanya <strong>melengkapi profil profesi</strong> untuk user yang dipilih
+                        Data di halaman ini hanya <strong>melengkapi profil profesi</strong> untuk user yang
+                        dipilih
                         di
                         atas.
                         Akun login (email, password) sudah ditangani lewat proses aktivasi saat user itu pertama
@@ -186,11 +187,10 @@
         </div>
 
         <div class="d-flex justify-content-end align-items-center flex-wrap gap-2">
-            <a href="/manajemen/dokter" class="btn btn-outline-secondary rounded-pill px-4">Batal</a>
+            <button type="reset" class="btn btn-outline-secondary rounded-pill px-4">Batal</button>
             <button type="submit" class="btn btn-primary rounded-pill px-4"">
                 <i class="bi bi-check2-circle me-1"></i>Ubah Data
                 Dokter</button>
         </div>
     </form>
-
 </x-layout.main>

@@ -16,7 +16,7 @@
         {{-- Main --}}
         <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width:0;">
             <x-layout.navbar></x-layout.navbar>
-            <div class="p-0 p-lg-3">
+            <div class="p-0 p-lg-3 flex-grow-1">
                 <div class="px-5 py-1">
                     <!-- For Sweetalert -->
                     <div class="flashData" data-flashdata="{{ session('success') }}"></div>

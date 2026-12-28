@@ -10,7 +10,7 @@
     </div>
 
     <div class="d-flex justify-content-between">
-        <div class="col-md-8">
+        <div class="col-md-12">
             <form action="/pendaftaran/pasien" method="POST">
                 @csrf
                 <div class="card border-1 shadow-sm rounded-4 mb-3">
