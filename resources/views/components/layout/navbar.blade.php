@@ -25,9 +25,8 @@
         <div class="dropdown">
             <button class="btn btn-light d-flex align-items-center gap-2 dropdown-toggle" type="button"
                 data-bs-toggle="dropdown" aria-expanded="false">
-                <span
-                    class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
-                    style="width: 36px; height: 36px; font-size: 0.8rem">AS</span>
+                <img src="https://ui-avatars.com/api/?name={{ auth()->user()->firstName }}+{{ auth()->user()->lastName }}&background=3e6b67&color=e3f0ee&rounded=true&bold=true"
+                    width="34px" height="34px" class="rounded-circle">
                 <span class="d-none d-sm-inline text-start">
                     <span class="d-block fw-semibold small lh-1">{{ auth()->user()->name }}</span>
                     <span class="d-block text-muted lh-1"
@@ -37,9 +36,8 @@
             <ul class="dropdown-menu dropdown-menu-end shadow-sm p-2" style="min-width: 240px">
                 <li>
                     <div class="d-flex align-items-center gap-2 px-2 py-2">
-                        <span
-                            class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold"
-                            style="width: 40px; height: 40px; font-size: 0.85rem">AS</span>
+                        <img src="https://ui-avatars.com/api/?name={{ auth()->user()->firstName }}+{{ auth()->user()->lastName }}&background=3e6b67&color=e3f0ee&rounded=true&bold=true"
+                            width="34px" height="34px" class="rounded-circle">
                         <div>
                             <div class="fw-semibold small">{{ auth()->user()->name }}</div>
                             <div class="text-muted" style="font-size: 0.72rem">

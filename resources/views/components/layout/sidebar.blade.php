@@ -102,10 +102,8 @@
 
         <div class="mt-auto pt-3 border-top">
             <div class="d-flex align-items-center gap-2 bg-light rounded-3 p-2 mt-3 border">
-                <div class="rounded-circle bg-primary-subtle text-primary-emphasis d-inline-flex align-items-center justify-content-center fw-semibold"
-                    style="width: 34px; height: 34px; font-size: 0.75rem">
-                    AS
-                </div>
+                <img src="https://ui-avatars.com/api/?name={{ auth()->user()->firstName }}+{{ auth()->user()->lastName }}&background=3e6b67&color=e3f0ee&rounded=true&bold=true"
+                    width="34px" height="34px" class="rounded-circle">
                 <div>
                     <div class="fw-semibold small lh-1">{{ auth()->user()->name }}</div>
                     <div class="text-muted lh-1" style="font-size: 0.72rem">
