@@ -39,7 +39,7 @@
                 <div class="col-6 col-md-9 fw-semibold">: {{ $record->patient->name }}</div>
 
                 <div class="col-6 col-md-3 text-muted">Tanggal Periksa</div>
-                <div class="col-6 col-md-9">: {{ $record->created_at->translatedFormat('d M Y, H:i') }}</div>
+                <div class="col-6 col-md-9">: {{ $record->created_at->translatedFormat('d F Y, H:i') }}</div>
 
                 <div class="col-6 col-md-3 text-muted">Dokter</div>
                 <div class="col-6 col-md-9">: {{ $record->dokter->user->name }}</div>
@@ -63,7 +63,7 @@
 
             <div class="row">
                 <div class="col-6 offset-6 text-center">
-                    <div>{{ now()->translatedFormat('d M Y') }}</div>
+                    <div>{{ now()->translatedFormat('d F Y') }}</div>
                     <div class="mb-5">Dokter Pemeriksa,</div>
                     <div class="fw-bold text-decoration-underline">{{ $record->dokter->user->name }}</div>
                 </div>
