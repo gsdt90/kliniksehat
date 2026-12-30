@@ -37,7 +37,7 @@ jobs:
 
       - name: Hosting structure
         run: |
-          mkdir -p deploy/laravel/build
+          mkdir -p deploy/laravel/public/build
 
           rsync -a --exclude 'hot' --exclude 'storage' public/ deploy/
 
