@@ -64,7 +64,10 @@ class PatientController extends Controller
      */
     public function show(Patient $patient)
     {
-        // 
+        return view('registration.patient.view', [
+            'title' => "Data Pasien - " . $patient->name,
+            'patient' => $patient
+        ]);
     }
 
     /**

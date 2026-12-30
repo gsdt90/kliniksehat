@@ -44,10 +44,12 @@
                             <td>{{ $patient->phone }}</td>
                             <td>{{ $patient->created_at->translatedFormat('d M Y') }}</td>
                             <td>{{ $patient->create_by->name }}</td>
-                            <td class="text-end"><button class="btn btn-outline-secondary btn-sm rounded-circle"><i
-                                        class="bi bi-eye"></i></button>
-                                <button class="btn btn-outline-secondary btn-sm rounded-circle"><i
-                                        class="bi bi-pencil"></i></button>
+                            <td class="text-end"><a href="/pendaftaran/pasien/{{ $patient->uuid }}"
+                                    class="btn btn-outline-secondary btn-sm rounded-circle"><i
+                                        class="bi bi-eye"></i></a>
+                                <a href="/pendaftaran/pasien/{{ $patient->uuid }}/edit"
+                                    class="btn btn-outline-secondary btn-sm rounded-circle"><i
+                                        class="bi bi-pencil"></i></a>
                             </td>
                         </tr>
                     @empty
