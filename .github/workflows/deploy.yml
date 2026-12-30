@@ -20,8 +20,8 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "
-          
+          php-version: "8.4"
+
       - name: Install vendor
         run: composer install --no-dev --prever-dist --no-interaction
 
@@ -29,7 +29,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      
+
       - name: Build asset
         run: |
           npm ci
