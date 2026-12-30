@@ -1,0 +1,80 @@
+name: Deploy laravel to Hosting
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+
+      - name: Install vendor
+        run: composer install --no-dev --prefer-dist --no-interaction
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build asset
+        run: |
+          npm ci
+          npm run build
+
+      - name: Hosting structure
+        run: |
+          mkdir -p deploy/laravel/public/build
+
+          rsync -a --exclude 'hot' --exclude 'storage' public/ deploy/
+
+          # htdocs/laravel
+          rsync -a \
+            --exclude '/.git*' \
+            --exclude '/.env*' \
+            --exclude '/deploy' \
+            --exclude '/node_modules' \
+            --exclude '/public' \
+            --exclude '/storage' \
+            --exclude '/test' \
+            ./ deploy/laravel/
+
+          cp public/build/manifest.json deploy/laravel/public/build/
+
+          # arahkan index.php ke folder laravel
+          sed -i "s#/\.\./#/laravel/#g" deploy/index.php
+
+          # blokir akses browser ke source code dan .env
+          echo "Require all denied" > deploy/laravel/.htaccess
+
+          # blokir file catatan milik FTP-Deploy
+          printf '\n<Files ".ftp-deploy-sync-state.json">\nRequire all denied\n</Files>\n' >> deploy/.htaccess
+
+      - name: Check file size
+        run: |
+          find deploy -type f \( -name '*.php' -o -name '*.js' -o -name '*.html' \) -size +1048576c > besar.txt
+          cat besar.txt
+          test ! -s besar.txt
+
+      - name: Deploy playlist.m3u ke hosting
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          local-dir: ./deploy/
+          server-dir: /htdocs/
