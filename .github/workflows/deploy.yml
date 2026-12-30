@@ -69,7 +69,7 @@ jobs:
           cat besar.txt
           test ! -s besar.txt
 
-      - name: Deploy playlist.m3u ke hosting
+      - name: Deploy hosting
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
