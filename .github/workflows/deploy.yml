@@ -23,7 +23,7 @@ jobs:
           php-version: "8.4"
 
       - name: Install vendor
-        run: composer install --no-dev --prever-dist --no-interaction
+        run: composer install --no-dev --prefer-dist --no-interaction
 
       - name: Setup Node
         uses: actions/setup-node@v4
