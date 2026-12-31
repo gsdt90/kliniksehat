@@ -1,4 +1,4 @@
-name: Deploy laravel to Hosting
+name: Build and deploy
 
 on:
   push:
