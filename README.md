@@ -11,7 +11,7 @@ Aplikasi web administrasi berbasis **Laravel** untuk mengelola data dokter, user
 ## 📸 Screenshot Aplikasi
 
 ![Login](docs/screenshots/login.png)
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](https://raw.githubusercontent.com/gsdt90/kliniksehat/refs/heads/master/docs/screenshots/dashboard.png)
 ![Dashboard2](docs/screenshots/dashboard2.png)
 
 <!-- ![Portal Dokter](.github/screenshots/portal-dokter.png) -->
